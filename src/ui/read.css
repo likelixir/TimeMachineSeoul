@@ -214,3 +214,8 @@ button.magnify{position:relative;display:block;width:100%;overflow:hidden;border
  .group-links .link-row>svg:first-child{display:none}
  .chart-head,.price-chart button{font-size:13px}
 }
+
+.zoom-mark{position:relative;margin:auto;width:min(100%,max(225px,calc((88dvh - 246px)*1.48)))}
+#modal .zoom-mark img{height:auto;min-height:0;max-height:none}
+.zoom-clue{margin:10px 0 0;font-size:14px;line-height:1.55}
+.zoom-clue b{color:var(--rust)}

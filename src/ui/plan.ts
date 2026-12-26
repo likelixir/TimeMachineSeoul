@@ -1,4 +1,5 @@
 import {blocks,bySource,label,plan,routes,typeName,region} from '../records'
+import {readSize,validSize,fileLimit} from './image-size'
 import {fitAlignment,type Alignment} from '../alignment'
 import type {Building,XY} from '../types'
 import type {FrameInfo} from '../scene/controller'
@@ -105,7 +106,7 @@ export function mapMarkup(){
     </select></label>
     <div id="map-selected"></div>
     <details class="inset" id="original" open><summary>원본 배치도 대조${icon('down',17)}</summary>
-      <p>서울기록원 원도를 새 창에서 열거나 이용 권한이 있는 전체 도판을 겹쳐 볼 수 있습니다. 파일은 이 기기에서만 열립니다.</p>
+      <p>서울기록원 원도를 새 창에서 열거나 이용 권한이 있는 전체 도판을 겹쳐 볼 수 있습니다. 파일은 이 기기에서만 열립니다. JPG·PNG·WebP, 40MiB·2,400만 화소 이하, 한 변은 최대 12,288px입니다.</p>
       <div class="group-links">${external(bySource.get('plan75')!.url,'원본 열기','ghost')}
         <button data-action="map-load" class="primary">${icon('upload',17)}<span id="load-text">내 원도 겹치기</span></button></div>
       <input id="map-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -181,6 +182,7 @@ export class PlanViewer {
     this.url=''
   }
   detach(){
+    this.nextImage++
     if(this.picks)this.finishMarking(false)
     if(this.wide){this.frame=[...focus];this.wide=false}
     this.observer?.disconnect()
@@ -377,30 +379,41 @@ export class PlanViewer {
   }
   private async load(file:File){
     const count=++this.nextImage
-    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>40*1024*1024){
-      el('#map-result',this.root).textContent='40MB 이하의 JPG, PNG, WebP를 선택하세요.'
+    const result=el('#map-result',this.root)
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>fileLimit){
+      result.textContent='40MiB 이하의 JPG, PNG, WebP를 선택하세요.'
       return
     }
-    const url=URL.createObjectURL(file)
-    const preview=new Image()
-    preview.src=url
+    let url=''
     try{
+      const buffer=await file.slice(0,1024*1024).arrayBuffer()
+      if(count!==this.nextImage)return
+      const size=readSize(new Uint8Array(buffer),file.type)
+      if(!size)throw Error('Unsupported header')
+      if(!validSize(...size)){
+        result.textContent='이미지가 너무 큽니다. 총 2,400만 화소 이하, 한 변 최대 12,288px인 도판을 선택하세요.'
+        return
+      }
+      url=URL.createObjectURL(file)
+      const preview=new Image()
+      preview.src=url
       await preview.decode()
-      if(count!==this.nextImage){URL.revokeObjectURL(url);return}
+      if(count!==this.nextImage)return
+      if(!validSize(preview.naturalWidth,preview.naturalHeight))throw Error('Invalid dimensions')
       this.revoke()
       this.alignment=undefined
       this.url=url
       this.bounds=[...sheet]
       const hadRegion=this.wide
+      this.movingSheet=false
+      el<HTMLInputElement>('#alignment',this.root).checked=false
       this.reset()
       if(hadRegion)this.area('reset')
-      if(this.root.isConnected&&this.root.querySelector('#map-result')){
-        el('#map-result',this.root).textContent=`${preview.naturalWidth} × ${preview.naturalHeight} · 자동으로 맞춘 위치는 기준점으로 확인하세요.`
-      }
+      result.textContent=`${preview.naturalWidth} × ${preview.naturalHeight} · 자동으로 맞춘 위치는 기준점으로 확인하세요.`
     }catch{
-      URL.revokeObjectURL(url)
-      const out=this.root.querySelector('#map-result')
-      if(out)out.textContent='이미지를 열 수 없습니다. 파일을 확인하세요.'
+      if(count===this.nextImage)result.textContent='이미지를 열 수 없습니다. 파일을 확인하세요.'
+    }finally{
+      if(url&&this.url!==url)URL.revokeObjectURL(url)
     }
   }
   private zoom(factor:number,x?:number,y?:number){
@@ -432,10 +445,13 @@ export class PlanViewer {
         this.refresh()
         this.svg.focus({preventScroll:true})
         break
-      case 'survey-full':this.frame=[...this.bounds];this.refresh();break
+      case 'survey-full':this.frame=[...this.bounds];this.refresh();this.svg.focus({preventScroll:true});break
       case 'survey-back':this.picks?.pop();this.warning='';this.refresh();this.svg.focus({preventScroll:true});break
       case 'survey-stop':this.finishMarking(false);break
-      case 'sheet-fit':this.alignment=undefined;this.bounds=[...sheet];this.refresh();break
+      case 'sheet-fit':
+        this.alignment=undefined;this.bounds=[...sheet];this.refresh()
+        el('#map-result',this.root).textContent='원도 위치를 초기화했습니다.'
+        break
       case 'remove-sheet':
         this.nextImage++;this.revoke();this.alignment=undefined;this.movingSheet=false
         el<HTMLInputElement>('#alignment',this.root).checked=false

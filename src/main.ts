@@ -25,7 +25,8 @@ const markers=new Markers()
 const pressed=(name:string,state:boolean)=>document.querySelectorAll(`[data-action="${name}"]`).forEach(e=>e.setAttribute('aria-pressed',String(state)))
 let scene:Museum|undefined
 let panel:Panel|undefined
-let history:Panel[]=[]
+interface Visit {panel:Panel;selected?:string;place?:ReturnType<Museum['rememberPlace']>;scroll:number}
+let history:Visit[]=[]
 let selected:Building|undefined
 let index=0,era=0,filter=0,floor=3
 let twilight=false,clean=false,mini=true,intro=true
@@ -167,9 +168,15 @@ function menu(show=false){
       <p>출발점에서 직접 걷거나 자동 걷기를 시작하세요.</p>${routeList(scene?.route?.id)}`
   }
 }
+function pauseInput(){
+  const active=scene?.autoplay
+  scene?.stop()
+  releaseStick()
+  if(active)setTour()
+}
 function dialog(title:string,body:string,photo=false){
   ui.settings.hidden=true;menu()
-  if(scene?.autoplay)scene.tour(false)
+  pauseInput()
   el('#modal-title').textContent=title
   el('#modal-body').innerHTML=body
   ui.modal.classList.toggle('zoom-photo',photo)
@@ -240,22 +247,23 @@ function closePanel(focus=true){
 function openPanel(next:Panel,push=true){
   ui.settings.hidden=true;menu()
   if(next==='profile'&&!selected)return
+  const previous=panel?{panel,selected:selected?.id,scroll:ui.content.scrollTop,
+    place:panel==='profile'?scene?.rememberPlace():undefined}:undefined
   if(panel==='time'&&next!=='time')scene?.clearDetail()
   if(panel==='offer'&&next!=='offer'&&scene?.viewpoint===offer.model)scene.overview()
   if(panel==='map'){
     planViewer.detach()
     if(scene?.regional&&ready)scene.overview()
   }
-  if(scene?.autoplay)scene.tour(false)
+  pauseInput()
   if(!push)history=[]
-  else if(panel&&next!==panel){
-    if(history.at(-1)===next)history.pop()
-    else history.push(panel)
+  else if(previous&&next!==panel){
+    if(history.at(-1)?.panel===next)history.pop()
+    else history.push(previous)
   }
   if(next!=='map'&&next!=='profile'&&next!=='life'&&next!=='basis'){
     selected=undefined
     if(scene?.district.selected){scene.district.select();scene.invalidate()}
-    history=history.filter(v=>v!=='profile')
   }
   panel=next
   ui.title.textContent=titles[next]
@@ -328,7 +336,12 @@ function action(key:string){
     case 'back':{
       const h=history.pop(),keep=history.slice()
       if(!h){closePanel();break}
-      openPanel(h,false);history=keep;ui.back.hidden=!keep.length;break
+      selected=h.selected?byId.get(h.selected):undefined
+      openPanel(h.panel,false)
+      if(h.place&&selected&&ready)scene?.returnToPlace(h.place,selected)
+      else if(h.panel==='map'&&ready){scene?.district.select(selected);scene?.invalidate()}
+      ui.content.scrollTop=h.scroll
+      history=keep;ui.back.hidden=!keep.length;break
     }
     case 'map':case 'time':case 'archive':case 'basis':case 'life':case 'profile':case 'offer':
       if(panel===key)closePanel();else openPanel(key)
@@ -336,7 +349,7 @@ function action(key:string){
     case 'photo-96':timeline(1);break
     case 'photo-prev':timeline(1,(index+3)%4);break
     case 'photo-next':timeline(1,(index+1)%4);break
-    case 'magnify':dialog(photos[index].title,photoFigure(index,true),true);break
+    case 'magnify':dialog(photos[index].title,photoFigure(index,true,scene?.detail?.id),true);break
     case 'dialog-close':ui.modal.close();break
     case 'settings':ui.settings.hidden=!ui.settings.hidden;break
     case 'fullscreen':toggleFull();break
@@ -403,8 +416,10 @@ root.addEventListener('click',e=>{
       intro=false;selected=undefined
       scene!.compare(item)
       const reading=el('#close-reading'),rect=ui.content.getBoundingClientRect()
-      const overflow=reading.getBoundingClientRect().bottom-rect.top-rect.height+8
-      ui.content.scrollTop=Math.max(0,ui.content.scrollTop+overflow)
+      const overflow=reading.getBoundingClientRect().bottom-rect.bottom+8
+      // Leave the selected part of the photo in view on short screens.
+      const marker=el('.magnify .photo-point').getBoundingClientRect()
+      ui.content.scrollTop=Math.max(0,ui.content.scrollTop+Math.min(overflow,marker.top-rect.top-12))
     }
   }
   if(d.viewpoint){
@@ -507,6 +522,7 @@ async function init(){
     const {Museum}=await import('./scene/controller')
     await document.fonts.load('700 22px "Seoul Exhibit Serif"','종합상가연탄쌀')
     scene=new Museum(ui.canvas,quality)
+    scene.allowKeys=()=>!planViewer.marking
     scene.selectListener=select
     scene.screenListener=redraw
     scene.stateListener=state

@@ -121,10 +121,13 @@ export function lifeContent(){
 }
 const byLicense='https://creativecommons.org/licenses/by/4.0/deed.ko'
 const koglLicense='https://www.kogl.or.kr/info/licenseType1.do'
-export function photoFigure(index:number,enlarged=false){
+export function photoFigure(index:number,enlarged=false,active?:string){
   const p=photos[index],s=bySource.get(p.source_ids[0])!
   const img=`<img src="${import.meta.env.BASE_URL}records/${p.file}" alt="${p.alt}" width="900" height="${index===1?606:602}">`
-  return `<figure class="archive-photo">${enlarged?img:`<button class="magnify" aria-label="사진 확대" data-action="magnify">${img}<i class="photo-point" hidden aria-hidden="true"></i><span>${icon('expand',17)}</span></button>`}
+  const clue=details.find(d=>d.photo===p.id&&d.id===active)
+  const enlargedPhoto=clue?`<div class="zoom-mark">${img}<i class="photo-point" aria-hidden="true" style="left:${100*clue.geometry.point[0]/900}%;top:${100*clue.geometry.point[1]/(index===1?606:602)}%"></i></div>
+    <p class="zoom-clue"><b>${clue.title}</b> · ${clue.observation}</p>`:img
+  return `<figure class="archive-photo">${enlarged?enlargedPhoto: `<button class="magnify" aria-label="사진 확대" data-action="magnify">${img}<i class="photo-point" hidden aria-hidden="true"></i><span>${icon('expand',17)}</span></button>`}
     <figcaption><strong>${p.date} · ${external(s.url,s.title,'',12)}</strong>
       <span>서울특별시 · 서울경관기록화 사업 ${p.era===1996?'1995/1996':'2004/2005'}<br>서울연구원 · 서울연구데이터서비스 제공 · 공개본 무변경</span>
       <span>${external(koglLicense,'공공누리 제1유형','',12)}　${external(byLicense,'CC BY 4.0','',12)}</span></figcaption>

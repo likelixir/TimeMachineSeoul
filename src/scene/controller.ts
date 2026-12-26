@@ -7,7 +7,7 @@ import {along,eyeHeight,lengthOf} from './movement'
 import {clamp,distanceTo} from './math'
 import {MotionBudget} from './adaptive'
 
-interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number;eyeTarget?:number;lens?:number}
+interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number;eyeTarget?:number;lens?:number;sourceEye?:number[]}
 const reset=(small=false):Orbit=>({x:small?-36:-69,z:small?-80:-90,yaw:.645,tilt:small?.296:.285,distance:small?280:187})
 export interface FrameInfo {
   x:number;z:number;y:number;yaw:number;pitch:number
@@ -41,6 +41,8 @@ export class Museum {
   screenListener=(info:FrameInfo)=>{}
   selectListener=(block?:Building)=>{}
   stateListener=()=>{}
+  allowKeys=()=>true
+  private fast=false
   private next=0
   private idle=0
   private last=0
@@ -139,7 +141,12 @@ export class Museum {
         if(p.y<18.2){
           let nearest=12
           for(const b of blocks)nearest=Math.min(nearest,distanceTo(b.geometry,p.x,p.z))
-          p.y+=(18.2-p.y)*(1-clamp((nearest-.36)/2.4,0,1))**2
+          // An authored roof study starts less than one metre above its
+          // subject. Enter the free-orbit clearance band continuously.
+          const eye=orbit.sourceEye
+          const lift=eye?Math.min(18.2,Math.max(17.5,eye[1])+.4*((p.x-eye[0])**2+(p.z-eye[2])**2)):18.2
+          const edge=clamp((1.25-nearest)/.9,0,1)
+          p.y=Math.max(eyeHeight,p.y+Math.max(0,lift-p.y)*edge*edge*(3-2*edge))
           camera.lookAt(orbit.x,orbit.eyeTarget??7,orbit.z)
         }
       }
@@ -176,6 +183,12 @@ export class Museum {
     this.budget.sample(time,this.quick,this.software)
     this.draw(this.quick)
   }
+  private get minimumTilt(){
+    const o=this.orbit
+    if(this.regional)return .79
+    if(!o.lens)return .145
+    return Math.asin(clamp((eyeHeight-(o.eyeTarget??7))/o.distance,-.86,.86))
+  }
   private advance(dt:number){
     const k=(key:string)=>Number(this.keys.has(key))
     const dx=k('KeyD')-k('KeyA')+this.stick[0]
@@ -185,7 +198,7 @@ export class Museum {
     if(this.mode==='aerial'){
       this.viewpoint=undefined
       this.orbit.yaw+=dr*dt
-      this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,this.regional?.79:this.orbit.lens?.019:.145,1.545)
+      this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,this.minimumTilt,1.545)
       if(dx||dy)this.pan(-dx*dt*380,dy*dt*380)
       return
     }
@@ -201,12 +214,12 @@ export class Museum {
     const p=this.pose
     p.yaw+=dr*dt*1.26;p.pitch=clamp(p.pitch+dv*dt,-1.3,1.35)
     if(dx||dy){
-      const speed=dt*(k('ShiftLeft')||k('ShiftRight')?4.6:2.12)/Math.max(1,Math.hypot(dx,dy))
+      const speed=dt*(this.fast?4.6:2.12)/Math.max(1,Math.hypot(dx,dy))
       this.district.landscape.collision.step(p,speed*(Math.cos(p.yaw)*dx+Math.sin(p.yaw)*dy),speed*(Math.sin(p.yaw)*dx-Math.cos(p.yaw)*dy))
     }
   }
   stop(){
-    this.keys.clear();this.stick=[0,0];this.autoplay=false
+    this.keys.clear();this.stick=[0,0];this.fast=false;this.autoplay=false
   }
   manual(){
     if(this.autoplay||this.route){
@@ -256,8 +269,23 @@ export class Museum {
     if('photo' in view)this.detail=view
     const {eye:[x,y,z],look:[u,v,w],fov}=view.geometry
     const range=Math.hypot(x-u,y-v,z-w)
-    this.orbit={x:u,z:w,yaw:Math.atan2(u-x,z-w),tilt:Math.asin((y-v)/range),distance:range,lens:fov,eyeTarget:v}
+    this.orbit={x:u,z:w,yaw:Math.atan2(u-x,z-w),tilt:Math.asin((y-v)/range),distance:range,lens:fov,eyeTarget:v,sourceEye:[x,y,z]}
     this.district.select()
+    this.invalidate()
+    this.stateListener()
+  }
+  rememberPlace(){
+    return {mode:this.mode,orbit:{...this.orbit},pose:{...this.pose},
+      route:this.route,progress:this.progress}
+  }
+  returnToPlace(place:ReturnType<Museum['rememberPlace']>,b:Building){
+    this.aerial()
+    this.mode=place.mode
+    this.orbit={...place.orbit}
+    this.pose={...place.pose}
+    this.route=place.route
+    this.progress=place.progress
+    this.district.select(b)
     this.invalidate()
     this.stateListener()
   }
@@ -313,7 +341,7 @@ export class Museum {
     }else{
       this.viewpoint=undefined
       this.orbit.yaw-=dx*.005
-      this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,this.regional?.79:this.orbit.lens?.019:.145,1.55)
+      this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,this.minimumTilt,1.55)
     }
   }
   private register(){
@@ -358,15 +386,17 @@ export class Museum {
     canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release)
     canvas.addEventListener('lostpointercapture',e=>this.ptrs.delete(e.pointerId))
     window.addEventListener('keydown',e=>{
-      if(e.altKey||e.metaKey||e.ctrlKey||(e.target instanceof Element&&e.target.matches('input,textarea,select,[contenteditable]')))return
+      if(e.defaultPrevented||!this.allowKeys()||e.repeat||e.altKey||e.metaKey||e.ctrlKey||(e.target instanceof Element&&e.target.matches('input,textarea,select,[contenteditable]')))return
       if(!['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowRight','ArrowDown','ArrowLeft','ShiftLeft','ShiftRight'].includes(e.code))return
-      if(document.querySelector('dialog[open]')||e.code.startsWith('Shift')&&this.mode!=='walk')return
+      if(document.querySelector('dialog[open]'))return
+      this.fast=e.shiftKey
+      if(e.code.startsWith('Shift'))return
       e.preventDefault()
       this.manual()
       this.keys.add(e.code)
       this.invalidate(true)
     })
-    window.addEventListener('keyup',e=>this.keys.delete(e.code))
+    window.addEventListener('keyup',e=>{this.fast=e.shiftKey;this.keys.delete(e.code)})
     window.addEventListener('blur',()=>{
       this.stop();this.ptrs.clear();this.stateListener()
     })

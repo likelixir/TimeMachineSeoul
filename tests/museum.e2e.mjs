@@ -169,6 +169,12 @@ test('배치도 · 71개 주거동과 9개 시설, 양방향 선택, 인접지�
   await expect(overlay).toHaveAttribute('width','3100')
   await click('survey-start')
   await expect(p.locator('#survey-step')).toContainText('1 / 4')
+  const beforeAlign=await settled()
+  await click('survey-full')
+  await p.keyboard.press('ArrowLeft')
+  await p.keyboard.press('w')
+  const onSheet=await settled()
+  expect(onSheet.orbit).toEqual(beforeAlign.orbit)
   await sheet.press('ArrowUp')
   await sheet.press('Enter')
   await expect(p.locator('#survey-step')).toContainText('2 / 4')
@@ -193,6 +199,13 @@ test('배치도 · 71개 주거동과 9개 시설, 양방향 선택, 인접지�
   expect(Math.abs(correction[5]-7)).toBeLessThan(1.6)
   await click('sheet-fit')
   expect(await overlay.getAttribute('transform')).toBeNull()
+  await expect(p.locator('#map-result')).toContainText('초기화')
+  const oversized=Buffer.from(png,'base64')
+  oversized.writeUInt32BE(12000,16)
+  oversized.writeUInt32BE(12000,20)
+  await file.setInputFiles({name:'oversized.png',mimeType:'image/png',buffer:oversized})
+  await expect(p.locator('#map-result')).toContainText('너무 큽니다')
+  await expect(overlay).toHaveAttribute('href',/^blob:/)
   await click('remove-sheet')
   await expect(overlay).toHaveCount(0)
   await file.setInputFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('invalid')})
@@ -292,6 +305,8 @@ test('탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시
   const {page:p,click,snap,settled,go}=g
   const route=routes.find(r=>r.id==='shops')
   await go('shops')
+  await p.keyboard.press('Shift+Tab')
+  expect((await settled()).route).toBe('shops')
   await click('play')
   await p.waitForFunction(()=>window.exhibitQA.snapshot().progress>.17)
   await click('play')
@@ -492,6 +507,16 @@ test.describe('모바일',()=>{
     await settled()
     await expect(stick).toBeHidden()
     await expect(p.locator('.archive-photo img')).toBeInViewport({ratio:.55})
+    for(const id of ['detail-balcony','detail-antenna']){
+      await p.locator(`[data-detail="${id}"]`).tap()
+      await settled()
+      await expect(p.locator('.magnify .photo-point')).toBeInViewport({ratio:.93})
+      await expect(p.locator(`[data-detail="${id}"]`)).toBeInViewport({ratio:.9})
+      await p.locator('.magnify').tap()
+      await expect(p.locator('.zoom-clue')).toContainText(details.find(d=>d.id===id).title)
+      await expect(p.locator('#modal .zoom-mark .photo-point')).toBeInViewport({ratio:.99})
+      await click('dialog-close')
+    }
     await checkPage(p)
     await click('close')
     await click('home')
@@ -502,6 +527,11 @@ test.describe('모바일',()=>{
     await checkPage(p)
     await p.setViewportSize({width:844,height:390})
     await settled();await checkPage(p)
+    await click('close')
+    for(const [width,height] of [[320,640],[640,360]]){
+      await p.setViewportSize({width,height})
+      await settled();await checkPage(p)
+    }
     await session.detach()
   })
 })
@@ -521,4 +551,77 @@ test('WebGL 2가 없을 때도 도면과 사진 기록 이용',async({page:p})=>
   await p.locator('[data-era="1"]').click()
   await expect(p.locator('.archive-photo img')).toBeVisible()
   expect(errors.filter(e=>!e.includes('Error creating WebGL context'))).toEqual([])
+})
+
+test('장소 기록에서 공고·사진·인접지를 다녀와도 동 선택과 카메라를 복원',async({gallery:g})=>{
+  const {page:p,click,settled}=g
+  const b=plan.buildings.find(b=>b.id==='unknown-E1')
+  await p.mouse.click(...await point(p,b.geometry.x,14.3,b.geometry.z))
+  const first=await settled()
+  expect(first.selected).toBe(b.id)
+  for(const action of ['offer','photo-96','map']){
+    await p.locator(`.profile [data-action="${action}"]`).click()
+    if(action==='map')await click('neighbors')
+    if(action==='photo-96')await p.locator('[data-viewpoint]').click()
+    await settled()
+    expect(await p.locator('#panel-back').isVisible()).toBe(true)
+    await click('back')
+    const next=await settled()
+    expect(next.surface).toBe('profile')
+    expect(next.selected).toBe(first.selected)
+    expect(next.orbit).toEqual(first.orbit)
+    expect(next.regional).toBe(false)
+    await expect(p.locator('.profile h2')).toContainText('15평형')
+  }
+})
+
+test('사진과 공고의 수평 회전에서 첫 5px에 카메라가 뜨지 않음',async({gallery:g})=>{
+  const {page:p,click,settled}=g
+  const check=async()=>{
+    const q=await settled()
+    await drag(p,[478,410],[483,410],1)
+    const turn=await settled()
+    expect(turn.viewpoint).toBeUndefined()
+    expect(turn.lens).toBe(q.lens)
+    expect(Math.abs(turn.yaw-q.yaw)).toBeCloseTo(.025,4)
+    expect.soft(Math.abs(turn.y-q.y),q.viewpoint).toBeLessThan(.08)
+  }
+  await click('archive')
+  await click('offer')
+  await check()
+  await click('time')
+  await p.locator('[data-era="1"]').click()
+  for(const [i,photo] of photos.slice(0,4).entries()){
+    if(i)await click('photo-next')
+    for(const d of details.filter(d=>d.photo===photo.id)){
+      await p.locator(`[data-detail="${d.id}"]`).click()
+      await check()
+    }
+  }
+})
+
+
+test('3D 로딩 동안에도 처음 보는 장면과 전시 해설을 이용',async({page:p})=>{
+  const errors=await localOnly(p,origin)
+  let resume
+  const gate=new Promise(resolve=>{resume=resolve})
+  await p.route('**/assets/pbr/day.hdr',async request=>{
+    await gate
+    return request.fallback()
+  })
+  try{
+    await p.goto('/?qa',{waitUntil:'domcontentloaded'})
+    await expect(p.locator('#loading')).toBeVisible()
+    await expect(p.locator('.placeholder')).toBeVisible()
+    expect(await p.locator('.placeholder').evaluate(e=>getComputedStyle(e).backgroundImage)).toContain('start-wide.jpg')
+    await p.locator('nav [data-action=archive]').click()
+    await expect(p.locator('#archive-results a')).toHaveCount(links.length)
+    await p.locator('[data-action=offer]').first().click()
+    await expect(p.locator('.purchase')).toContainText('1975년')
+  }finally{resume()}
+  await p.waitForFunction(()=>window.exhibitQA?.snapshot().viewpoint==='aid-example',null,{timeout:50000})
+  await expect(p.locator('.placeholder')).toBeHidden()
+  await expect(p.locator('#floor-band')).toBeVisible()
+  await expect(p.locator('#city')).toHaveCSS('opacity','1')
+  expect(errors).toEqual([])
 })
