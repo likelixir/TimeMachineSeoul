@@ -11,7 +11,14 @@ await view.start()
 function snap(label) {
   const gl=view.renderer.getContext()
   gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
-  return {...view.info,label,gl:gl.getError(),time:performance.now()}
+  const breakdown={}
+  view.district.scene.traverseVisible(o=>{
+    if(!o.isMesh)return
+    const name=o.name||o.material.name||o.material.type
+    const per=(o.geometry.index?.count??o.geometry.attributes.position.count)/3
+    breakdown[name]=(breakdown[name]??0)+per*(o.count??1)
+  })
+  return {...view.info,label,gl:gl.getError(),time:performance.now(),breakdown}
 }
 const initial=snap('base')
 function camera(x,z,yaw,tilt,distance,moving=false){

@@ -1,3 +1,4 @@
+import regionData from '../data/region.json'
 import planData from '../data/plan.json'
 import sourceData from '../data/sources.json'
 import routesData from '../data/routes.json'
@@ -15,6 +16,7 @@ export const plan=planData as unknown as Plan & {
   clusters: typeof planData.clusters
   areas: (RecordMeta & {name:string;geometry:{points:XY[]};kind:'school'|'district'})[]
 }
+export const region=regionData
 export const routes=routesData as Route[]
 export const viewpoints=sightlines
 export type Viewpoint=typeof sightlines[number]

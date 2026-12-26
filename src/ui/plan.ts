@@ -1,4 +1,4 @@
-import {blocks,bySource,label,plan,routes,typeName} from '../records'
+import {blocks,bySource,label,plan,routes,typeName,region} from '../records'
 import type {Building,XY} from '../types'
 import type {FrameInfo} from '../scene/controller'
 import {el,escape,external,icon,iconButton} from './icons'
@@ -122,6 +122,17 @@ export function mapSelection(b?:Building) {
   `<p class="map-help">도식에서 건물을 고르면 3D로 이동합니다. 동 번호는 미판독이며 윤곽과 평형은 묶음별 추정입니다.</p>`
 }
 
+export function regionalInfo(id=''){
+  const a=plan.areas.find(a=>a.id===id)
+  const records=Object.entries(region.units).map(([key,n])=>
+    `<button data-district="${key}" aria-pressed="${key===id}"><b>${key.at(-1)}단지</b>${n.toLocaleString('ko')}호</button>`).join('')
+  return `<div class="area-read">
+    <div class="row"><strong>${region.countYear}년 당시 주택 수</strong>${external(bySource.get(region.countSource)!.url,'송파구의회','source-link',14)}</div>
+    <div class="area-cards">${records}</div>
+    <p>${a?`<strong>${escape(a.name)}</strong> ${a.kind==='school'?'용도 미확인 · ':''}${escape(a.notes)}`:id==='district-3'?'3단지에만 주거동을 묶음 단위로 표현했습니다. 개별 동 번호는 확인되지 않았습니다.':escape(region.notes)}</p>
+    </div>`
+}
+
 type Vec=number[]
 const bounded=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x))
 /** Object URLs are local to the tab. Files never reach a server or persistent storage. */
@@ -133,6 +144,7 @@ export class PlanViewer {
   private nextImage=0
   private movingSheet=false
   private wide=false
+  get neighbors(){return this.wide}
   private anchorOpen=false
   private svg!:SVGSVGElement
   private root!:HTMLElement
@@ -153,6 +165,7 @@ export class PlanViewer {
     this.url=''
   }
   detach(){
+    if(this.wide){this.frame=[...focus];this.wide=false}
     this.observer?.disconnect()
     this.pointers.clear()
     this.movingSheet=false
@@ -271,7 +284,9 @@ export class PlanViewer {
       this.revoke()
       this.url=url
       this.bounds=[...sheet]
+      const hadRegion=this.wide
       this.reset()
+      if(hadRegion)this.area('reset')
       if(this.root.isConnected&&this.root.querySelector('#map-result')){
         el('#map-result',this.root).textContent=`${preview.naturalWidth} × ${preview.naturalHeight} · 자동으로 맞춘 위치는 기준점으로 확인하세요.`
       }

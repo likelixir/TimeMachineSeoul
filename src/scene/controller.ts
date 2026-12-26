@@ -1,16 +1,18 @@
 import * as T from 'three'
 import type {Building,Mode,Quality,WalkPose,XY} from '../types'
-import {routes,startPose,type Route,type Viewpoint} from '../records'
+import {routes,startPose,region,type Route,type Viewpoint} from '../records'
 import {District} from './district'
 import {setupRenderer} from './light'
 import {along,eyeHeight,lengthOf} from './movement'
-import {clamp} from './math'
+import {clamp,distanceTo} from './math'
+import {blocks} from '../records'
 
-interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number}
+interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number;eyeTarget?:number;lens?:number}
 const reset=(small=false):Orbit=>({x:small?-36:-69,z:small?-80:-90,yaw:.645,tilt:small?.296:.285,distance:small?280:187})
 export interface FrameInfo {
   x:number;z:number;y:number;yaw:number;pitch:number
   mode:Mode;quality:Quality;dusk:boolean;moving:boolean;calls:number;triangles:number;viewpoint?:string
+  regional:boolean;area?:string
   width:number;height:number;selected?:string;route?:string;progress:number;playing:boolean
 }
 export class Museum {
@@ -23,6 +25,8 @@ export class Museum {
   pose:WalkPose=startPose(routes[0])
   route?:Route
   viewpoint?:Viewpoint
+  regional=false
+  regionScale=1
   progress=0
   autoplay=false
   keys=new Set<string>()
@@ -75,23 +79,35 @@ export class Museum {
     const stats=this.renderer.info.render
     return {x:p.x,z:p.z,y:p.y,yaw:this.heading,pitch:r.x,mode:this.mode,quality:this.quality,
       dusk:this.dusk,moving:this.quick,viewpoint:this.viewpoint?.id,calls:stats.calls,triangles:stats.triangles,width:this.canvas.width,height:this.canvas.height,
-      selected:this.district.selected?.id,route:this.route?.id,progress:this.progress,playing:this.autoplay}
+      regional:this.regional,area:this.district.activeArea||undefined,selected:this.district.selected?.id,route:this.route?.id,progress:this.progress,playing:this.autoplay}
   }
   draw(quick:boolean){
     const {canvas,camera,renderer,mode,pose,orbit}=this
     const w=this.width=Math.max(1,canvas.clientWidth),h=this.height=Math.max(1,canvas.clientHeight)
-    // Resolve fine edges by extra samples only at rest. The context has no
-    // multisampling cost during a walk, including software-only WebGL.
+    // Desktop contexts use edge multisampling. Reduce the working buffer
+    // while the camera is active on a software rasterizer.
     const ideal=this.quality==='high'?Math.max(1.5,Math.min(2,devicePixelRatio)):
       this.quality==='low'?(w<720?1.2:.82):Math.max(1,Math.min(1.32,devicePixelRatio))
     const budget=this.quality==='high'?3800000:this.quality==='balanced'?2110000:960000
     const ratio=Math.min(ideal,Math.sqrt(budget/(w*h)))
-    const dpr=quick?(this.software?Math.min(.75,360/Math.max(w,h)):Math.min(1,ratio)) :ratio
+    const motionBudget=this.quality==='high'?580:this.quality==='low'?380:mode==='walk'?424:400
+    const dpr=quick?(this.software?Math.min(.8,motionBudget/Math.max(w,h)):Math.min(1,ratio)):ratio
     const rw=Math.round(w*dpr),rh=Math.round(h*dpr)
     if(canvas.width!==rw||canvas.height!==rh)renderer.setSize(rw,rh,false)
     camera.aspect=w/h
     camera.fov=mode==='walk'?(w<h?68:57):w<h?57:43
-    if(this.viewpoint&&mode==='aerial'){
+    camera.far=2700
+    if(this.regional){
+      const {width,height}=region.geometry
+      camera.fov=42
+      const fit=Math.max((width+210)/camera.aspect,height+250)
+      orbit.distance=this.regionScale*(fit*.5/Math.tan(21*Math.PI/180)+210)
+      camera.far=Math.max(6750,orbit.distance+3600)
+      const radius=orbit.distance*Math.cos(orbit.tilt)
+      camera.position.set(orbit.x-Math.sin(orbit.yaw)*radius,orbit.distance*Math.sin(orbit.tilt),orbit.z+Math.cos(orbit.yaw)*radius)
+      camera.rotation.set(-orbit.tilt,-orbit.yaw,0,'YXZ')
+      camera.near=20
+    }else if(this.viewpoint&&mode==='aerial'){
       const {eye,look,fov}=this.viewpoint.geometry
       camera.fov=fov
       camera.position.fromArray(eye)
@@ -104,15 +120,28 @@ export class Museum {
       camera.near=.062
     }else{
       // Keep the close orbit above the roof stairwells, preserving its look-at point.
-      const tilt=Math.max(orbit.tilt,Math.asin(11.2/orbit.distance))
+      const tilt=orbit.lens?orbit.tilt:Math.max(orbit.tilt,Math.asin(11.2/orbit.distance))
       const radius=orbit.distance*Math.cos(tilt)
-      camera.position.set(orbit.x-Math.sin(orbit.yaw)*radius,7+orbit.distance*Math.sin(tilt),orbit.z+Math.cos(orbit.yaw)*radius)
+      camera.position.set(orbit.x-Math.sin(orbit.yaw)*radius,(orbit.eyeTarget??7)+orbit.distance*Math.sin(tilt),orbit.z+Math.cos(orbit.yaw)*radius)
       camera.rotation.set(-tilt,-orbit.yaw,0,'YXZ')
       camera.near=.65
+      if(orbit.lens){
+        // Continue a photograph-inspired orbit without jumping to a new
+        // lens. Raise it smoothly when it approaches the top of a slab.
+        camera.fov=orbit.lens
+        camera.near=.3
+        const p=camera.position
+        if(p.y<18.2){
+          let nearest=12
+          for(const b of blocks)nearest=Math.min(nearest,distanceTo(b.geometry,p.x,p.z))
+          p.y+=(18.2-p.y)*(1-clamp((nearest-1)/11,0,1))**2
+          camera.lookAt(orbit.x,orbit.eyeTarget??7,orbit.z)
+        }
+      }
     }
     camera.updateProjectionMatrix()
     this.quick=quick
-    this.district.draw(camera,quick,mode==='walk')
+    this.district.draw(camera,quick,mode==='walk',this.regional)
     this.frame++
     this.screenListener(this.info)
   }
@@ -150,7 +179,7 @@ export class Museum {
     if(this.mode==='aerial'){
       this.viewpoint=undefined
       this.orbit.yaw+=dr*dt
-      this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,.145,1.545)
+      this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,this.regional?.79:this.orbit.lens?.019:.145,1.545)
       if(dx||dy)this.pan(-dx*dt*380,dy*dt*380)
       return
     }
@@ -179,6 +208,7 @@ export class Museum {
     }
   }
   startWalk(route?:Route,block?:Building){
+    if(this.regional)this.overview()
     this.stop();this.mode='walk';this.viewpoint=undefined
     this.route=route
     this.progress=0
@@ -186,7 +216,7 @@ export class Museum {
     if(route?.id==='center'&&this.width<this.height)this.pose.yaw+=.135
     this.district.select(undefined)
     this.canvas.focus({preventScroll:true})
-    this.invalidate()
+    this.invalidate(this.software)
     this.stateListener()
   }
   tour(toggle:boolean){
@@ -198,6 +228,9 @@ export class Museum {
   aerial(home=false){
     this.stop()
     this.mode='aerial'
+    if(this.regional&&!home)this.orbit=reset(this.width<720)
+    this.regional=false
+    this.district.activeArea=''
     this.viewpoint=undefined
     this.route=undefined
     this.progress=0
@@ -209,7 +242,7 @@ export class Museum {
     this.viewpoint=view
     const {eye:[x,y,z],look:[u,v,w],fov}=view.geometry
     const range=Math.hypot(x-u,y-v,z-w)
-    this.orbit={x:u,z:w,yaw:Math.atan2(u-x,z-w),tilt:Math.max(.155,Math.asin((y-v)/range)),distance:Math.max(46,range*fov/43)}
+    this.orbit={x:u,z:w,yaw:Math.atan2(u-x,z-w),tilt:Math.asin((y-v)/range),distance:range,lens:fov,eyeTarget:v}
     this.district.select()
     this.invalidate()
     this.stateListener()
@@ -220,6 +253,17 @@ export class Museum {
     this.district.select(b)
     this.invalidate()
   }
+  showRegion(id=''){
+    if(!this.regional){
+      this.aerial()
+      this.regional=true
+      this.regionScale=1
+      this.orbit={x:region.geometry.origin[0],z:region.geometry.origin[1],distance:2350,tilt:1.19,yaw:0}
+      this.district.select()
+    }
+    this.district.activeArea=id
+    this.invalidate();this.stateListener()
+  }
   overview(){
     this.aerial()
     this.orbit={x:0,z:-15,distance:this.width<this.height?1230:760,yaw:0,tilt:1.44}
@@ -228,14 +272,15 @@ export class Museum {
   zoom(amount:number){
     if(this.mode==='walk')return
     this.viewpoint=undefined
-    this.orbit.distance=clamp(this.orbit.distance*amount,41,1310)
+    if(this.regional)this.regionScale=clamp(this.regionScale*amount,.58,1.21)
+    else this.orbit.distance=clamp(this.orbit.distance*amount,41,1310)
     this.invalidate(true)
   }
   private pan(dx:number,dy:number){
     this.viewpoint=undefined
     const factor=this.orbit.distance/this.height*.71,yaw=this.orbit.yaw
-    this.orbit.x=clamp(this.orbit.x+(-dx*Math.cos(yaw)+dy*Math.sin(yaw))*factor,-285,270)
-    this.orbit.z=clamp(this.orbit.z+(-dx*Math.sin(yaw)-dy*Math.cos(yaw))*factor,-295,275)
+    this.orbit.x=clamp(this.orbit.x+(-dx*Math.cos(yaw)+dy*Math.sin(yaw))*factor,this.regional?-914:-285,this.regional?520:270)
+    this.orbit.z=clamp(this.orbit.z+(-dx*Math.sin(yaw)-dy*Math.cos(yaw))*factor,this.regional?-887:-295,275)
   }
   setQuality(q:Quality){
     if(this.quality===q)return
@@ -253,7 +298,7 @@ export class Museum {
     }else{
       this.viewpoint=undefined
       this.orbit.yaw-=dx*.005
-      this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,.145,1.55)
+      this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,this.regional?.79:this.orbit.lens?.019:.145,1.55)
     }
   }
   private register(){

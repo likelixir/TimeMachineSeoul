@@ -1,0 +1,222 @@
+{
+  "version": "156.0.8078.79",
+  "build": "dev",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "os": "linux x64",
+  "node": "v24.22.3",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "first": 4562.799999999814,
+      "error": 0,
+      "quality": "balanced",
+      "calls": 15,
+      "triangles": 42460,
+      "buffer": [
+        1440,
+        826
+      ],
+      "fcp": 348,
+      "requests": 77,
+      "size": 11290378,
+      "aerial": {
+        "key": "ArrowRight",
+        "frames": 40,
+        "elapsed": 3130.4000000003725,
+        "firstMotion": 103.60000000037235,
+        "fps": 13.146806000337097,
+        "wholeFps": 12.77791975466242,
+        "frameMedian": 83.29999999999927,
+        "frameP95": 83.39999999999964,
+        "calls": 11,
+        "triangles": 11740,
+        "buffer": [
+          412,
+          236
+        ],
+        "distance": 358.01268170886044,
+        "yawDelta": 2.9998666666666685,
+        "settledAfterRelease": 690.6999999992549,
+        "settled": {
+          "time": 8431.699999999255,
+          "calls": 13,
+          "triangles": 42286,
+          "width": 1440,
+          "height": 826
+        }
+      },
+      "walk": {
+        "time": 11364.399999999441,
+        "calls": 113,
+        "triangles": 420986,
+        "width": 1440,
+        "height": 826,
+        "switchTime": 2928.5999999996275
+      },
+      "walkMotion": {
+        "key": "w",
+        "frames": 46,
+        "elapsed": 4189.899999999441,
+        "firstMotion": 126.29999999999927,
+        "fps": 11.392693485911032,
+        "wholeFps": 10.978782309841794,
+        "frameMedian": 83.39999999999964,
+        "frameP95": 133.3000000000011,
+        "calls": 17,
+        "triangles": 12524,
+        "buffer": [
+          460,
+          264
+        ],
+        "distance": 8.444525333333535,
+        "yawDelta": 0,
+        "settledAfterRelease": 1853.2999999998137,
+        "settled": {
+          "time": 17414.199999999255,
+          "calls": 116,
+          "triangles": 428080,
+          "width": 1440,
+          "height": 826
+        }
+      },
+      "warmMotion": {
+        "key": "w",
+        "frames": 50,
+        "elapsed": 3653.5999999996275,
+        "firstMotion": 59.800000000373984,
+        "fps": 14.000400011428908,
+        "wholeFps": 13.685132472083724,
+        "frameMedian": 66.70000000000073,
+        "frameP95": 83.40000000000146,
+        "calls": 19,
+        "triangles": 14100,
+        "buffer": [
+          460,
+          264
+        ],
+        "distance": 7.41971733333346,
+        "yawDelta": 0,
+        "settledAfterRelease": 1823,
+        "settled": {
+          "time": 22897.199999999255,
+          "calls": 116,
+          "triangles": 436202,
+          "width": 1440,
+          "height": 826
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "first": 3187.5,
+      "error": 0,
+      "quality": "low",
+      "calls": 12,
+      "triangles": 20860,
+      "buffer": [
+        468,
+        883
+      ],
+      "fcp": 312,
+      "requests": 77,
+      "size": 11290378,
+      "aerial": {
+        "key": "ArrowRight",
+        "frames": 77,
+        "elapsed": 3077.2000000001863,
+        "firstMotion": 46.69999999999982,
+        "fps": 25.475998927326362,
+        "wholeFps": 25.022747952682742,
+        "frameMedian": 33.399999999999636,
+        "frameP95": 50.100000000000364,
+        "calls": 10,
+        "triangles": 9232,
+        "buffer": [
+          201,
+          380
+        ],
+        "distance": 533.9664871460175,
+        "yawDelta": 2.983166666666663,
+        "settledAfterRelease": 269.79999999981374,
+        "settled": {
+          "time": 6569.5,
+          "calls": 12,
+          "triangles": 26408,
+          "width": 468,
+          "height": 883
+        }
+      },
+      "walk": {
+        "time": 8853,
+        "calls": 97,
+        "triangles": 333786,
+        "width": 468,
+        "height": 883,
+        "switchTime": 2279
+      },
+      "walkMotion": {
+        "key": "w",
+        "frames": 72,
+        "elapsed": 4086.2000000001863,
+        "firstMotion": 143.599999999813,
+        "fps": 18.283889575607745,
+        "wholeFps": 17.620282903430258,
+        "frameMedian": 50,
+        "frameP95": 83.30000000000109,
+        "calls": 16,
+        "triangles": 11950,
+        "buffer": [
+          201,
+          380
+        ],
+        "distance": 8.45130933333348,
+        "yawDelta": 0,
+        "settledAfterRelease": 741.2999999998137,
+        "settled": {
+          "time": 13686.200000000186,
+          "calls": 99,
+          "triangles": 334892,
+          "width": 468,
+          "height": 883
+        }
+      },
+      "warmMotion": {
+        "key": "w",
+        "frames": 83,
+        "elapsed": 3584.7000000001863,
+        "firstMotion": 44.200000000186265,
+        "fps": 23.542246849071237,
+        "wholeFps": 23.153959885065888,
+        "frameMedian": 49.899999999999636,
+        "frameP95": 50.10000000000218,
+        "calls": 18,
+        "triangles": 13538,
+        "buffer": [
+          201,
+          380
+        ],
+        "distance": 7.419929333333473,
+        "yawDelta": 0,
+        "settledAfterRelease": 759.9000000003725,
+        "settled": {
+          "time": 18035.900000000373,
+          "calls": 100,
+          "triangles": 339186,
+          "width": 468,
+          "height": 883
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -100,11 +100,11 @@ export function storeParts(b:Building,detail:boolean) {
     add('cement','#e6dec8',-w*.32,h+2.157,-3.7,3.67,.15,4.2)
   }else{
     add('satin',rice?'#884223':'#305b55',0,3.27,front+.038,w-.28,.974,.194)
-    if(detail){
+    {
       add('matte','#785433',-1.74,.355,front+.518,1.74,.179,.82)
-      for(let i=0;i<7;i++)add('matte','#9d7852',-2.491+i*.25,.472,front+.57,.202,.054,.927)
+      if(detail)for(let i=0;i<7;i++)add('matte','#9d7852',-2.491+i*.25,.472,front+.57,.202,.054,.927)
       add('satin','#c99e6e',1.938,.779,front+.52,1.036,1.013,.763)
-      for(let i=0;i<5;i++)add('matte','#8b6343',1.94,.36+i*.21,front+.917,1.077,.046,.062)
+      if(detail)for(let i=0;i<5;i++)add('matte','#8b6343',1.94,.36+i*.21,front+.917,1.077,.046,.062)
       add('matte','#664832',1.934,1.306,front+.52,1.142,.088,.869)
     }
   }
@@ -112,12 +112,12 @@ export function storeParts(b:Building,detail:boolean) {
 }
 
 /** Repeated straw-wrapped bales or briquettes with recessed holes. */
-function addStock(group:T.Group,b:Building) {
+function addStock(group:T.Group,b:Building,simple=false) {
   const f=b.geometry, rice=b.kind==='rice',rng=random(seedOf(b.id))
-  const unit=rice?new T.SphereGeometry(.5,15,9):new T.CylinderGeometry(.074,.075,.142,20)
+  const unit=rice?new T.SphereGeometry(.5,simple?8:15,simple?5:9):new T.CylinderGeometry(.074,.075,.142,simple?6:20)
   const m=new T.MeshLambertMaterial({color:rice?stock:'#4b4947'})
   const goods=new T.InstancedMesh(unit,m,144)
-  const ties=new T.InstancedMesh(new T.TorusGeometry(.266,.012,5,28),new T.MeshLambertMaterial({color:0x87673e}),30)
+  const ties=new T.InstancedMesh(new T.TorusGeometry(.266,.012,simple?3:5,simple?10:28),new T.MeshLambertMaterial({color:0x87673e}),30)
   const holes=new T.InstancedMesh(new T.CircleGeometry(.008,8).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x0e0c09}),456)
   let q=0,tw=0,hole=0
   // Reference dimensions for common household briquettes, not a stock inventory.
@@ -138,7 +138,7 @@ function addStock(group:T.Group,b:Building) {
         const [px,pz]=world(f,u+side*.194,f.depth*.5+.439)
         ties.setMatrixAt(tw++,new T.Matrix4().makeRotationY(a+Math.PI/2).scale(new T.Vector3(1.1,.72,1)).setPosition(px,y,pz))
       }
-    }else if(layer===top){
+    }else if(!simple&&layer===top){
       for(const n of [1,6,12]){
         for(let i=0;i<n;i++){
           const r=n===1?0:n===6?.03:.055
@@ -161,12 +161,14 @@ export function shops(buildings:Building[],surfaces:Surfaces){
   const signs=new Map<string,T.Texture>()
   const lowParts=(b:Building)=>storeParts(b,false).map(part=>{
     // One program and instancing batch for all nine stores outside the pedestrian view.
+    if(part[0]==='brick')part[1]='#a95d42'
+    if(part[0]==='glass')part[1]='#525e68'
     part[0]='matte'
     return part
   })
   const overview=batches(buildings.flatMap(lowParts),surfaces,true)
   group.add(overview)
-  const entrances:{b:Building;sign:T.Mesh}[]=[]
+  const entrances:{b:Building;sign:T.Mesh;display:T.Group}[]=[]
   for(const b of buildings){
     const f=b.geometry, mall=b.kind==='mall',rice=b.kind==='rice'
     const lo=batches(lowParts(b),surfaces,true)
@@ -182,16 +184,21 @@ export function shops(buildings:Building[],surfaces:Surfaces){
     sign.position.set(x,mall?6.732:3.27,z)
     sign.rotation.y=-f.angle*deg;sign.receiveShadow=true
     group.add(sign)
-    entrances.push({b,sign})
+    const display=new T.Group()
+    display.visible=false
+    group.add(display)
+    entrances.push({b,sign,display})
   }
   function update(cam:T.Camera,moving:boolean){
     const {x,y,z}=cam.position
     const layered=!moving&&y<46
     overview.visible=!layered
-    for(const {b,sign} of entrances){
+    for(const {b,sign,display} of entrances){
       const hi=near.get(b)!
       const d=Math.hypot(b.geometry.x-x,3-y,b.geometry.z-z)
       sign.visible=d<(moving?54:117)
+      display.visible=moving&&d<25&&(b.kind==='coal'||b.kind==='rice')
+      if(display.visible&&display.children.length===0)addStock(display,b,true)
       const show=layered&&d<(b.kind==='mall'?61:40)
       if(show&&hi.userData.quality!==surfaces.quality){
         if(hi.userData.structure)releaseInstances(hi.userData.structure)

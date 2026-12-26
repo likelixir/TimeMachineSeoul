@@ -42,7 +42,11 @@ for(const mobile of [false,true]){
     await action('settings');await click('[data-quality="'+quality+'"]');await action('settings')
   }
   await shot('aerial')
-  if(!['first','mobile-first'].includes(mode)){
+  if(mode==='region'){
+    await action('map');await action('neighbors');await click('.regional-labels [data-district="district-2"]')
+    await shot('area')
+    await action('map-fit');await shot('return')
+  }else if(!['first','mobile-first'].includes(mode)){
     await action('routes');await shot('routes')
     await click('[data-route="lane"]');await shot('walk')
     if(mode!=='brief'){
@@ -54,6 +58,9 @@ for(const mobile of [false,true]){
     }
     await action('home')
     await action('map');await shot('plan')
+    await action('neighbors')
+    await click('.regional-labels [data-district="district-2"]');await shot('area')
+    await action('map-fit')
     await action('time');await click('[data-era="1"]');await shot('photo')
     await click('[data-viewpoint="look-alley"]');await shot('compare')
     if(!mobile){

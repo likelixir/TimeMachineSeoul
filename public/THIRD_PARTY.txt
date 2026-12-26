@@ -1,0 +1,54 @@
+TimeMachineSeoul | 참고 자료 및 오픈소스 고지
+
+사진
+서울특별시 서울경관기록화 사업. 서울연구원 서울연구데이터서비스 제공.
+각 사진 상세 페이지는 공공누리 제1유형 및 CC BY 4.0 조건을 표시한다.
+공개 JPG 파일을 수정 없이 수록했다. 이 전시는 제공 기관과 별도의 연구용 모형이다.
+https://www.kogl.or.kr/info/licenseType1.do
+https://creativecommons.org/licenses/by/4.0/deed.ko
+
+01R03803Da3000.jpg | 잠실주공3단지와 롯데월드 · 301동과 304동 | 1996년 8월
+https://data.si.re.kr/photo/01R03803Da3000
+서울경관기록화 사업 1995/1996, 서울특별시 · 서울연구데이터서비스, 서울연구원 · 공공누리 제1유형 / CC BY 4.0 · 공개본 무변경
+
+01R03801Da3000.jpg | 잠실아파트단지와 롯데월드 | 1996년 5월
+https://data.si.re.kr/photo/01R03801Da3000
+서울경관기록화 사업 1995/1996, 서울특별시 · 서울연구데이터서비스, 서울연구원 · 공공누리 제1유형 / CC BY 4.0 · 공개본 무변경
+
+01R03415Da0000.jpg | 잠실주공3단지아파트 · 349동 | 1996년 10월
+https://data.si.re.kr/node/52989
+서울경관기록화 사업 1995/1996, 서울특별시 · 서울연구데이터서비스, 서울연구원 · 공공누리 제1유형 / CC BY 4.0 · 공개본 무변경
+
+01R03802Da7000.jpg | 잠실주공3단지 · 옥상 너머 경기장 | 1996년 8월
+https://data.si.re.kr/photo/01R03802Da7000
+서울경관기록화 사업 1995/1996, 서울특별시 · 서울연구데이터서비스, 서울연구원 · 공공누리 제1유형 / CC BY 4.0 · 공개본 무변경
+
+03R00609Da8000.jpg | 잠실 재건축지구 | 2005년 10월
+https://data.si.re.kr/photo/03r00609da8000
+서울경관기록화 사업 2004/2005, 서울특별시 · 서울연구데이터서비스, 서울연구원 · 공공누리 제1유형 / CC BY 4.0 · 공개본 무변경
+
+Fonts: Seoul Exhibit Serif/Sans, subsets of Noto CJK
+SIL Open Font License 1.1 and attribution: fonts/OFL.txt
+
+Three.js https://threejs.org/
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

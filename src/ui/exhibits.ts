@@ -53,12 +53,13 @@ export function basisContent(){
     <p class="callout">동 번호 범위와 평형별 동수, 면적, 상가 1동과 점포 수는 제공받은 판독값입니다. 원도 표의 작은 글씨는 독립 확인이 필요합니다.</p>
     <h3>일곱 묶음으로 읽은 자리</h3>
     <p>가로로 놓인 주거동과 비스듬한 주거열을 나누어 일곱 묶음으로 표시했습니다. 개별 윤곽에 확정한 동 번호는 0개입니다. 길이와 간격은 묶음 안에서 단순화했습니다.</p>
+    <p class="callout">1976년 자료를 인용한 연구에는 여러 동이 마당을 둘러싼 배치도 나옵니다. 모형은 평행한 줄로 단순화해 마당 모양과 동 사이 간격이 실제와 다를 수 있습니다.</p>
     <div class="cluster-list">${plan.clusters.map(g=>`<button data-group="${g.group}"><span>${g.group}</span>${g.name} <small>모형 ${g.count}개</small>${icon('right',16)}</button>`).join('')}</div>
     ${rowButton('map','map','도식과 원도 비교하기')}
     <h3>모형의 세부 표현</h3>
     ${interpretations.map((r,i)=>`<details class="detail"><summary>${terms[i]}${badge(r.evidence_status)}${icon('down',16)}</summary><p>${escape(r.notes)}</p>${proof(r)}${r.source_ids.length?reading(r.source_ids):''}</details>`).join('')}
     ${statusInfo}
-    ${reading(['plan75','seoul','seoul76','press99','case06','heating','press00'])}
+    ${reading(['plan75','seoul','seoul76','press99','case06','heating','press00','minutes96','layout15','urban17'])}
   </article>`
 }
 export function profileContent(b:Building){
@@ -147,7 +148,7 @@ export function timeContent(era:number,index:number) {
     <p>서울기록원은 잠실 1~4단지가 1976년에 완공됐다고 설명합니다. 계획과 실제 공사 과정에는 차이가 있을 수 있습니다.</p>
     ${quantityTable()}<p class="fineprint">동 번호 범위와 평형별 동수는 제공된 도면 판독값입니다. 원도 표의 세부 검독은 남아 있습니다.</p>
     ${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
-    era===3?currentSummary():`${photoFigure(index)}
+    era===3?currentSummary()+'<p>재건축 전에는 단지 안쪽의 상가가 동네의 중심이었습니다. 재건축 뒤에는 상업시설이 대로변을 향하는 변화가 나타났다고 연구자들은 설명합니다.</p>':`${photoFigure(index)}
     <p>${p.notes}</p>
     <button class="primary wide" data-viewpoint="${p.target}">${icon('camera',18)}${era===2?'1975년 조감도와 비교':'사진 구도로 비교'}</button>
     <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
@@ -156,6 +157,7 @@ export function timeContent(era:number,index:number) {
       <div class="row"><h2>${heading}</h2>${controls}</div>
       ${era===1?'':`<p>${item.notes}</p>`}${body}
       <p class="callout">3D 장면은 1975년 계획을 유지합니다. ${era===1?'사진은 21년 뒤의 기록입니다.':'시대별 기록을 나란히 비교해 보세요.'}</p>
+      ${era===1?'<h3>사진 속 집에 살던 사람들</h3><p>1996년 11월 송파구는 구의회에서 3단지 3,280가구 중 세입자 비율을 약 63%로 파악했다고 보고했습니다. 사진만으로는 알기 어려운, 당시 주거 생활의 한 단면입니다.</p>':''}
       ${reading(item.source_ids)}
     </article>`
 }

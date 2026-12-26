@@ -55,16 +55,26 @@ export class GroundAtlas {
     this.mesh=new T.Mesh(new T.PlaneGeometry(span,span).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:this.texture,toneMapped:false}))
     this.mesh.material.onBeforeCompile=shader=>{
       shader.uniforms.inner=this.inner
+      shader.uniforms.grit={value:surfaces.textures.get('asphalt')}
       shader.vertexShader='varying vec2 offsetXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\noffsetXZ=(modelMatrix*vec4(position,1.)).xz-cameraPosition.xz;')
-      shader.fragmentShader='varying vec2 offsetXZ; uniform float inner;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-        if(inner>1.) {
-          float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));
-          if(length(offsetXZ)<inner+grain*23.) discard;
-        }
-        #include <map_fragment>`)
+      shader.fragmentShader='varying vec2 offsetXZ; uniform float inner; uniform sampler2D grit;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        if (vFogDepth>fogFar) discard;
+        if(inner>1. && length(offsetXZ)<inner) discard;
+        #include <map_fragment>
+        // Match the road's spatial frequency in the pedestrian and aerial
+        // representations. The coarse shadow atlas already contains sunlight.
+        if(vFogDepth<173.) {
+          vec2 metres=offsetXZ+cameraPosition.xz;
+          float level=clamp(log2(max(.001,vFogDepth)*.56),0.,6.);
+          float a=textureLod(grit,metres/5.5,level).g;
+          float gain=clamp(.62+a*2.46,.55,1.48);
+          float brush=mix(1.,gain,1.-smoothstep(25.,173.,vFogDepth));
+          diffuseColor.rgb*=brush;
+        }`)
     }
     this.mesh.name='조감도 지면'
+    this.mesh.renderOrder=3
     this.mesh.position.set(offset[0],.001,offset[1])
     const ctx=this.base.getContext('2d')!
     ctx.save()
@@ -115,13 +125,13 @@ export class GroundAtlas {
       ctx.lineWidth=r.geometry.width+extra
       ctx.strokeStyle=color;ctx.stroke()
     }
-    for(const r of roads)if(r.geometry.width<4.8)road(r,0,'#c5b694')
+    for(const r of roads)if(r.geometry.width<4.8)road(r,0,'#d3c5ab')
     for(const r of roads)if(r.geometry.width>=4.8){
-      road(r,r.geometry.width>12?6:3.6,'#897f6c')
-      road(r,r.geometry.width>12?5.68:3.21,'#cfc5ab')
+      road(r,r.geometry.width>12?6:3.6,'#655d51')
+      road(r,r.geometry.width>12?5.68:3.21,'#e3dbc4')
     }
     for(const r of roads)if(r.geometry.width>=4.8){
-      road(r,0,r.geometry.width>12?'#797874':'#928d7e')
+      road(r,0,r.geometry.width>12?'#71726e':'#857e70')
     }
     for(const r of roads)if(r.geometry.width>12){
       path(ctx,r.geometry.points)

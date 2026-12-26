@@ -13,7 +13,7 @@ export function tint(value:string) {
 }
 
 /** Metric, non-normalized UVs for instanced boxes. Texture rotation follows each local face. */
-function metricUV(material:T.Material, scale:number, surface:Surface, transport:T.Texture) {
+function metricUV(material:T.Material, scale:number, surface:Surface, transport:T.Texture, twilight:{value:number}) {
   material.customProgramCacheKey=()=>`metric-${scale}-${surface}`
   material.onBeforeCompile=(program)=>{
     program.vertexShader='varying vec3 vSite;\nvarying vec2 vLocal;\n'+program.vertexShader
@@ -23,6 +23,34 @@ function metricUV(material:T.Material, scale:number, surface:Surface, transport:
     program.fragmentShader='uniform sampler2D courtyard;\nvarying vec3 vTile;\n'+program.fragmentShader
     const isGlass=surface==='glass'
     const soil=surface==='earth'||surface==='asphalt'
+    if(isGlass){
+      program.uniforms.twilight=twilight
+      program.fragmentShader='uniform float twilight;\n'+program.fragmentShader.replace('#include <opaque_fragment>', `
+        // Narrow planar glazing. The low-cost material has no environment
+        // probe. Use angle, height and an approximate opposite roofline to
+        // estimate the fraction of sky seen in each sheet of glass.
+        vec3 ray=normalize(vSite-cameraPosition);
+        vec3 glazingNormal=normalize(inverseTransformDirection(normal,viewMatrix));
+        vec3 reflected=reflect(ray,glazingNormal);
+        float scale=1./max(.18,abs(dot(ray,glazingNormal)));
+        float blockHeight=vSite.y+reflected.y*20.*scale;
+        float skyView=smoothstep(13.56,14.,blockHeight);
+        float oblique=pow(1.-abs(dot(ray,glazingNormal)),4.);
+        float variation=.5+.5*sin(floor(vSite.y/2.68)*22.6+floor(vSite.x/3.1)*31.48+floor(vSite.z/2.65)*.71);
+        float awning=1.-smoothstep(.69,1.,vLocal.y)*.36;
+        float wave=sin(vLocal.x*23.+vSite.y*.78)*.054;
+        float veil=.36+.64*variation+.077*wave;
+        vec3 skylight=mix(vec3(.46,.65,.89),vec3(.77,.48,.33),twilight);
+        vec3 nearby=mix(vec3(.18,.207,.208),vec3(.095,.067,.043),twilight);
+        vec3 reflectedScene=mix(nearby,skylight,skyView);
+        #ifdef LAMBERT
+          outgoingLight+=reflectedScene*(.117+.23*oblique)*awning*veil;
+        #else
+          outgoingLight+=nearby*.029*awning*veil;
+        #endif
+        #include <opaque_fragment>
+      `)
+    }
     const panel=surface==='plaster'||surface==='cement'
     const finish=isGlass?`
       float shade=0.5+0.5*sin(floor(vSite.y/2.68)*8.351+floor(vSite.x/2.95)*9.1);
@@ -81,8 +109,24 @@ function metricUV(material:T.Material, scale:number, surface:Surface, transport:
   }
 }
 
+/** Bevel just the longitudinal edges of shallow trim on low-power renderers. */
+function lightBevel(){
+  const shape=new T.Shape()
+  shape.moveTo(-.4,-.5)
+  for(const [y,z] of [[.4,-.5],[.5,-.47],[.5,.47],[.4,.5],[-.4,.5],[-.5,.47],[-.5,-.47]])
+    shape.lineTo(y,z)
+  shape.closePath()
+  const g=new T.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false,steps:1})
+  g.translate(0,0,-.5).rotateY(Math.PI/2).rotateX(Math.PI/2)
+  const pos=g.getAttribute('position'),uv=g.getAttribute('uv')
+  for(let j=0;j<pos.count;j++)uv.setXY(j,pos.getX(j)+.5,pos.getZ(j)+.5)
+  return g
+}
+
 export class Surfaces {
+  bevel=lightBevel()
   textures = new Map<string,T.Texture>()
+  twilight={value:0}
   shapes:Record<Shape,T.BufferGeometry>={box:new T.BoxGeometry(),round:new RoundedBoxGeometry(1,1,1,1,.026),tube:new T.CylinderGeometry(.5,.5,1,9)}
   materials=new Map<string,T.Material>()
   env=new Map<string,T.DataTexture>()
@@ -136,7 +180,7 @@ export class Surfaces {
           envMapIntensity:key==='glass'?2.55:.25
         })
       }
-      metricUV(m,scales[key as keyof typeof scales],key,this.textures.get('courtyard')!)
+      metricUV(m,scales[key as keyof typeof scales],key,this.textures.get('courtyard')!,this.twilight)
     }
     m.name=id
     this.materials.set(id,m)
@@ -145,6 +189,7 @@ export class Surfaces {
   dispose() {
     for(const m of this.materials.values())m.dispose()
     for(const t of [...this.textures.values(),...this.env.values()])t.dispose()
+    this.bevel.dispose()
     for(const g of Object.values(this.shapes))g.dispose()
   }
 }
@@ -160,7 +205,7 @@ export function batches(parts:Part[],surfaces:Surfaces,cheap=false) {
   const m=new T.Matrix4(), v=new T.Vector3()
   for(const items of buckets.values()){
     const [surface,,,,,,,,,shape]=items[0]
-    let geo=surfaces.shapes[shape]
+    let geo=(cheap||surfaces.quality==='low')&&shape==='round'?surfaces.bevel:surfaces.shapes[shape]
     if(surface in scales) {
       geo=geo.clone()
       geo.userData.own=true

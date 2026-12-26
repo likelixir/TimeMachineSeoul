@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type {StreetVisibility} from './visibility'
 import templates from '../../scripts/vegetation-templates.json'
 import { design, roofY } from './housing'
 import type { Building, Plant as GroundPlant, Quality } from '../types'
@@ -360,7 +361,7 @@ export function createVegetation(items: Plant[], quality: Quality, blocks: reado
   const shadowRight = new THREE.Vector3(), shadowAxis = new THREE.Vector3()
   let previousQuality = quality
   /** Quality switches change the live cutoffs and material settings only. */
-  function update(camera: THREE.Camera, moving = false, dusk = false, currentQuality: Quality = quality) {
+  function update(camera: THREE.Camera, moving = false, dusk = false, currentQuality: Quality = quality, visibility?: StreetVisibility) {
     const high = currentQuality === 'high', low = currentQuality === 'low'
     const qualityScale = high ? 1.35 : low ? .62 : 1
     const qualityChange = previousQuality !== currentQuality
@@ -399,6 +400,7 @@ export function createVegetation(items: Plant[], quality: Quality, blocks: reado
       const distance2 = viewer.distanceToSquared(center)
       if (distance2 > (p.kind === 'grass' ? grassEnd2 : p.kind === 'shrub' ? shrubsEnd2 : farLimit)) continue
       if ((!realShadows || distance2 > 18 * 18) && !frustum.intersectsSphere(p.sphere)) continue
+      if (visibility?.hidden(center.x,center.z,p.sphere.radius)) continue
       const cover = dusk ? p.coverDusk : p.coverDay
       const d2 = distance2 / (qualityScale * qualityScale)
       if (p.kind === 'grass') {

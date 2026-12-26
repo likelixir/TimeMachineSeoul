@@ -18,7 +18,7 @@ export class Daylight {
   scene:T.Scene
   renderer:T.WebGLRenderer
   surfaces:Surfaces
-  sky=new T.Mesh(new T.SphereGeometry(1450,72,36),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,fog:false,depthWrite:false}))
+  sky=new T.Mesh(new T.SphereGeometry(1450,48,26),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,fog:false,depthWrite:false}))
   dusk=false
   dir=new T.Vector3()
   constructor(scene:T.Scene,renderer:T.WebGLRenderer,surfaces:Surfaces){
@@ -33,8 +33,11 @@ export class Daylight {
       shader.fragmentShader='varying float elevation;\nuniform vec3 haze;\n'+shader.fragmentShader.replace('#include <map_fragment>',
         `#include <map_fragment>
         float aerial=smoothstep(1.7,52.0,cameraPosition.y);
-        float mist=1.-smoothstep(-.016, .081, elevation);
-        diffuseColor.rgb=mix(diffuseColor.rgb,haze,mist*(.22+.78*aerial));`)
+        // At altitude the visible horizon is below eye level. Fade into
+        // atmospheric perspective at the same distance as the ground.
+        float slope=clamp(cameraPosition.y/max(869.,cameraPosition.y*.86+760.),0.,.65);
+        float mist=1.-smoothstep(-slope-.004, .021-slope*.57, elevation);
+        diffuseColor.rgb=mix(diffuseColor.rgb,haze,.115+.885*mist*(.15+.85*aerial));`)
     }
     this.sky.renderOrder=100
     this.sky.frustumCulled=false
@@ -48,6 +51,7 @@ export class Daylight {
   }
   set(dusk:boolean){
     this.dusk=dusk
+    this.surfaces.twilight.value=dusk?1:0
     const name=dusk?'dusk':'day'
     this.dir.fromArray(dusk?[-.82,.31,.50]:[.65,.67,.48]).normalize()
     const map=this.surfaces.textures.get(name)!
@@ -60,9 +64,9 @@ export class Daylight {
     this.scene.fog=new T.Fog(dusk?0xeac0a4:0xc7d0cb,18,635)
     this.sun.color.set(dusk?'#ffb574':'#fff0d6')
     this.sun.intensity=dusk?3.2:4.05
-    this.hemi.color.set(dusk?'#e6e7ff':'#c2d5ee')
-    this.hemi.groundColor.set(dusk?'#efb499':'#dec3a4')
-    this.hemi.intensity=dusk?.86:.95
+    this.hemi.color.set(dusk?'#e6e7ff':'#cce0f5')
+    this.hemi.groundColor.set(dusk?'#efb499':'#e0c8ab')
+    this.hemi.intensity=dusk?.96:1.08
     this.renderer.shadowMap.needsUpdate=true
   }
   focus(x:number,z:number,radius:number,q:Quality){

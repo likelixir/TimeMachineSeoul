@@ -24,17 +24,18 @@ try{
   await p.goto(base+'/scripts/views.html?q='+quality)
   await p.waitForFunction(()=>window.survey,undefined,{timeout:50000})
   const stats=await p.evaluate(()=>({base:window.survey.initial}))
-  console.log(stats)
+  console.log({...stats.base,breakdown:undefined})
   await p.screenshot({path:dir+'/base.png'})
   for(const label of process.argv.slice(4)){
-    const number=Number(label)
+    const moving=label.startsWith('move')
+    const number=Number(moving?label.slice(4):label)
     const view=views[label]
     if(!view&&(!Number.isInteger(number)||number<0||number>4))throw Error('invalid preset')
-    stats[label]=await p.evaluate(({view,number})=>{
+    stats[label]=await p.evaluate(({view,number,moving})=>{
       const start=performance.now()
-      const rs=view?window.survey.camera(...view):window.survey.street(number)
+      const rs=view?window.survey.camera(...view):window.survey.street(number,moving)
       return {...rs,ms:performance.now()-start}
-    },{view,number})
+    },{view,number,moving})
     await p.screenshot({path:dir+'/'+label+'.png'})
     console.log(label,stats[label].triangles,stats[label].calls,stats[label].ms)
   }

@@ -26,11 +26,17 @@ export function shell(){
       <canvas id="city" tabindex="0" aria-label="3D 잠실주공 3단지. 드래그로 시점을 바꾸고 건물을 선택하세요." aria-describedby="keys"></canvas>
       <div class="shade"></div>
       <div id="spots" class="spots"></div>
+      <div id="regional" hidden>
+        <div class="regional-title"><span>1975</span> 잠실주공 1~4단지 <small>경계 추정</small></div>
+        <small class="regional-stat"></small>
+        <div class="regional-labels"></div>
+        <button class="regional-return" data-action="map-fit">${icon('locate',18)}3단지로 돌아가기</button>
+      </div>
       <div class="intro">
         <p class="eyebrow"><i></i>1975년 계획도 속을 걷기</p>
         <h1>잠실주공 3단지</h1>
         <p class="context">5층 아파트 71동, 3,280가구의 터전.<br>1976년 완공에 앞서 그린 계획도를 따라가 봅니다.</p>
-        <button class="about" data-action="basis">${icon('info',15)}복원 근거와 한계${icon('right',13)}</button>
+        <button class="about" data-action="basis">${icon('info',15)}주거열 위치 추정 · 복원 근거와 한계${icon('right',13)}</button>
       </div>
       <button class="compact-location" data-action="basis"><b>1975</b><i></i><span>잠실주공 3단지</span>${icon('info',15)}</button>
       <div class="daylight" aria-label="조명">

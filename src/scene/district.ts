@@ -10,6 +10,8 @@ import {Daylight} from './light'
 import {GroundAtlas} from './terrain'
 import {distanceTo,deg,segmentDistance} from './math'
 import {HousingLOD} from './lod'
+import {RegionalPlate} from './region'
+import {StreetVisibility} from './visibility'
 import {shops} from './shops'
 import {softContact} from './occlusion'
 import type {Part} from './parts'
@@ -36,6 +38,9 @@ function roadsAround(x:number,z:number,surfaces:Surfaces,cheap:boolean) {
 function objectHeight(b:Building){return b.kind==='residential'?14.5:b.kind==='mall'?7.62:4.07}
 export class District {
   scene=new T.Scene()
+  visibility=new StreetVisibility(plan.buildings)
+  region?:RegionalPlate
+  activeArea=''
   landscape=makeLandscape()
   surfaces:Surfaces
   renderer:T.WebGLRenderer
@@ -74,9 +79,23 @@ export class District {
     this.housing=new HousingLOD(plan.buildings,surfaces.textures)
     this.stores=shops(plan.facilities,surfaces)
     this.backdrop=new T.Mesh(new T.PlaneGeometry(3400,3400).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xa5a17e,toneMapped:false}))
+    ;(this.backdrop.material as T.Material).onBeforeCompile=s=>{
+      s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\nif(vFogDepth>fogFar) discard;')
+    }
+    this.backdrop.renderOrder=5
     this.backdrop.position.y=-.13
     scene.add(this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
-    for(const o of this.landscape.objects){
+    // Bin long utility circuits locally. A whole road must not force every
+    // insulator and every metre of wire into the close geometry pass.
+    const sectors=new Map<string,{x:number;z:number;parts:Part[];r:number}>()
+    for(const o of this.landscape.objects)for(const p of o.parts){
+      const x=Math.round(p[2]/57)*57,z=Math.round(p[4]/57)*57,key=x+','+z
+      let s=sectors.get(key)
+      if(!s){s={x,z,parts:[],r:0};sectors.set(key,s)}
+      s.r=Math.max(s.r,Math.hypot(p[2]-x,p[4]-z)+Math.max(p[5],p[7])*.5)
+      s.parts.push(p)
+    }
+    for(const o of sectors.values()){
       const mesh=batches(o.parts,surfaces,true)
       const simple=batches(o.parts.flatMap((p):Part[]=>{
         // Retain the silhouettes and the collision boundaries. Wire and spindle detail
@@ -129,16 +148,30 @@ export class District {
     this.ray.setFromCamera(new T.Vector2(u*2-1,1-2*v),camera)
     return this.ray.intersectObjects(this.proxy,false)[0]?.object.userData.block as Building|undefined
   }
-  draw(camera:T.PerspectiveCamera,motion:boolean,walking:boolean) {
+  draw(camera:T.PerspectiveCamera,motion:boolean,walking:boolean,regional=false) {
     const {x,y,z}=camera.position
     camera.updateMatrixWorld()
     const q=this.quality
     const ultra=q==='high'
+    // Keep the physical envelope and street geometry live during GPU walks.
+    // Software renderers get a lighter moving pass, then refine when idle.
+    const sustained=motion&&!this.software&&q!=='low'&&walking
+    if(sustained)motion=false
     const detailed=!motion&&(walking||y<32)
     const cheap=q==='low'||(q==='balanced'&&this.software)
     const hidden=new Set<string>()
     const {scene,renderer,surfaces,light}=this
-    const shadows=detailed&&q!=='low'
+    const shadows=detailed
+    if(regional&&!this.region){
+      this.region=new RegionalPlate()
+      scene.add(this.region.mesh)
+    }
+    if(this.region){
+      this.region.mesh.visible=regional
+      if(regional)this.region.paint(this.activeArea)
+      this.field.mesh.visible=this.backdrop.visible=light.sky.visible=!regional
+      ;(scene.background as T.Color).set(regional?'#eee9dc':light.dusk?0xdec0a3:0xd5dcdd)
+    }
     if(detailed){
       // Select only close shells. Visibility of boundary candidates is conservative.
       const near=plan.buildings.map(b=>({b,d:distanceTo(b.geometry,x,z)}))
@@ -171,25 +204,28 @@ export class District {
     this.prevShadows=shadows
     for(const o of [this.ground,this.roadGroup,this.details])if(o)o.visible=detailed
     // Continue the road network beyond the detailed walkable patch.
-    this.field.inner.value=detailed?64:0
+    this.field.inner.value=detailed?78:0
     this.field.mesh.position.y=detailed?.115:.001
-    this.contact.visible=!motion
+    this.contact.visible=!motion&&!regional
     this.highlight.visible=!!this.selected&&y>9
     for(const it of this.fixtures){
-      const show=y<65&&Math.hypot(it.x-x,it.z-z)<it.r+(motion?47:113)
-      const far=motion||y>36
+      const distance=Math.hypot(it.x-x,it.z-z)-it.r
+      const show=y<65&&distance<(motion?47:113)
+      const far=motion||y>36||distance>34
       it.mesh.visible=show&&!far
       it.simple.visible=show&&far&&y<52
     }
-    this.housing.update(camera,hidden,motion,light.dusk)
-    this.veg.update(camera,motion,light.dusk,q)
+    const visibility=motion&&walking?this.visibility.set(x,z):undefined
+    this.housing.update(camera,hidden,motion,light.dusk,visibility)
+    this.veg.update(camera,motion,light.dusk,q,visibility)
+    if(this.region)this.veg.group.visible=!regional
     this.stores.update(camera,motion)
     scene.environment=shadows&&!cheap?surfaces.env.get(light.dusk?'dusk':'day')!:null
     if(scene.fog instanceof T.Fog){
       // A slant distance includes the flight height. Avoid fogging out the
       // entire estate when looking vertically down from a high survey view.
-      scene.fog.near=walking?10:Math.max(28,y*.82)
-      scene.fog.far=walking?515:Math.max(869,y*.86+760)
+      scene.fog.near=regional?6200:walking?10:Math.max(28,y*.82)
+      scene.fog.far=regional?6500:walking?515:Math.max(869,y*.86+760)
     }
     renderer.render(scene,camera)
   }

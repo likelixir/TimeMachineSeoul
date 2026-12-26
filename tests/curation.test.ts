@@ -1,0 +1,105 @@
+import {describe,it,expect} from 'vitest'
+import {bySource,region,plan,sources,viewpoints} from '../src/records'
+import eras from '../data/eras.json'
+import photos from '../data/photos.json'
+import type {Building} from '../src/types'
+import {StreetVisibility} from '../src/scene/visibility'
+import {local} from '../src/scene/math'
+import {routes} from '../src/records'
+import {along,lengthOf} from '../src/scene/movement'
+
+describe('사료의 범위와 비교 시점',()=>{
+  it('사진의 연대와 원본 출처를 비교 카메라의 연출과 분리한다',()=>{
+    expect(viewpoints).toHaveLength(photos.length)
+    expect(new Set(photos.map(p=>p.file)).size).toBe(photos.length)
+    for(const photo of photos){
+      const source=bySource.get(photo.source_ids[0])!
+      expect(photo.date.startsWith(String(photo.era))).toBe(true)
+      expect(source.year).toEqual(String(photo.era))
+      expect(photo.geometry).toBeNull()
+      expect(photo.evidence_status).toBe('verified')
+      const view=viewpoints.find(c=>c.id===photo.target)!
+      expect(view.source_ids).toContain(source.id)
+      expect(view.evidence_status).toBe('illustrative')
+      const {eye,look,fov}=view.geometry
+      expect(eye).toHaveLength(3)
+      expect(look).toHaveLength(3)
+      expect([...eye,...look,fov].every(Number.isFinite)).toBe(true)
+      expect(fov).toBeGreaterThan(0)
+      expect(fov).toBeLessThan(90)
+      expect(Math.hypot(...eye.map((v,i)=>v-look[i]))).toBeGreaterThan(0)
+    }
+  })
+  it('각 시대의 사료와 이웃 단지 호수에 유효한 출처가 있다',()=>{
+    for(const record of [...eras,...viewpoints,...photos,region]){
+      expect(record.id).not.toBe('')
+      expect(record.source_ids.length).toBeGreaterThan(0)
+      for(const key of record.source_ids)expect(bySource.has(key),record.id+' / '+key).toBe(true)
+      expect(record.notes.trim()).not.toBe('')
+      expect(record.confidence).toBeGreaterThanOrEqual(0)
+      expect(record.confidence).toBeLessThanOrEqual(1)
+      expect(['verified','inferred','illustrative','unknown']).toContain(record.evidence_status)
+    }
+    expect(region.countYear).toEqual(1996)
+    expect(bySource.get(region.countSource)?.year).toEqual(String(region.countYear))
+    expect(region.units['district-3']).toEqual(plan.inventory.totalHouseholds)
+    expect(eras.find(e=>e.id==='now')?.geometry).toEqual({buildings:46,households:3696,minFloors:19,maxFloors:32})
+    expect(eras.filter(e=>e.geometry===null).map(e=>e.era)).toEqual([1996,2005])
+    expect(bySource.get('layout15')?.group).toBe(bySource.get('urban17')?.group)
+    expect(bySource.get('rebuild08')?.group).toBe(bySource.get('heating')?.group)
+    for(const item of sources){
+      expect(new URL(item.url).protocol).toMatch(/^https?:$/)
+      expect([item.title,item.publisher,item.year,item.rights,item.access,item.summary,item.group].every(t=>!!t.trim())).toBe(true)
+    }
+  })
+})
+
+describe('지면 시야 분할',()=>{
+  const slab=(x:number,z:number,angle:number):Building=>({
+    ...plan.buildings[0],geometry:{x,z,angle,width:30,depth:9}
+  })
+  it('정면과 각도 경계 양쪽에서 가려진 물체만 생략한다',()=>{
+    const field=new StreetVisibility([slab(0,20,0),slab(-20,0,90)]).set(0,0)
+    expect(field.hidden(0,100,5)).toBe(true)
+    expect(field.hidden(-110,0,5)).toBe(true)
+    // The horizontal slab masks about ±42 degrees. The second
+    // silhouette straddles the right-hand edge at about 44 degrees.
+    expect(field.hidden(50,70,9)).toBe(true)
+    expect(field.hidden(56,70,9)).toBe(false)
+    expect(field.hidden(0,4,3)).toBe(false)
+    expect(field.hidden(0,45,18)).toBe(false)
+    expect(field.hidden(80,0,8)).toBe(false)
+    field.set(0,50)
+    expect(field.hidden(0,100,5)).toBe(false)
+  })
+  it('탐방로에서 가려졌다고 판정한 목표의 중심선에는 실제로 다른 동이 있다',()=>{
+    const field=new StreetVisibility(plan.buildings)
+    let occluded=0
+    for(const route of routes){
+      const len=lengthOf(route.geometry.path)
+      for(const u of [0,.5,1]){
+        const {x,z}=along(route,u*len)
+        field.set(x,z)
+        for(const target of plan.buildings){
+          const f=target.geometry
+          if(!field.hidden(f.x,f.z,Math.hypot(f.width/2,f.depth/2)))continue
+          occluded++
+          const obstructed=plan.buildings.some(b=>{
+            if(b.id===target.id)return false
+            const [x0,z0]=local(b.geometry,x,z),[x1,z1]=local(b.geometry,f.x,f.z)
+            let near=0,far=1
+            for(const [a,delta,half] of [[x0,x1-x0,b.geometry.width/2],[z0,z1-z0,b.geometry.depth/2]]){
+              if(Math.abs(delta)<1e-8){if(Math.abs(a)>half)return false;continue}
+              const q0=(-half-a)/delta,q1=(half-a)/delta
+              near=Math.max(near,Math.min(q0,q1))
+              far=Math.min(far,Math.max(q0,q1))
+            }
+            return far>near
+          })
+          expect(obstructed,target.id).toBe(true)
+        }
+      }
+    }
+    expect(occluded).toBeGreaterThan(20)
+  })
+})

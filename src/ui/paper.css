@@ -88,3 +88,30 @@
 .find-place{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700}
 .find-place select{font-size:13px;padding:6px 8px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:7px;max-width:75%;cursor:pointer}
 @media(max-width:388px){.swatches{gap:8px;font-size:11px}}
+
+/* The neighbouring plots are printed flat. Only district 3 is in relief. */
+#regional{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
+#regional button{pointer-events:auto}
+#viewer.regional .shade,#viewer.regional .compact-location,#viewer.regional .daylight,#viewer.regional .corner{display:none}
+.regional-title{position:absolute;top:var(--edge);left:var(--edge);display:flex;align-items:center;gap:11px;font-size:16px;font-weight:700}
+.regional-title span{color:var(--rust)}
+.regional-title small{font-size:11px;color:#5d594b;border:1px solid #81765f75;border-radius:5px;padding:3px 6px}
+.regional-labels button,.regional-return{position:absolute;box-shadow:0 1px 6px #382f231f;left:50%;transform:translate(-50%,-50%);color:#353a32;background:var(--white);border:1px solid #8276625c;font-size:15px;font-weight:700;white-space:nowrap;border-radius:5px;padding:.42em .78em}
+.regional-labels button[aria-pressed=true],.regional-labels button:hover{color:white;background:var(--rust)}
+.regional-labels button[data-district="district-3"]{background:#374c41;color:white}
+.regional-return{bottom:var(--edge);padding:11px 17px;transform:translateX(-50%);gap:7px;font-size:14px;border-radius:50px}
+.regional-return:hover{color:var(--rust)}
+.paper .region.selected-area polygon{stroke:var(--rust);fill:#e9b188;stroke-width:7px}
+.area-read{padding:10px 0;font-size:13px;line-height:1.6}
+.area-read .source-link{color:var(--rust);display:inline-flex;gap:5px;align-items:center}
+.area-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.area-cards button{display:grid;gap:1px;justify-items:center;background:#f3f0e7;border:1px solid #e4ded0;padding:9px 3px;font-size:13px;border-radius:7px;white-space:nowrap}
+.area-cards button:hover,.area-cards [aria-pressed=true]{color:var(--rust);background:#faeae0;border-color:currentColor}
+.area-read p{color:#585e55;margin:9px 0 1px;word-break:keep-all}
+@container (width < 600px){
+  .regional-title{font-size:13px;gap:7px;top:10px;left:15px}
+  .regional-labels button{font-size:12px;padding:.35em .51em}
+  .regional-return{bottom:7px;font-size:12px;padding:6px 11px}
+}
+.regional-stat{position:absolute;top:calc(var(--edge) + 35px);left:var(--edge);display:block;font-size:14px;color:#514d41;background:#eee9dced}
+@container (width < 600px){.regional-stat{top:37px;left:16px;font-size:11px}}

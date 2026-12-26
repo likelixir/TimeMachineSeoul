@@ -3,6 +3,7 @@ import type {Building} from '../types'
 import {modules,roofY,design} from './housing'
 import {deg,random,seedOf,world,distanceTo} from './math'
 import {tint} from './surfaces'
+import type {StreetVisibility} from './visibility'
 
 const faces=['south','north','west','tiles'] as const
 type Panel=typeof faces[number]
@@ -144,16 +145,18 @@ export class HousingLOD {
     this.shells=blocks.map(compile)
     this.level.init(textures,blocks.length)
   }
-  update(camera:T.PerspectiveCamera,exclude:Set<string>,motion=false,dusk=false){
+  update(camera:T.PerspectiveCamera,exclude:Set<string>,motion=false,dusk=false,occlusion?:StreetVisibility){
     const {x,y,z}=camera.position
     this.frustum.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     const visible=this.shells.flatMap((s,i)=>{
       if(exclude.has(s.b.id)||!this.frustum.intersectsSphere(s.bounds))return []
+      const {center,radius}=s.bounds
+      if(occlusion?.hidden(center.x,center.z,radius))return []
       const dist=distanceTo(s.b.geometry,x,z)
       if(y<18&&dist>415)return []
-      return [{s,i,medium:Math.hypot(dist,y)<(motion?28:153)}]
+      return [{s,i,medium:Math.hypot(dist,y)<(motion?28:153),relief:!motion||dist<(y<12?48:198)}]
     })
-    const key=Number(dusk)+':'+visible.map(v=>v.i+(v.medium?'m':'')).join(',')
+    const key=Number(dusk)+':'+visible.map(v=>v.i+(v.medium?'m':v.relief?'r':'')).join(',')
     if(this.previous===key)return
     this.previous=key
     for(const mesh of this.group.children as T.InstancedMesh[])mesh.count=0
@@ -163,9 +166,9 @@ export class HousingLOD {
       const repeat=mesh.geometry.getAttribute('stretches')
       if(repeat)repeat.setX(idx,item.repeat)
     }
-    for(const {s,medium} of visible){
+    for(const {s,medium,relief} of visible){
       for(const {key,data} of s.panels)write(this.level.elevations[key],data)
-      for(const item of s.coarse)write(this.level.surfaces,item)
+      if(relief)for(const item of s.coarse)write(this.level.surfaces,item)
       if(medium)for(const item of s.medium)write(this.level.surfaces,item)
     }
     for(const mesh of this.group.children as T.InstancedMesh[]){

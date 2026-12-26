@@ -1,13 +1,13 @@
 import './ui/style.css'
 import type {Museum,FrameInfo} from './scene/controller'
 import type {Quality,Building,XY} from './types'
-import {routes,viewpoints,byId,plan,label,type Route} from './records'
+import {routes,viewpoints,byId,plan,label,region,type Route} from './records'
 import {lengthOf} from './scene/movement'
-import {el,icon,escape,iconButton} from './ui/icons'
+import {el,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
-import {mapMarkup,mapSelection,PlanViewer,updateMap} from './ui/plan'
-import {titles,photos,badge,helpContent,profileContent,photoFigure,basisContent,lifeContent,
+import {mapMarkup,mapSelection,PlanViewer,updateMap,regionalInfo} from './ui/plan'
+import {titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
   timeContent,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
 
 const root=el('#museum')
@@ -44,16 +44,42 @@ function needsScene(){
   notice(failed?'이 기기에서는 3D를 열 수 없습니다. 배치도와 사료를 이용하세요.':'3D 모형을 불러오는 중입니다.')
   return false
 }
+const regionAnchors=new Map<string,XY>()
+for(const {id,kind,geometry} of [...plan.areas,{id:'district-3',kind:'district',geometry:{points:plan.boundary}}]){
+  if(kind==='school')continue
+  const points=geometry.points
+  const mid:XY=[0,0]
+  for(const [x,z] of points){mid[0]+=x/points.length;mid[1]+=z/points.length}
+  if(id==='district-2')mid[1]+=96
+  regionAnchors.set(id,mid)
+}
+el('.regional-labels').innerHTML=[...regionAnchors.keys()].map(id=>`<button data-district="${id}">${id.at(-1)}단지</button>`).join('')
+function pickDistrict(id=''){
+  if(panel!=='map')return
+  if(id==='reset'){
+    if(scene?.regional&&ready)scene.overview()
+    updateSelection();return
+  }
+  if(!planViewer.neighbors)planViewer.action('neighbors')
+  selected=undefined
+  el('#map-selected').innerHTML=regionalInfo(id)
+  const stat=region.units[id as keyof typeof region.units]
+  el('.regional-stat').textContent=stat?`${region.countYear}년 기록 · ${id.at(-1)}단지 ${stat.toLocaleString('ko')}호`:
+    id.startsWith('school')?'학교 용지 후보 · 미확인':'인접 단지의 건물은 생략했습니다.'
+  el<HTMLSelectElement>('#place-list').value=''
+  for(const a of ui.content.querySelectorAll<HTMLElement>('[data-area]'))
+    a.classList.toggle('selected-area',a.dataset.area===id)
+  intro=false
+  if(ready)scene?.showRegion(id)
+}
 const planViewer=new PlanViewer(id=>{
   const b=byId.get(id)
   if(!b)return
   selected=b
+  if(planViewer.neighbors)planViewer.action('map-fit')
   if(scene&&ready)scene.focus(b)
   updateSelection()
-},id=>{
-  const a=plan.areas.find(a=>a.id===id)
-  if(a)el('#map-selected').innerHTML=`<p class="map-help"><b>${escape(a.name)} ${badge(a.evidence_status)}</b> ${escape(a.notes)}</p>`
-})
+},pickDistrict)
 
 function prompt(){
   const message=keys(scene?.mode==='walk',touchMode())
@@ -65,6 +91,15 @@ function redraw(info?:FrameInfo){
   if(f.moving&&intro){intro=false;ui.viewer.classList.remove('intro-visible')}
   if(!clean){
     markers.update(scene,f,!!panel,intro)
+    if(f.regional)for(const btn of ui.viewer.querySelectorAll<HTMLElement>('[data-district]')){
+      const id=btn.dataset.district!
+      const [x,z]=regionAnchors.get(id)!
+      const point=scene.project(x,16,z)
+      btn.hidden=!point.visible||point.x<27||point.y<45||point.x>scene.width-27||point.y>scene.height-40
+      btn.setAttribute('aria-pressed',String(f.area===id))
+      btn.style.left=point.x+'px'
+      btn.style.top=point.y+'px'
+    }
     const position:XY=f.mode==='aerial'?[scene.orbit.x,scene.orbit.z]:[f.x,f.z]
     if(!panel&&mini)updateMap(ui.mini,f,position)
     if(panel==='map')updateMap(el('.map-content'),f,position)
@@ -94,6 +129,8 @@ function state(){
   const walk=scene?.mode==='walk'
   const guided=walk&&!!scene?.route
   ui.viewer.classList.toggle('walk',walk)
+  ui.viewer.classList.toggle('regional',!!scene?.regional)
+  el('#regional').hidden=!scene?.regional
   ui.viewer.classList.toggle('guided',guided)
   ui.viewer.classList.toggle('touch',touchMode())
   ui.viewer.classList.toggle('intro-visible',!walk&&intro&&!panel)
@@ -128,6 +165,8 @@ function dialog(title:string,body:string,photo=false){
 }
 function updateSelection(){
   if(panel==='map'){
+    if(planViewer.neighbors&&selected)planViewer.action('map-fit')
+    for(const n of ui.content.querySelectorAll('.selected-area'))n.classList.remove('selected-area')
     el('#map-selected').innerHTML=mapSelection(selected)
     const selection=el<HTMLSelectElement>('#place-list')
     selection.value=(selected?.kind==='residential'?plan.buildings.find(b=>b.group===selected?.group):selected)?.id??''
@@ -153,13 +192,28 @@ function select(b?:Building){
   if(scene.autoplay)scene.tour(false)
   selected=b
   scene.district.select(b)
-  if(panel==='map')updateSelection()
-  else if(b)openPanel('profile',false)
+  if(panel==='map'){
+    if(scene.regional){
+      if(!b)return
+      scene.focus(b)
+    }
+    updateSelection()
+  }
+  else if(b){
+    const p=scene.project(b.geometry.x,7,b.geometry.z)
+    // Keep a pin selected at the edge visible after the side sheet opens.
+    const dx=(p.x-scene.width*.5)/scene.height
+    openPanel('profile',false)
+    if(scene.mode==='aerial'&&Math.abs(dx)*scene.canvas.clientHeight>scene.canvas.clientWidth*.445)scene.focus(b)
+  }
   else if(panel==='profile')closePanel(false)
   scene.invalidate()
 }
 function closePanel(focus=true){
-  if(panel==='map')planViewer.detach()
+  if(panel==='map'){
+    planViewer.detach()
+    if(scene?.regional&&ready)scene.overview()
+  }
   ui.settings.hidden=true;menu()
   panel=undefined;history=[]
   ui.content.replaceChildren()
@@ -171,7 +225,10 @@ function closePanel(focus=true){
 function openPanel(next:Panel,push=true){
   ui.settings.hidden=true;menu()
   if(next==='profile'&&!selected)return
-  if(panel==='map')planViewer.detach()
+  if(panel==='map'){
+    planViewer.detach()
+    if(scene?.regional&&ready)scene.overview()
+  }
   if(scene?.autoplay)scene.tour(false)
   if(!push)history=[]
   else if(panel&&next!==panel){
@@ -214,7 +271,13 @@ function search(){
   for(const btn of ui.content.querySelectorAll<HTMLElement>('[data-filter]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.filter)===filter))
 }
 function timeline(n:number,photo=0){
+  const matching=ready&&scene?.viewpoint
   era=n;index=era===2?4:era===1?photo:0;openPanel('time')
+  if(matching&&scene){
+    const view=[1,2].includes(n)&&viewpoints.find(v=>v.id===photos[index].target)
+    if(view)scene.compare(view)
+    else scene.overview()
+  }
 }
 function tourNote(r:Route){
   let body=`<article class="story">
@@ -263,7 +326,17 @@ function action(key:string){
     case 'walk':if(scene!.mode!=='walk')visit(routes[0]);else ui.canvas.focus({preventScroll:true});break
     case 'visit':visit(undefined,selected);break
     case 'focus':if(selected){intro=false;scene!.focus(selected)}break
-    case 'overview':intro=false;scene!.overview();break
+    case 'overview':
+      if(planViewer.neighbors){planViewer.action('map-fit');updateSelection()}
+      intro=false;scene!.overview();break
+    case 'neighbors':
+      if(!planViewer.neighbors)pickDistrict()
+      else{planViewer.action('map-fit');pickDistrict('reset')}
+      break
+    case 'map-fit':
+      planViewer.action('map-fit')
+      if(!selected||scene?.regional)pickDistrict('reset')
+      break
     case 'routes':menu(!!ui.courses.hidden);break
     case 'tour-info':if(scene?.route)tourNote(scene.route);break
     case 'play':scene!.tour(!scene!.autoplay);break
@@ -290,6 +363,7 @@ root.addEventListener('click',e=>{
   if(ui.modal.open&&ui.modal.contains(btn))ui.modal.close()
   if(!ui.courses.hidden&&d.action!=='routes')menu()
   if(!ui.settings.contains(btn)&&d.action!=='settings')ui.settings.hidden=true
+  if(d.district)pickDistrict(d.district)
   if(d.bid)select(byId.get(d.bid))
   if(d.route)visit(routes.find(r=>r.id===d.route))
   if(d.viewpoint){
@@ -342,7 +416,7 @@ document.addEventListener('keydown',e=>{
     else if(scene?.mode==='walk')scene.aerial()
     return
   }
-  if((e.target as Element).matches('input,textarea,[contenteditable]'))return
+  if((e.target as Element).matches('input,textarea,select,[contenteditable]'))return
   if(e.code==='KeyH')action('hide')
   if(e.code==='Equal'||e.code==='NumpadAdd')action('plus')
   if(e.code==='Minus'||e.code==='NumpadSubtract')action('minus')
@@ -399,6 +473,7 @@ async function init(){
     if(quality!==scene.quality)scene.setQuality(quality)
     if(twilight!==scene.dusk)scene.setDusk(twilight)
     if(selected)scene.district.select(selected)
+    if(panel==='map'&&planViewer.neighbors)scene.showRegion()
     const qa=new URLSearchParams(location.search).has('qa')
     if(qa){
       const view=scene
