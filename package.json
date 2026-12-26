@@ -1,0 +1,25 @@
+{
+  "name": "time-machine-seoul",
+  "version": "1.0.0",
+  "description": "1975년 잠실주공 3단지 계획도를 걷는 3D 기록관",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.12.0 || >=24" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
