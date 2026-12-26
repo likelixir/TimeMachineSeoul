@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>잠실주공 3단지 · 관람 사진첩 | TimeMachineSeoul</title>
+<style>
+@font-face{font-family:TMS;src:url(../public/fonts/text.woff);font-weight:400;font-display:swap}
+@font-face{font-family:TMS;src:url(../public/fonts/bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:TMSS;src:url(../public/fonts/serif.woff);font-weight:700;font-display:swap}
+:root{--ink:#24322e;--type:#5c655f;--red:#aa401f;--ivory:#f8f7f1;--edge:#d9dacf;--serif:TMSS,"Noto Serif CJK KR",Batang,serif;color:var(--ink);background:var(--ivory);font:16px/1.66 TMS,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em}
+*{box-sizing:border-box}
+body,p,h1,h2,figure{margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,a{touch-action:manipulation}
+button{cursor:pointer;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #c97932;outline-offset:2px}
+a{color:var(--red);text-underline-offset:3px}
+header,footer,main,nav{width:min(1680px,94%);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;height:78px;border-bottom:1px solid var(--edge)}
+.logo{font:700 26px/1 Georgia,"Liberation Serif",serif;letter-spacing:-1px;display:flex;align-items:center;gap:11px}
+.logo i{color:var(--red);font-style:normal}
+.logo img{width:35px;height:35px}
+header p{color:var(--type);font-size:14px}
+nav{display:flex;align-items:center;gap:30px;font-size:14px;line-height:1.3}
+nav button{font-weight:700;padding:19px 0 17px;border-bottom:3px solid transparent}
+nav button[aria-current=true]{border-color:var(--red);color:var(--red)}
+nav button:hover{color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,23vw,370px);border:1px solid var(--edge);background:#fffef9;border-radius:8px;overflow:hidden}
+figure{background:#161f1e;position:relative;height:clamp(470px,70dvh,980px);display:grid;place-items:center;overflow:hidden}
+#image{width:100%;height:100%;position:absolute;inset:0;display:grid;place-items:center;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#image:focus-visible{outline-offset:-3px}
+#frame{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+article{padding:clamp(20px,2.5vw,42px);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#tag{color:var(--red);letter-spacing:.02em;font-weight:700;font-size:13px;display:flex;align-items:center;gap:9px}
+#tag:before{content:"";width:22px;height:2px;background:var(--red)}
+h1{font:700 clamp(27px,2.15vw,40px)/1.38 var(--serif);letter-spacing:-.065em;margin:12px 0 18px}
+#note{font-size:16px;line-height:1.82;overflow-wrap:break-word}
+#source{margin-top:16px;color:var(--type);font-size:13px;line-height:1.6}
+.info{color:var(--type);border-top:1px solid var(--edge);margin:22px 0;font-size:13px;width:100%;padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+.info button{font-weight:700;min-height:36px;color:var(--red);padding:0 2px}
+#controls{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:11px;width:100%}
+#controls button,dialog button{border-radius:50%;min-width:46px;min-height:46px;border:1px solid var(--edge);display:grid;place-items:center}
+#controls button:hover,dialog button{background:var(--ink);color:white}
+#counter{font:700 22px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#counter small{font-weight:400;color:var(--type);font-size:16px}
+#progress{height:2px;background:var(--edge);width:100%;margin-top:24px}
+#part{display:block;height:100%;background:var(--red)}
+footer{display:flex;justify-content:space-between;gap:30px;padding:20px 0 24px;color:var(--type);font-size:13px}
+footer strong{color:var(--ink)}
+footer p:last-child{text-align:right;flex-shrink:0}
+dialog{padding:0;border:0;margin:0;max-height:100%;max-width:100%;background:#111c1a;width:100vw;height:100dvh;overflow:auto}
+dialog::backdrop{background:#111c1a}
+dialog form{position:fixed;z-index:2;top:14px;right:14px}
+dialog button{background:#152420ed;color:white;border-color:#fff8}
+dialog img{display:block;margin:auto;width:auto;height:auto;max-width:none;cursor:zoom-out}
+@media(max-width:980px){
+ main{grid-template-columns:minmax(0,1fr) 264px}
+ article{padding:23px}
+ h1{font-size:26px}
+ #note{font-size:15px}
+ header p{font-size:13px}
+}
+@media(max-width:760px){
+ header,footer,main,nav{width:100%}
+ header{padding:0 16px;height:58px}
+ header p{font-size:12px}
+ .logo{font-size:20px;gap:7px}
+ .logo img{width:27px;height:27px}
+ nav{padding:0 13px;gap:5px;justify-content:space-between;font-size:12px}
+ nav button{padding:14px 0 12px}
+ main{display:block;border-radius:0;border:0}
+ figure{height:auto;aspect-ratio:var(--ratio,1.6);width:100%;max-height:54dvh}
+ article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:17px 18px 19px}
+ #tag{grid-column:1;font-size:12px;gap:6px}
+ #tag:before{width:12px}
+ #controls{grid-column:2;grid-row:1;gap:8px;align-self:center}
+ #controls button{min-width:39px;min-height:39px}
+ #counter{font-size:16px}
+ #counter small{font-size:14px}
+ h1,#note,#source,.info,#progress{margin:0;grid-column:1/-1}
+ .info{padding-top:7px}
+ #source{font-size:12px}
+ footer{display:block;padding:17px 18px}
+ footer p:last-child{text-align:left;margin-top:7px}
+}
+@media(max-width:358px){.logo{font-size:18px}header p{font-size:11px}article{padding:15px}#tag:before{display:none}#controls{gap:6px}nav{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><img width="35" height="35" alt="" src="../public/mark.svg"><span>TimeMachine<i>Seoul</i></span></div><p>잠실주공 3단지 · 사진첩</p></header>
+<nav aria-label="사진첩 목차"></nav>
+<main>
+ <figure><button id="image" aria-label="현재 화면 원본 크기로 보기"><img id="frame" alt=""></button></figure>
+ <article>
+  <p id="tag"></p>
+  <h1 aria-live="polite"></h1>
+  <p id="note"></p>
+  <p id="source" hidden><span>사진 · 서울특별시 서울경관기록화 사업</span><br><a id="photo" rel="noreferrer" target="_blank">서울연구원 서울연구데이터서비스</a><br><a href="https://www.kogl.or.kr/info/licenseType1.do" rel="noreferrer" target="_blank">공공누리 제1유형</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" rel="noreferrer" target="_blank">CC BY 4.0</a><br>원사진을 축소해 전시에 함께 표시했습니다.</p>
+  <div class="info"><span id="size"></span><button id="zoom">원본 크기 ↗</button></div>
+  <div id="controls">
+    <button aria-label="이전 화면" id="prev"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M12.5 4 6 10l6.5 6"/></svg></button>
+    <span id="counter"><span id="pos">01</span><small> / <span id="count"></span></small></span>
+    <button aria-label="다음 화면" id="next"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m7.5 4 6.5 6-6.5 6"/></svg></button>
+  </div>
+  <div id="progress" aria-hidden="true"><i id="part"></i></div>
+ </article>
+</main>
+<footer>
+ <p><strong>1975년 계획도 속을 걷기</strong> · 주거동 71개를 일곱 묶음으로 표현했습니다. 번호는 미확인이고 외관과 식재, 소품에는 추정과 연출이 담겼습니다. <a href="https://archives.seoul.go.kr/contents/jamsiljugong" rel="noreferrer" target="_blank">서울기록원</a>은 1~4단지의 완공을 1976년으로 설명합니다.</p>
+ <p>화면 넘기기 &nbsp; ← → · 좌우로 쓸기<br>3D 탐험은 별도 실행본에서 가능합니다.</p>
+</footer>
+<dialog aria-label="원본 크기 화면"><form method="dialog"><button aria-label="닫기">✕</button></form><img id="large" alt=""></dialog>
+<noscript>화면을 넘겨 보려면 JavaScript를 켜 주세요.</noscript>
+<script>
+const pages=[
+ ['둘러보기','aerial','1975년 계획','잠실주공 3단지','잠실이 아파트 단지로 바뀌던 시기입니다. 단지 안에는 5층 주거동 71개와 3,280가구, 종합상가와 쌀·연탄 판매점이 계획됐습니다.'],
+ ['둘러보기','stills/aerial','조감도 · 낮','일곱 묶음의 집들','같은 방향으로 늘어선 집과 비스듬한 집을 구분해 보세요. 도면에서 읽은 주거열을 따라 15평형 모형 67개와 긴 17평형 모형 4개를 놓았습니다.'],
+ ['둘러보기','routes','여섯 가지 길','어디에서 걸을까요?','한 번에 한 길씩 살펴보세요. 단지 입구와 상가 앞, 긴 주거동 옆길 등 여섯 길에는 총 열여덟 개의 해설이 있습니다.'],
+ ['골목','stills/lane','눈높이 1.6m','주거동 사이','발코니 슬래브와 철제 난간이 만드는 그림자를 살펴보세요. 후대 사진의 외관을 실마리로 삼았고 창의 세부 치수와 마감 색은 추정했습니다.'],
+ ['골목','stills/dusk','같은 골목 · 해질녘','그림자가 길어지면','앞 장면과 같은 위치입니다. 낮게 기운 광원으로 나무와 전선, 창턱의 그림자가 달라지는 모습을 연출했습니다. 실제 날짜나 기상 기록에 맞춘 조명은 아닙니다.'],
+ ['골목','stills/garden','생활 공간 · 연출','잠깐 쉬어 가는 자리','꽃과 벤치를 두었다는 회고를 바탕으로 작은 정원을 그렸습니다. 나무와 화단의 위치, 벤치 모양과 수량은 체험용으로 정했습니다.'],
+ ['생활사','stills/center','종합상가','장을 보는 길','주거동 사이에 별동 상가를 두는 당시 계획을 반영했습니다. 1977년 기사는 잠실 일대의 공중목욕탕을 전합니다. 3단지의 입점 목록과 실제 외관은 더 확인해야 합니다.'],
+ ['생활사','stills/shops','판매점 · 연출','쌀과 연탄을 사러','1975년 11월 6일 문서는 미곡·연탄 판매점 개점허가를 위한 협조 요청입니다. 문서만으로 실제 개점일은 알 수 없습니다. 간판과 진열 방식은 연출입니다.'],
+ ['생활사','objects/coal','거리에서 고른 물건','연탄의 구멍','모형에서 구멍탄을 누르면 도식과 규격 자료가 열립니다. 하나의 예시 규격입니다. 당시 3단지가 구입한 연탄의 모양과 가격은 확인되지 않았습니다.'],
+ ['생활사','offer','잠실지구 모집 공고','몇 층이 더 비쌌을까요?','1975년 9월 공고에 실린 15평형의 2·3층과 5층 주택가격 차이는 34만 6천 원입니다. 공고상의 가격, 입주금, 실제 거래가는 구별해서 봐야 합니다.'],
+ ['사료 대조','plan','자체 제작 도식','도면과 모형 사이','배치도 비교에서 주거열을 선택하면 3D도 함께 바뀝니다. 원도는 서울기록원에서 열람합니다. 이용 권한이 있는 파일은 내 원도 겹치기로 직접 맞춰 볼 수 있습니다.'],
+ ['사료 대조','ledger','위치 판독','A4는 무슨 뜻일까요?','A4는 모형을 찾기 위한 기호입니다. 1996년 사진 속 304동과 비교하는 후보로, 1975년 도판에서 이 자리의 실제 동 번호를 확정하지 못했습니다.'],
+ ['사료 대조','comparison/alley-ground','1996년 8월 · 사진','골목을 같은 방향에서','사진에서 301동과 304동 사이를 봅니다. 사진과 비슷한 방향으로 모형 속 보행자의 시선을 돌려 보았습니다. 촬영 지점과 렌즈의 정확한 수치는 알 수 없습니다.','https://data.si.re.kr/photo/01R03803Da3000'],
+ ['사료 대조','today','재건축 뒤의 모습','5층에서 19~32층으로','2008년 연구에서 재건축 뒤 트리지움의 규모는 46동, 3,696세대입니다. 현재와의 비교는 규모와 층수 범위에 한정했습니다.'],
+ ['모바일','mobile-aerial','세로 화면 · 390×844','손 안의 조감도','한 손가락으로 돌리고 두 손가락으로 확대합니다. 이 화면은 Chromium에서 작은 터치 환경을 모의한 결과입니다.'],
+ ['모바일','mobile-walk','터치로 걷기','왼손으로 걷고 오른손으로 보기','조이스틱과 화면 드래그로 골목을 돌아봅니다. 왼쪽 위 재생 버튼을 누르면 안내를 따라 자동으로 걷습니다.'],
+ ['모바일','mobile-plan','도면과 장면','두 장면을 한 화면에','화면을 위아래로 나누어 입체 모형과 도식을 비교합니다. 확대와 이동은 각 화면에서 따로 할 수 있습니다.'],
+ ['제작 비교','pilot-1920','두 동 시험 구간 · Three.js','실시간으로 그린 골목','단지로 확장하기에 앞서 주거동 두 채를 지었습니다. 다음 장의 CPU 렌더와 같은 높이, 같은 시선, 같은 수직 화각 57도로 촬영했습니다.'],
+ ['제작 비교','../iterations/05/cycles','두 동 시험 구간 · Cycles','같은 자리의 빛','Blender Cycles의 CPU 렌더입니다. 앞 장의 Three.js 렌더와 비교하면 발코니 안쪽과 창에 비친 하늘의 밝기가 다릅니다. 두 결과 모두 1975년을 해석한 모형입니다.']
+]
+const $=s=>document.querySelector(s)
+const dialog=$('dialog')
+const groups=new Map()
+const path=name=>'screenshots/'+name+'.png'
+const two=n=>String(n).padStart(2,'0')
+let current=0, down=null, swiped=false
+pages.forEach(([title],i)=>{
+ if(groups.has(title))return
+ const b=document.createElement('button')
+ b.textContent=title
+ b.onclick=()=>show(i)
+ $('nav').append(b)
+ groups.set(title,b)
+})
+$('#count').textContent=two(pages.length)
+function show(k){
+ current=(k+pages.length)%pages.length
+ const [group,name,tag,title,note,photo]=pages[current]
+ if(dialog.open)dialog.close()
+ $('#frame').alt=title+' 화면'
+ $('#frame').src=path(name)
+ $('#pos').textContent=two(current+1)
+ $('#tag').textContent=tag
+ $('h1').textContent=title
+ $('#note').textContent=note
+ $('#source').hidden=!photo
+ if(photo)$('#photo').href=photo
+ for(const [key,b] of groups)b.setAttribute('aria-current',String(key===group))
+ $('#part').style.width=(100*(current+1)/pages.length)+'%'
+ const fragment='#'+two(current+1)
+ if(location.hash!==fragment)try{history.replaceState(null,'',fragment)}catch{}
+}
+$('#frame').onload=()=>{
+ const {naturalWidth:w,naturalHeight:h}=$('#frame')
+ $('#size').textContent=w+' × '+h+' px'
+ $('figure').style.setProperty('--ratio',w/h)
+}
+$('#prev').onclick=()=>show(current-1)
+$('#next').onclick=()=>show(current+1)
+function zoom(){
+ $('#large').alt=$('#frame').alt
+ $('#large').src=$('#frame').src
+ dialog.showModal()
+ $('#large').decode().then(()=>{
+  if(!dialog.open)return
+  dialog.scrollLeft=(dialog.scrollWidth-dialog.clientWidth)/2
+  dialog.scrollTop=(dialog.scrollHeight-dialog.clientHeight)/2
+ })
+}
+$('#image').onclick=()=>{if(!swiped)zoom();swiped=false}
+$('#zoom').onclick=zoom
+$('#large').onclick=()=>dialog.close()
+$('#image').onpointerdown=e=>{down=[e.clientX,e.clientY];swiped=false}
+$('#image').onpointercancel=()=>{down=null}
+$('#image').onpointerup=e=>{
+ if(!down)return
+ const x=e.clientX-down[0],y=e.clientY-down[1]
+ down=null
+ if(Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.5){show(current+(x>0?-1:1));swiped=true}
+}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||dialog.open)return
+ const k={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:pages.length-1}[e.key]
+ if(typeof k==='number'){e.preventDefault();show(k)}
+})
+const fromHash=()=>show(Math.min(pages.length-1,Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1)))
+window.addEventListener('hashchange',fromHash)
+fromHash()
+</script>
+</body>
+</html>

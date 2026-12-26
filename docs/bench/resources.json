@@ -1,0 +1,727 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 800,
+    "height": 540
+  },
+  "origin": "http://127.0.0.1:4173",
+  "samples": [
+    [
+      {
+        "stage": "lane",
+        "frame": 3,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "lane",
+        "triangles": 334870,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 54,
+          "textures": 22,
+          "programs": 30
+        }
+      },
+      {
+        "stage": "gate",
+        "frame": 5,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "gate",
+        "triangles": 195556,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 74,
+          "textures": 34,
+          "programs": 40
+        }
+      },
+      {
+        "stage": "center",
+        "frame": 8,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "center",
+        "triangles": 334896,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 99,
+          "textures": 35,
+          "programs": 41
+        }
+      },
+      {
+        "stage": "shops",
+        "frame": 10,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 307946,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 125,
+          "textures": 35,
+          "programs": 42
+        }
+      },
+      {
+        "stage": "dusk",
+        "frame": 11,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": true,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 310498,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 125,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "long",
+        "frame": 15,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "long",
+        "triangles": 351360,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "garden",
+        "frame": 17,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "garden",
+        "triangles": 330324,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-antenna",
+        "frame": 20,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 140520,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 133,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-balcony",
+        "frame": 21,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 274454,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "return",
+        "frame": 23,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 68250,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      }
+    ],
+    [
+      {
+        "stage": "lane",
+        "frame": 25,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "lane",
+        "triangles": 334870,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "gate",
+        "frame": 27,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "gate",
+        "triangles": 195556,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "center",
+        "frame": 30,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "center",
+        "triangles": 334896,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "shops",
+        "frame": 32,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 307946,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "dusk",
+        "frame": 33,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": true,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 310498,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "long",
+        "frame": 37,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "long",
+        "triangles": 351360,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "garden",
+        "frame": 39,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "garden",
+        "triangles": 330324,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-antenna",
+        "frame": 42,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 140520,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-balcony",
+        "frame": 43,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 274454,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "return",
+        "frame": 45,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 68250,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      }
+    ],
+    [
+      {
+        "stage": "lane",
+        "frame": 47,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "lane",
+        "triangles": 334870,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "gate",
+        "frame": 49,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "gate",
+        "triangles": 195556,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "center",
+        "frame": 52,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "center",
+        "triangles": 334896,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "shops",
+        "frame": 54,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 307946,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "dusk",
+        "frame": 55,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": true,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 310498,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "long",
+        "frame": 59,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "long",
+        "triangles": 351360,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "garden",
+        "frame": 61,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "garden",
+        "triangles": 330324,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-antenna",
+        "frame": 64,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 140520,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-balcony",
+        "frame": 65,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 274454,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "return",
+        "frame": 67,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 68250,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      }
+    ],
+    [
+      {
+        "stage": "lane",
+        "frame": 69,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "lane",
+        "triangles": 334870,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "gate",
+        "frame": 71,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "gate",
+        "triangles": 195556,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "center",
+        "frame": 74,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "center",
+        "triangles": 334896,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "shops",
+        "frame": 76,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": false,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 307946,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "dusk",
+        "frame": 77,
+        "width": 656,
+        "height": 388,
+        "quality": "low",
+        "dusk": true,
+        "mode": "walk",
+        "route": "shops",
+        "triangles": 310498,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "long",
+        "frame": 81,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "long",
+        "triangles": 351360,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "garden",
+        "frame": 83,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "walk",
+        "route": "garden",
+        "triangles": 330324,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-antenna",
+        "frame": 86,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 140520,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "detail-balcony",
+        "frame": 87,
+        "width": 432,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 274454,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      },
+      {
+        "stage": "return",
+        "frame": 89,
+        "width": 800,
+        "height": 473,
+        "quality": "balanced",
+        "dusk": false,
+        "mode": "aerial",
+        "triangles": 68250,
+        "blocked": false,
+        "error": 0,
+        "memory": {
+          "geometries": 138,
+          "textures": 36,
+          "programs": 54
+        }
+      }
+    ]
+  ],
+  "errors": []
+}

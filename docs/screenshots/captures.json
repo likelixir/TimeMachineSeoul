@@ -1,0 +1,1885 @@
+{
+  "browser": "156.0.8078.79",
+  "build": "preview",
+  "label": "final",
+  "quality": "auto",
+  "stats": {
+    "aerial": {
+      "x": -176.8891052838541,
+      "z": 53.403830357749314,
+      "y": 59.57644339221998,
+      "yaw": 0.645,
+      "pitch": -0.285,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 17,
+      "triangles": 68950,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 1,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 17,
+        "textures": 13,
+        "programs": 15
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 5190.5
+      },
+      "markers": [
+        "mall",
+        "unknown-A17",
+        "unknown-G4"
+      ],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "aerial-dusk": {
+      "x": -176.8891052838541,
+      "z": 53.403830357749314,
+      "y": 59.57644339221998,
+      "yaw": 0.645,
+      "pitch": -0.285,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": true,
+      "moving": false,
+      "calls": 17,
+      "triangles": 68950,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 2,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 17,
+        "textures": 14,
+        "programs": 15
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 7488.10000000149
+      },
+      "markers": [
+        "mall",
+        "unknown-A17",
+        "unknown-G4"
+      ],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "routes": {
+      "x": -176.8891052838541,
+      "z": 53.403830357749314,
+      "y": 59.57644339221998,
+      "yaw": 0.645,
+      "pitch": -0.285,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 17,
+      "triangles": 68950,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 3,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 17,
+        "textures": 14,
+        "programs": 15
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 9380.200000001118
+      },
+      "markers": [
+        "mall",
+        "unknown-A17",
+        "unknown-G4"
+      ],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "walk": {
+      "x": -237,
+      "z": -215,
+      "y": 1.6,
+      "yaw": 1.22,
+      "pitch": 0.19,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 106,
+      "triangles": 334950,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "route": "lane",
+      "progress": 0,
+      "playing": false,
+      "frame": 5,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 54,
+        "textures": 23,
+        "programs": 30
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 14137.10000000149
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "mall": {
+      "x": -58,
+      "z": -79,
+      "y": 1.6,
+      "yaw": 0.96,
+      "pitch": 0.132,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 123,
+      "triangles": 389452,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "route": "center",
+      "progress": 0,
+      "playing": false,
+      "frame": 7,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 73,
+        "textures": 36,
+        "programs": 36
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -58,
+        "z": -79,
+        "yaw": 0.96,
+        "pitch": 0.132
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A18/unknown-F1",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 17954.800000000745
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "shops": {
+      "x": -156,
+      "z": -5,
+      "y": 1.6,
+      "yaw": 0.79,
+      "pitch": 0.085,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 141,
+      "triangles": 335908,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "route": "shops",
+      "progress": 0,
+      "playing": false,
+      "frame": 9,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 99,
+        "textures": 36,
+        "programs": 41
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -156,
+        "z": -5,
+        "yaw": 0.79,
+        "pitch": 0.085
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-E1/unknown-E2",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 21589.700000001118
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "dusk": {
+      "x": -156,
+      "z": -5,
+      "y": 1.6,
+      "yaw": 0.79,
+      "pitch": 0.085,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": true,
+      "moving": false,
+      "calls": 141,
+      "triangles": 338460,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "route": "shops",
+      "progress": 0,
+      "playing": false,
+      "frame": 10,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 99,
+        "textures": 36,
+        "programs": 53
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -156,
+        "z": -5,
+        "yaw": 0.79,
+        "pitch": 0.085
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-E1/unknown-E2",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 25454.900000000373
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "garden": {
+      "x": -228.4,
+      "z": -218.5,
+      "y": 1.6,
+      "yaw": 0.745,
+      "pitch": -0.183,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 105,
+      "triangles": 298594,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "route": "garden",
+      "progress": 1,
+      "playing": false,
+      "frame": 192,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 99,
+        "textures": 36,
+        "programs": 53
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 40806.70000000112
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "bench": {
+      "x": -228.4,
+      "z": -218.5,
+      "y": 1.6,
+      "yaw": 0.745,
+      "pitch": -0.183,
+      "mode": "walk",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 105,
+      "triangles": 298594,
+      "width": 1440,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 192,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 99,
+        "textures": 36,
+        "programs": 53
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 41512.5
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 0
+    },
+    "plan": {
+      "x": -176.8891052838541,
+      "z": 53.403830357749314,
+      "y": 59.57644339221998,
+      "yaw": 0.645,
+      "pitch": -0.285,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 17,
+      "triangles": 55926,
+      "width": 922,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 194,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 99,
+        "textures": 36,
+        "programs": 53
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "map",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 43635.70000000112
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 518
+    },
+    "area": {
+      "x": -210,
+      "z": 581.2073020404926,
+      "y": 2251.1251677077676,
+      "yaw": 0,
+      "pitch": -1.19,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 7,
+      "triangles": 22156,
+      "width": 922,
+      "height": 826,
+      "regional": true,
+      "area": "district-2",
+      "progress": 0,
+      "playing": false,
+      "frame": 196,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 100,
+        "textures": 37,
+        "programs": 54
+      },
+      "lens": 42,
+      "orbit": {
+        "x": -210,
+        "z": -320,
+        "distance": 2424.8173378500965,
+        "tilt": 1.19,
+        "yaw": 0
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "map",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 45320.90000000037
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 518
+    },
+    "photo": {
+      "x": 0,
+      "z": 84.12201864099062,
+      "y": 760.5083446256817,
+      "yaw": 0,
+      "pitch": -1.44,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 11,
+      "triangles": 28068,
+      "width": 936,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 198,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 100,
+        "textures": 37,
+        "programs": 54
+      },
+      "lens": 43,
+      "orbit": {
+        "x": 0,
+        "z": -15,
+        "distance": 760,
+        "yaw": 0,
+        "tilt": 1.44
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "time",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 46403.10000000149
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 504
+    },
+    "compare": {
+      "x": -277,
+      "z": -217.2,
+      "y": 11.9,
+      "yaw": 1.561040538749382,
+      "pitch": -0.11773995534563904,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "viewpoint": "look-alley",
+      "calls": 74,
+      "triangles": 247330,
+      "width": 936,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 199,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 100,
+        "textures": 37,
+        "programs": 54
+      },
+      "lens": 48,
+      "orbit": {
+        "x": -195,
+        "z": -218,
+        "yaw": 1.561040538749382,
+        "tilt": 0.11773995534563907,
+        "distance": 82.57560172351153,
+        "lens": 48,
+        "eyeTarget": 2.2,
+        "sourceEye": [
+          -277,
+          11.9,
+          -217.2
+        ]
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "time",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 48439.20000000112
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 504
+    },
+    "today": {
+      "x": 0,
+      "z": 84.12201864099062,
+      "y": 760.5083446256817,
+      "yaw": 0,
+      "pitch": -1.44,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 11,
+      "triangles": 28068,
+      "width": 936,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 200,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 100,
+        "textures": 37,
+        "programs": 54
+      },
+      "lens": 43,
+      "orbit": {
+        "x": 0,
+        "z": -15,
+        "distance": 760,
+        "yaw": 0,
+        "tilt": 1.44
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "time",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 49218.60000000149
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 504
+    },
+    "archive": {
+      "x": 0,
+      "z": 84.12201864099062,
+      "y": 760.5083446256817,
+      "yaw": 0,
+      "pitch": -1.44,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 11,
+      "triangles": 28086,
+      "width": 979,
+      "height": 826,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 201,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 100,
+        "textures": 37,
+        "programs": 54
+      },
+      "lens": 43,
+      "orbit": {
+        "x": 0,
+        "z": -15,
+        "distance": 760,
+        "yaw": 0,
+        "tilt": 1.44
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "archive",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 50002.90000000037
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 461
+    },
+    "record": {
+      "x": -176.8891052838541,
+      "z": 53.403830357749314,
+      "y": 59.57644339221998,
+      "yaw": 0.645,
+      "pitch": -0.285,
+      "mode": "aerial",
+      "quality": "balanced",
+      "dusk": false,
+      "moving": false,
+      "calls": 18,
+      "triangles": 56360,
+      "width": 979,
+      "height": 826,
+      "regional": false,
+      "selected": "mall",
+      "progress": 0,
+      "playing": false,
+      "frame": 204,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 101,
+        "textures": 37,
+        "programs": 55
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -69,
+        "z": -90,
+        "yaw": 0.645,
+        "tilt": 0.285,
+        "distance": 187
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "profile",
+      "first": {
+        "error": 0,
+        "sample": [
+          219,
+          211,
+          195,
+          255
+        ],
+        "time": 5050.300000000745
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 52419.20000000112
+      },
+      "markers": [],
+      "dom": 1440,
+      "viewport": [
+        1440,
+        900
+      ],
+      "panelWidth": 461
+    },
+    "mobile-aerial": {
+      "x": -197.01480472043505,
+      "z": 134.01734383157319,
+      "y": 88.67502188624347,
+      "yaw": 0.645,
+      "pitch": -0.296,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 14,
+      "triangles": 30494,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 1,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 14,
+        "textures": 11,
+        "programs": 13
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 3505
+      },
+      "markers": [
+        "mall",
+        "unknown-E1"
+      ],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-routes": {
+      "x": -197.01480472043505,
+      "z": 134.01734383157319,
+      "y": 88.67502188624347,
+      "yaw": 0.645,
+      "pitch": -0.296,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 14,
+      "triangles": 30494,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 1,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 14,
+        "textures": 11,
+        "programs": 13
+      },
+      "lens": 57,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 3751.7999999988824
+      },
+      "markers": [
+        "mall",
+        "unknown-E1"
+      ],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-walk": {
+      "x": -237,
+      "z": -215,
+      "y": 1.6,
+      "yaw": 1.22,
+      "pitch": 0.19,
+      "mode": "walk",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 91,
+      "triangles": 249048,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "route": "lane",
+      "progress": 0,
+      "playing": false,
+      "frame": 3,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 46,
+        "textures": 20,
+        "programs": 28
+      },
+      "lens": 68,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -237,
+        "z": -215,
+        "yaw": 1.22,
+        "pitch": 0.19
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 6038.799999998882
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-mall": {
+      "x": -58,
+      "z": -79,
+      "y": 1.6,
+      "yaw": 1.095,
+      "pitch": 0.132,
+      "mode": "walk",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 99,
+      "triangles": 306242,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "route": "center",
+      "progress": 0,
+      "playing": false,
+      "frame": 5,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 65,
+        "textures": 22,
+        "programs": 30
+      },
+      "lens": 68,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -58,
+        "z": -79,
+        "yaw": 1.095,
+        "pitch": 0.132
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A18/unknown-F1",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 7588.0999999996275
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-garden": {
+      "x": -228.4,
+      "z": -218.5,
+      "y": 1.6,
+      "yaw": 0.745,
+      "pitch": -0.183,
+      "mode": "walk",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 76,
+      "triangles": 220464,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "route": "garden",
+      "progress": 1,
+      "playing": false,
+      "frame": 247,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 68,
+        "textures": 22,
+        "programs": 30
+      },
+      "lens": 68,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 20353.5
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-bench": {
+      "x": -228.4,
+      "z": -218.5,
+      "y": 1.6,
+      "yaw": 0.745,
+      "pitch": -0.183,
+      "mode": "walk",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 76,
+      "triangles": 220464,
+      "width": 468,
+      "height": 883,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 247,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 68,
+        "textures": 22,
+        "programs": 30
+      },
+      "lens": 68,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 20567.5
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 0
+    },
+    "mobile-plan": {
+      "x": -197.01480472043505,
+      "z": 134.01734383157319,
+      "y": 88.67502188624347,
+      "yaw": 0.645,
+      "pitch": -0.296,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 14,
+      "triangles": 34592,
+      "width": 468,
+      "height": 397,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 249,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 68,
+        "textures": 22,
+        "programs": 30
+      },
+      "lens": 43,
+      "orbit": {
+        "x": -36,
+        "z": -80,
+        "yaw": 0.645,
+        "tilt": 0.296,
+        "distance": 280
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "map",
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 21237.199999999255
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 390
+    },
+    "mobile-area": {
+      "x": -210,
+      "z": 537.8748201254684,
+      "y": 2142.884987676726,
+      "yaw": 0,
+      "pitch": -1.19,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 7,
+      "triangles": 22156,
+      "width": 468,
+      "height": 397,
+      "regional": true,
+      "area": "district-2",
+      "progress": 0,
+      "playing": false,
+      "frame": 251,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 69,
+        "textures": 23,
+        "programs": 31
+      },
+      "lens": 42,
+      "orbit": {
+        "x": -210,
+        "z": -320,
+        "distance": 2308.2255690065444,
+        "tilt": 1.19,
+        "yaw": 0
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "map",
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 22445.799999998882
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 390
+    },
+    "mobile-photo": {
+      "x": 0,
+      "z": 84.12201864099062,
+      "y": 760.5083446256817,
+      "yaw": 0,
+      "pitch": -1.44,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "calls": 11,
+      "triangles": 28082,
+      "width": 468,
+      "height": 397,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 252,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 69,
+        "textures": 23,
+        "programs": 31
+      },
+      "lens": 43,
+      "orbit": {
+        "x": 0,
+        "z": -15,
+        "distance": 760,
+        "yaw": 0,
+        "tilt": 1.44
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "time",
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 22890.299999998882
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 390
+    },
+    "mobile-compare": {
+      "x": -277,
+      "z": -217.2,
+      "y": 11.9,
+      "yaw": 1.561040538749382,
+      "pitch": -0.11773995534563904,
+      "mode": "aerial",
+      "quality": "low",
+      "dusk": false,
+      "moving": false,
+      "viewpoint": "look-alley",
+      "calls": 65,
+      "triangles": 231948,
+      "width": 468,
+      "height": 397,
+      "regional": false,
+      "progress": 0,
+      "playing": false,
+      "frame": 253,
+      "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "memory": {
+        "geometries": 69,
+        "textures": 23,
+        "programs": 31
+      },
+      "lens": 48,
+      "orbit": {
+        "x": -195,
+        "z": -218,
+        "yaw": 1.561040538749382,
+        "tilt": 0.11773995534563907,
+        "distance": 82.57560172351153,
+        "lens": 48,
+        "eyeTarget": 2.2,
+        "sourceEye": [
+          -277,
+          11.9,
+          -217.2
+        ]
+      },
+      "pose": {
+        "x": -228.4,
+        "z": -218.5,
+        "yaw": 0.745,
+        "pitch": -0.183
+      },
+      "surface": "time",
+      "first": {
+        "error": 0,
+        "sample": [
+          113,
+          116,
+          108,
+          255
+        ],
+        "time": 3412.4000000003725
+      },
+      "photoObject": "",
+      "closeShells": "unknown-A1/unknown-A4",
+      "blocked": false,
+      "gpu": {
+        "error": 0,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 23566.5
+      },
+      "markers": [],
+      "dom": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": 390
+    }
+  },
+  "errors": []
+}

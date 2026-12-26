@@ -108,3 +108,15 @@
 
 - [x] `npm run test:e2e` 전체 15건 통과. 전시 단독본을 묶고 별도로 열어 가로 화면과 세로 화면을 검사했다. 568×320 등의 조작 버튼 겹침을 고친 뒤 `node scripts/sizes.mjs widths03 small` 28개 조합 모두 통과.
 - 4173에 남았던 자체 시험 서버를 종료하고 작은 화면 수정이 들어간 프로덕션 빌드로 통합 검사를 다시 시작했다. 다음은 새 폴더에 설치·실행, 캡처와 독립 성능 계측, 최종 압축과 검사다.
+
+## 04:45 새 설치, 최종 통합 검사와 독립 실행본
+
+- [x] `ae0299e`의 새 폴더에서 캐시 기반 설치, `npm run validate`, `npm run build`, 개발·프리뷰 서버 재확인에 성공했다. `npm run test:e2e`가 15/15 통과했다. 실행본을 별도 폴더에 풀고 4173에서 `node scripts/serve.mjs`로 열었다. `LOCAL_PREVIEW=1 node scripts/capture.mjs final both`, `node scripts/compare.mjs final preview`, `node scripts/sizes.mjs widths04 preview`, `node scripts/performance.mjs final preview` 성공.
+- [x] 1975년 시정사진의 13평형 기록과 1976년 1단지 15평형 사례를 분리해 SOURCES.md에 보충했다. 첫 화면 3D와 도보·사진·모바일 캡처를 보관했다.
+- 다음은 High 무도구 캡처, 일반 URL·고해상도 모바일·반복 계측, 전시 보조 사진첩과 3D 보행 영상의 검증이다. `scripts/reel.mjs`의 중간 프레임은 `.work/reel-너비-fps`에 보존하며 같은 명령으로 재개할 수 있다.
+
+## 04:52 보행 영상 표본과 그래픽 연결 복구
+
+- [x] 단독 실행본의 사진 대조·8가지 외관 세부 단서·원도 맞춤·다른 크기의 보기·가게 앞 소품·상가 안내와 4회 반복 사용 검사에 성공했다. `node scripts/stills.mjs district preview`로 6장의 1920×1080 화면을 저장했다. `node scripts/gallery-check.mjs`로 원본 캡처 및 단독 사진첩 각 19장과 확대, 탐색을 확인했다.
+- [x] `node scripts/reel.mjs sample 1280 24`로 6곳의 대표 시점 18개를 점검했다. `node scripts/player-check.mjs`에서 강제로 WebGL 컨텍스트를 잃게 한 뒤 복구에 성공했다. 복구 전 흰 배경과 쓸 수 없는 버튼이 보인 문제를 `#offline`이 표시될 때만 적용되는 CSS로 수정하고 `npm run validate` 50건을 확인했다. 새 프로덕션 빌드의 두 JS 파일은 파일 이름을 정규화해 비교했을 때 수정 전과 동일하다.
+- 다음은 수정된 실행본의 연결 중단과 복구 재검사, 제어 코드와 영상·캡처 확인, 최종 파일 검사다.

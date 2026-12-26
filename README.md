@@ -23,7 +23,7 @@ npm ci
 npm run dev -- --strictPort
 ```
 
-[박물관 열기](http://127.0.0.1:5173/) · [같은 골목의 다섯 단계 비교](http://127.0.0.1:5173/docs/visual.html) · [두 동 시험 구간](http://127.0.0.1:5173/scripts/slice.html)
+[박물관 열기](http://127.0.0.1:5173/) · [19장 사진첩](http://127.0.0.1:5173/docs/gallery.html) · [같은 골목의 다섯 단계 비교](http://127.0.0.1:5173/docs/visual.html) · [두 동 시험 구간](http://127.0.0.1:5173/scripts/slice.html)
 
 - 브라우저에서 위 주소를 엽니다. 정적 사진과 소재, 글꼴은 프로젝트에 있습니다. 최초 npm 설치와 기관 원문 열람에는 네트워크가 필요합니다. 전시 자체는 외부 API·계정·클라우드 지도에 의존하지 않습니다.
 - WebGL 2를 지원하는 브라우저를 사용하세요. 하드웨어 그래픽 가속이 없을 때는 브라우저의 소프트웨어 렌더러 지원이 필요합니다. 3D 초기화가 어려워도 배치도와 시간 여행, 사진, 사료실을 열 수 있습니다.
@@ -44,6 +44,11 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
 `python3 scripts/package-local.py`로 실행 파일, 사료 안내, 라이선스와 해설을 함께 압축합니다. `.work/TimeMachineSeoul-web.zip`에 저장합니다. 소스의 `docs/visual.html`과 `scripts/slice.html`은 개발 서버에서 엽니다.
+
+### 3D를 열기 전 살펴보기
+
+- [단지와 생활 공간 19장](docs/gallery.html)은 화살표 키, 좌우 쓸기, 원본 크기 확대를 지원합니다. 1~3장은 단지 규모와 길, 4~9장은 거리와 생활, 10~14장은 가격과 사진·도식, 15~17장은 모바일 화면, 18~19장은 같은 시점의 웹 렌더와 Cycles입니다. **`TimeMachineSeoul-gallery.html`**은 이를 한 파일로 묶었습니다. HTML을 내려받아 브라우저에서 엽니다.
+- 고해상도 화면은 [조감도](docs/screenshots/stills/aerial.png), [거리](docs/screenshots/stills/lane.png), [상가](docs/screenshots/stills/center.png), [판매점](docs/screenshots/stills/shops.png), [벤치](docs/screenshots/stills/garden.png), [해질녘](docs/screenshots/stills/dusk.png) 순으로 볼 수 있습니다. 모두 전시 엔진으로 그린 모형입니다.
 
 ## 첫 탐험 추천 순서
 
@@ -102,6 +107,8 @@ npm run test:e2e
 - E2E는 4173 포트가 비어 있을 때 실행하세요. 프로덕션 빌드와 서버 시작·종료를 자동 처리합니다. 로컬 Chromium이 `/usr/bin/chromium`에 있으면 사용합니다. 다른 경로에서는 `CHROMIUM_PATH=/path/to/chromium npm run test:e2e`로 지정하거나 Playwright가 지원하는 Chromium을 설치합니다. 브라우저 자체 샌드박스를 유지합니다.
 - `npm run dev`가 실행 중이면 별도 터미널에서 `node scripts/capture.mjs review both`, `node scripts/performance.mjs review`를 실행할 수 있습니다. 결과는 `.work/review/`에 저장됩니다. `?qa`는 로컬 계측용입니다. `final` 라벨은 보관용 캡처를 갱신합니다.
 - [검증 기록과 실제 속도](QA.md) · [독립 검수 메모](docs/INDEPENDENT_REVIEW.md) · [원본 크기 캡처](docs/screenshots) · [Blender Cycles 1920×1080](docs/iterations/05/cycles.png) · [동일 카메라의 Three.js](docs/screenshots/pilot-1920.png)
+
+저장된 최종 캡처와 검증 로그는 `python3 scripts/check-delivery.py`로 확인합니다. 사진첩은 `python3 scripts/package-gallery.py`로 다시 만듭니다. Python 3.10 이상을 권장합니다. Pillow가 있으면 이미지 해독과 색 분포도 확인합니다.
 
 ## 프로젝트 안내
 

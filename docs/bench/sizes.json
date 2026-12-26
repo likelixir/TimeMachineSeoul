@@ -1,0 +1,699 @@
+{
+  "browser": "156.0.8078.79",
+  "origin": "http://127.0.0.1:4173",
+  "results": [
+    {
+      "stage": "home",
+      "width": 320,
+      "height": 568,
+      "warnings": [],
+      "canvas": [
+        320,
+        460
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 360,
+      "height": 640,
+      "warnings": [],
+      "canvas": [
+        360,
+        532
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 390,
+      "height": 844,
+      "warnings": [],
+      "canvas": [
+        390,
+        736
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 412,
+      "height": 915,
+      "warnings": [],
+      "canvas": [
+        412,
+        807
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 568,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        568,
+        268
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 640,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        640,
+        308
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 844,
+      "height": 390,
+      "warnings": [],
+      "canvas": [
+        844,
+        338
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 320,
+      "height": 480,
+      "warnings": [],
+      "canvas": [
+        320,
+        372
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 480,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        480,
+        268
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 540,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        540,
+        308
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 600,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        600,
+        268
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 768,
+      "height": 1024,
+      "warnings": [],
+      "canvas": [
+        768,
+        957
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "shops",
+      "width": 320,
+      "height": 568,
+      "warnings": [],
+      "canvas": [
+        320,
+        460
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 360,
+      "height": 640,
+      "warnings": [],
+      "canvas": [
+        360,
+        532
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 390,
+      "height": 844,
+      "warnings": [],
+      "canvas": [
+        390,
+        736
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 412,
+      "height": 915,
+      "warnings": [],
+      "canvas": [
+        412,
+        807
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 568,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        568,
+        268
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 640,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        640,
+        308
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 844,
+      "height": 390,
+      "warnings": [],
+      "canvas": [
+        844,
+        338
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 320,
+      "height": 480,
+      "warnings": [],
+      "canvas": [
+        320,
+        372
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 480,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        480,
+        268
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 540,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        540,
+        308
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 600,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        600,
+        268
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 768,
+      "height": 1024,
+      "warnings": [],
+      "canvas": [
+        768,
+        957
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 320,
+      "height": 568,
+      "warnings": [],
+      "canvas": [
+        320,
+        207
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 360,
+      "height": 640,
+      "warnings": [],
+      "canvas": [
+        360,
+        239.40625
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 390,
+      "height": 844,
+      "warnings": [],
+      "canvas": [
+        390,
+        331.203125
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 412,
+      "height": 915,
+      "warnings": [],
+      "canvas": [
+        412,
+        363.15625
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 568,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        289.6875,
+        268
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 640,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        326.40625,
+        308
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 844,
+      "height": 390,
+      "warnings": [],
+      "canvas": [
+        454,
+        338
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 320,
+      "height": 480,
+      "warnings": [],
+      "canvas": [
+        320,
+        167.40625
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 480,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        480,
+        112.5625
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 540,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        540,
+        129.375
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 600,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        306,
+        268
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 768,
+      "height": 1024,
+      "warnings": [],
+      "canvas": [
+        414.734375,
+        957
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "plan",
+      "width": 320,
+      "height": 568,
+      "warnings": [],
+      "canvas": [
+        320,
+        207
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 360,
+      "height": 640,
+      "warnings": [],
+      "canvas": [
+        360,
+        239.40625
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 390,
+      "height": 844,
+      "warnings": [],
+      "canvas": [
+        390,
+        331.203125
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 412,
+      "height": 915,
+      "warnings": [],
+      "canvas": [
+        412,
+        363.15625
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 568,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        289.6875,
+        268
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 640,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        326.40625,
+        308
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 844,
+      "height": 390,
+      "warnings": [],
+      "canvas": [
+        454,
+        338
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 320,
+      "height": 480,
+      "warnings": [],
+      "canvas": [
+        320,
+        167.40625
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 480,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        480,
+        112.5625
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 540,
+      "height": 360,
+      "warnings": [],
+      "canvas": [
+        540,
+        129.375
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 600,
+      "height": 320,
+      "warnings": [],
+      "canvas": [
+        306,
+        268
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 768,
+      "height": 1024,
+      "warnings": [],
+      "canvas": [
+        414.734375,
+        957
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 761,
+      "height": 530,
+      "warnings": [],
+      "canvas": [
+        761,
+        463
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 896,
+      "height": 600,
+      "warnings": [],
+      "canvas": [
+        896,
+        533
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 1024,
+      "height": 768,
+      "warnings": [],
+      "canvas": [
+        1024,
+        701
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 1280,
+      "height": 720,
+      "warnings": [],
+      "canvas": [
+        1280,
+        646
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 1366,
+      "height": 768,
+      "warnings": [],
+      "canvas": [
+        1366,
+        694
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 1440,
+      "height": 900,
+      "warnings": [],
+      "canvas": [
+        1440,
+        826
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "home",
+      "width": 1920,
+      "height": 1080,
+      "warnings": [],
+      "canvas": [
+        1920,
+        1006
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "shops",
+      "width": 761,
+      "height": 530,
+      "warnings": [],
+      "canvas": [
+        761,
+        463
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 896,
+      "height": 600,
+      "warnings": [],
+      "canvas": [
+        896,
+        533
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "shops",
+      "width": 1024,
+      "height": 768,
+      "warnings": [],
+      "canvas": [
+        1024,
+        701
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 761,
+      "height": 530,
+      "warnings": [],
+      "canvas": [
+        410.953125,
+        463
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 896,
+      "height": 600,
+      "warnings": [],
+      "canvas": [
+        483.84375,
+        533
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "photo",
+      "width": 1024,
+      "height": 768,
+      "warnings": [],
+      "canvas": [
+        597,
+        701
+      ],
+      "m": "walk"
+    },
+    {
+      "stage": "plan",
+      "width": 761,
+      "height": 530,
+      "warnings": [],
+      "canvas": [
+        410.953125,
+        463
+      ],
+      "m": "aerial"
+    },
+    {
+      "stage": "plan",
+      "width": 896,
+      "height": 600,
+      "warnings": [],
+      "canvas": [
+        483.84375,
+        533
+      ],
+      "m": "aerial"
+    }
+  ]
+}

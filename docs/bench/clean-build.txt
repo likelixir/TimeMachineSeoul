@@ -1,0 +1,82 @@
+Source ae0299e / fresh git archive
+v24.22.3
+11.19.1
+npm ci --offline --no-fund --no-audit (local npm cache)
+
+added 48 packages in 5s
+
+> time-machine-seoul@1.0.0 validate
+> npm run check && node scripts/plan-transform.mjs --self-test && node scripts/check-assets.mjs && npm test
+
+
+> time-machine-seoul@1.0.0 check
+> tsc --noEmit
+
+Detected 14 injected data errors and validated an alternative transform.
+{"clusters":7,"buildings":71,"households":3280,"confirmedNumbers":0,"facilities":9,"roads":49,"stripsChecked":120,"adjacentAreas":6}
+{"records":210,"sources":34,"groups":24,"photos":5,"resources":39}
+
+> time-machine-seoul@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <clean-checkout>
+
+
+ Test Files  9 passed (9)
+      Tests  50 passed (50)
+   Start at  13:36:33
+   Duration  6.35s (tests 46%, transform 37%, import 15%, worker 1%)
+
+    Isolate  9 workers spawned · ~544ms startup each (spawn + environment, per file)
+             at least ~1.09s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> time-machine-seoul@1.0.0 build
+> npm run data:check && npm run check && vite build
+
+
+> time-machine-seoul@1.0.0 data:check
+> node scripts/plan-transform.mjs && node scripts/check-assets.mjs
+
+{"clusters":7,"buildings":71,"households":3280,"confirmedNumbers":0,"facilities":9,"roads":49,"stripsChecked":120,"adjacentAreas":6}
+{"records":210,"sources":34,"groups":24,"photos":5,"resources":39}
+
+> time-machine-seoul@1.0.0 check
+> tsc --noEmit
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 61 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       1.26 kB │ gzip:   0.72 kB
+dist/assets/index-BEMjFqy_.css       52.37 kB │ gzip:  12.82 kB
+dist/assets/index-1qjMpwSC.js       207.21 kB │ gzip:  61.89 kB
+dist/assets/controller-GIETpPse.js  733.67 kB │ gzip: 201.17 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.42s
+Verified equal dist contents
+49
+npm run dev -- --port 5183 --strictPort
+GET / 200 KO page, GET /src/main.ts 200 92037 bytes
+GET /assets/start-wide.jpg 200 339463 bytes, matches source
+GET /assets/start-tall.jpg 200 114422 bytes, matches source
+GET /fonts/text.woff 200 58276 bytes, matches source
+GET /THIRD_PARTY.txt 200 3132 bytes, matches source
+GET /records/01R03801Da3000.jpg 200 213784 bytes, matches source
+GET /scripts/slice.html 200 499 bytes
+GET /docs/visual.html 200 12362 bytes
+npm run preview -- --port 4183 --strictPort
+GET / 200 KO page, GET /assets/index-1qjMpwSC.js 200 207217 bytes
+GET /assets/start-wide.jpg 200 339463 bytes, matches source
+GET /assets/start-tall.jpg 200 114422 bytes, matches source
+GET /fonts/text.woff 200 58276 bytes, matches source
+GET /THIRD_PARTY.txt 200 3132 bytes, matches source
+GET /records/01R03801Da3000.jpg 200 213784 bytes, matches source
+Both locally started servers verified and closed

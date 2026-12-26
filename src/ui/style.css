@@ -168,6 +168,10 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 #loading,#toast{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);background:#27302bed;color:#fffefa;font-size:14px;padding:12px 21px;box-shadow:var(--shade);border-radius:30px;text-align:center;display:flex;align-items:center;gap:10px;z-index:3;width:max-content;max-width:90%;pointer-events:none}
 #museum:not(.ready) .view :is(.dock-area,.daylight,.corner,.miniature){display:none}
 #museum:not(.ready) #city{cursor:progress}
+/* A lost WebGL context leaves the previous scene controls in the DOM.
+   Keep the historical panels reachable over the static preview until reload. */
+.view:has(#offline:not([hidden])) .placeholder{display:block}
+.view:has(#offline:not([hidden])) :is(#city,.spots,#regional,#floor-band,.dock-area,.daylight,.corner,.miniature,.joystick,.tour,#guide-caption,.compact-location){display:none}
 #loading{top:auto;bottom:max(22px,6%);transform:translateX(-50%);box-shadow:var(--shade);font-size:14px}
 #loading i{border:2px solid #ffffff36;border-right-color:#fffefa;border-radius:50%;width:17px;height:17px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
