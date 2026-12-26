@@ -1,14 +1,15 @@
 import './ui/style.css'
 import type {Museum,FrameInfo} from './scene/controller'
 import type {Quality,Building,XY} from './types'
-import {routes,viewpoints,details,byId,plan,label,region,type Route} from './records'
+import {routes,viewpoints,details,offer,byId,plan,label,region,type Route} from './records'
 import {lengthOf} from './scene/movement'
 import {el,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
+import {priceDifference,projectFloor} from './ui/prices'
 import {mapMarkup,mapSelection,PlanViewer,updateMap,regionalInfo} from './ui/plan'
 import {titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
-  timeContent,showClue,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
+  timeContent,showClue,offerContent,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
 
 const root=el('#museum')
 root.innerHTML=shell()
@@ -18,7 +19,7 @@ const ui={
   tour:el('.tour'),courses:el('.course-menu'),info:el('#keys'),needle:el('#needle'),
   settings:el('#settings'),modal:el<HTMLDialogElement>('#modal'),toast:el('#toast'),
   mini:el('.miniature'),stick:el('.joystick'),knob:el('.joystick i'),
-  loading:el('#loading')
+  floorBand:el('#floor-band'),loading:el('#loading')
 }
 const markers=new Markers()
 const pressed=(name:string,state:boolean)=>document.querySelectorAll(`[data-action="${name}"]`).forEach(e=>e.setAttribute('aria-pressed',String(state)))
@@ -26,7 +27,7 @@ let scene:Museum|undefined
 let panel:Panel|undefined
 let history:Panel[]=[]
 let selected:Building|undefined
-let index=0,era=0,filter=0
+let index=0,era=0,filter=0,floor=3
 let twilight=false,clean=false,mini=true,intro=true
 let ready=false,failed=false
 let noticeTimer=0,quality:Quality=innerWidth<720?'low':'balanced'
@@ -89,13 +90,16 @@ function prompt(){
 function redraw(info?:FrameInfo){
   if(!scene||!ready)return
   const f=info??scene.info
+  const isFloor=panel==='offer'&&f.viewpoint===offer.model.id
+  if(isFloor&&!clean)projectFloor(ui.floorBand,scene,floor)
+  else ui.floorBand.hidden=true
   if(f.moving&&intro){intro=false;ui.viewer.classList.remove('intro-visible')}
   if(!clean){
     const badge=el('.compact-location span')
     const title=el('.compact-location b')
     const year=f.detail?'1996':'1975'
     if(title.textContent!==year)title.textContent=year
-    const text=f.detail?'사진 속 단서 · 연출':f.viewpoint?'사진 비교 시점 · 연출':'잠실주공 3단지'
+    const text=isFloor?'층별 가격 · 예시':f.detail?'사진 속 단서 · 연출':f.viewpoint?'사진 비교 시점 · 연출':'잠실주공 3단지'
     if(panel==='time'&&era===1)showClue(index,f.detail)
     if(badge.textContent!==text)badge.textContent=text
     markers.update(scene,f,!!panel,intro)
@@ -149,7 +153,7 @@ function state(){
   ui.aside.hidden=!panel||clean
   pressed('walk',walk);pressed('aerial',!walk);pressed('day',!twilight);pressed('dusk',twilight)
   for(const action of ['map','time','archive','explore']){
-    const active=panel==='map'||panel==='time'?panel:panel==='archive'||panel==='basis'||panel==='life'?'archive':'explore'
+    const active=panel==='map'||panel==='time'?panel:panel==='archive'||panel==='basis'||panel==='life'||panel==='offer'?'archive':'explore'
     pressed(action,action===active)
   }
   prompt();setTour();updateSettings();redraw()
@@ -220,6 +224,7 @@ function select(b?:Building){
 }
 function closePanel(focus=true){
   if(panel==='time')scene?.clearDetail()
+  if(panel==='offer'&&scene?.viewpoint===offer.model)scene.overview()
   if(panel==='map'){
     planViewer.detach()
     if(scene?.regional&&ready)scene.overview()
@@ -236,6 +241,7 @@ function openPanel(next:Panel,push=true){
   ui.settings.hidden=true;menu()
   if(next==='profile'&&!selected)return
   if(panel==='time'&&next!=='time')scene?.clearDetail()
+  if(panel==='offer'&&next!=='offer'&&scene?.viewpoint===offer.model)scene.overview()
   if(panel==='map'){
     planViewer.detach()
     if(scene?.regional&&ready)scene.overview()
@@ -272,6 +278,10 @@ function openPanel(next:Panel,push=true){
     case 'profile':ui.content.innerHTML=profileContent(selected!);break
     case 'basis':ui.content.innerHTML=basisContent();break
     case 'life':ui.content.innerHTML=lifeContent();break
+    case 'offer':
+      ui.content.innerHTML=offerContent(floor)
+      if(scene&&ready){intro=false;scene.compare(offer.model)}
+      break
   }
   state()
   ui.title.focus({preventScroll:true})
@@ -320,7 +330,7 @@ function action(key:string){
       if(!h){closePanel();break}
       openPanel(h,false);history=keep;ui.back.hidden=!keep.length;break
     }
-    case 'map':case 'time':case 'archive':case 'basis':case 'life':case 'profile':
+    case 'map':case 'time':case 'archive':case 'basis':case 'life':case 'profile':case 'offer':
       if(panel===key)closePanel();else openPanel(key)
       break
     case 'photo-96':timeline(1);break
@@ -377,6 +387,15 @@ root.addEventListener('click',e=>{
   if(d.district)pickDistrict(d.district)
   if(d.bid)select(byId.get(d.bid))
   if(d.route)visit(routes.find(r=>r.id===d.route))
+  if(d.floor&&panel==='offer'){
+    floor=Number(d.floor)
+    for(const n of ui.content.querySelectorAll<HTMLElement>('[data-floor]')){
+      n.setAttribute('aria-pressed',String(n.dataset.floor===d.floor))
+    }
+    el('#price-compare').innerHTML=priceDifference(floor)
+    if(scene&&ready&&scene.viewpoint!==offer.model){intro=false;scene.compare(offer.model)}
+    redraw()
+  }
   if(d.detail){
     if(!needsScene())return
     const item=details.find(e=>e.id===d.detail&&e.photo===photos[index].id)
@@ -497,6 +516,7 @@ async function init(){
     if(twilight!==scene.dusk)scene.setDusk(twilight)
     if(selected)scene.district.select(selected)
     if(panel==='map'&&planViewer.neighbors)scene.showRegion()
+    if(panel==='offer'){intro=false;scene.compare(offer.model)}
     const qa=new URLSearchParams(location.search).has('qa')
     if(qa){
       const view=scene

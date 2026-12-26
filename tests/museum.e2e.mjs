@@ -360,6 +360,41 @@ test('사진 속 단서 · 초점과 사진 위치, 연출물은 비교 중에�
   await expect(p.locator('.compact-location b')).toHaveText('1975')
   await checkPage(p)
 })
+test('잠실지구 모집 공고 · 층별 가격을 비교하고 모형에서 높이 확인',async({gallery:g})=>{
+  const {page:p,click,settled}=g
+  await click('archive')
+  await click('offer')
+  const q=await settled()
+  expect(q.viewpoint).toBe('aid-example')
+  expect(q.closeShells).toContain('unknown-A1')
+  const band=p.locator('#floor-band')
+  await expect(band).toBeVisible()
+  await expect(p.locator('.purchase')).toContainText('실거래가는 확인되지')
+  await expect(p.locator('[data-floor="3"]')).toContainText('3,017,000원')
+  await expect(p.locator('[data-floor="3"]')).toContainText('1,606,000원')
+  await expect(p.locator('#price-compare')).toContainText('346,000원')
+  let previous=Infinity
+  for(let level=1;level<=5;level++){
+    await p.locator(`[data-floor="${level}"]`).click()
+    await expect(band).toHaveText(level+'층')
+    const rect=await band.boundingBox()
+    expect(rect.height).toBeGreaterThan(80)
+    expect(rect.y).toBeLessThan(previous)
+    previous=rect.y
+  }
+  await checkPage(p)
+  await drag(p,[472,368],[516,393])
+  await expect(band).toBeHidden()
+  await p.locator('[data-floor="2"]').click()
+  await expect(band).toBeVisible()
+  await click('life')
+  await expect(band).toBeHidden()
+  await expect(p.locator('#panel-title')).toContainText('장바구니')
+  await click('back')
+  await expect(band).toHaveText('2층')
+  await click('close')
+  await expect(band).toBeHidden()
+})
 test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 자료 검색',async({gallery:g})=>{
   const {page:p,click,settled}=g
   await click('time')

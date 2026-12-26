@@ -1,0 +1,18 @@
+{
+  "id":"aid-prices","era":1975,"title":"잠실지구 AID 15평형 모집 공고",
+  "source_ids":["offer16"],"evidence_status":"verified","confidence":0.87,
+  "geometry":null,"noticeDate":"1975-09-06","currency":"KRW","type":15,
+  "prices":[
+    {"floor":1,"advertised":2787000,"occupancy":1376000},
+    {"floor":2,"advertised":3017000,"occupancy":1606000},
+    {"floor":3,"advertised":3017000,"occupancy":1606000},
+    {"floor":4,"advertised":2873000,"occupancy":1462000},
+    {"floor":5,"advertised":2671000,"occupancy":1260000}
+  ],
+  "notes":"김태오·최막중(2016) 표 4와 주 53을 대조한 값이다. 1975년 9월 6일 경향신문에 실린 잠실지구 공고를 인용한 연구로, 신문 지면은 미검독이다. 3단지 특정 동의 실거래가나 개별 가구의 납부액은 확인되지 않았다.",
+  "model":{
+    "id":"aid-example","era":1975,"geometry":{"host":"unknown-A1","eye":[-206,8.4,-205.87],"look":[-206,7.36,-227.45],"fov":47},
+    "source_ids":["offer16","seoul76"],"evidence_status":"illustrative","confidence":0.18,
+    "notes":"각 층의 높이를 비교할 수 있도록 15평형 모형 한 동에 표시한다. 공고에서 이 위치나 실제 동 번호를 확인한 것은 아니다."
+  }
+}

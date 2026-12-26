@@ -352,7 +352,7 @@ export class PlanViewer {
       const n=picks.length
       el('#survey-step',this.root).textContent=`${n+1} / 4${n===3?' · 검산점':''}`
       el('#survey-target',this.root).textContent=t.anchors[n].name
-      el('#survey-explain',this.root).textContent=this.warning||'원도에서 해당 지점을 찍으세요. 드래그와 휠로 확대·이동하거나 방향키로 중앙 십자선을 맞춘 뒤 Enter를 누릅니다.'
+      el('#survey-explain',this.root).textContent=this.warning||'원도에서 해당 지점을 누르세요. 두 손가락이나 휠로 확대할 수 있습니다. 키보드는 방향키로 십자선을 맞춘 뒤 Enter를 누르세요.'
       el<HTMLButtonElement>('[data-action=survey-back]',this.root).disabled=!n
       this.svg.querySelectorAll('.anchor-points g').forEach((g,i)=>g.classList.toggle('pending',i===n))
     }
@@ -360,7 +360,7 @@ export class PlanViewer {
     const stamp=el('#fit-result',this.root)
     stamp.hidden=!active
     if(active){
-      stamp.innerHTML=`<b>축척 보정 ${f.scale.toFixed(3)}배 · 회전 ${f.angle.toFixed(1)}°</b>
+      stamp.innerHTML=`<b>축척 보정 ${f.scale.toFixed(3)}배 · 회전 ${(Math.abs(f.angle)<.05?0:f.angle).toFixed(1)}°</b>
         <span>1~3번 평균제곱근 오차 ${f.rms.toFixed(1)}m · 4번 차이 ${f.check.toFixed(1)}m</span>
         <span>도식과 맞춘 모형 안의 차이입니다. 실제 지상 오차는 알 수 없습니다.</span>`
     }
@@ -439,7 +439,6 @@ export class PlanViewer {
       case 'remove-sheet':
         this.nextImage++;this.revoke();this.alignment=undefined;this.movingSheet=false
         el<HTMLInputElement>('#alignment',this.root).checked=false
-        el<HTMLInputElement>('#alignment').checked=false
         el('#map-result').textContent='메모리에서 원도를 닫았습니다.'
         this.refresh();break
     }

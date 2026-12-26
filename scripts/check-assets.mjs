@@ -26,7 +26,7 @@ for(const s of sources){
   assert(s.rights.trim().length&&s.publisher.trim().length&&s.group.trim().length,s.id)
 }
 const entries=[drawings.site,...drawings.areas,...drawings.buildings,...drawings.facilities,...drawings.roads,
- data('architecture'),...data('interpretations'),...data('routes'),...data('eras'),...photos,...eraPhotos,...data('details'),data('region')]
+ data('architecture'),...data('interpretations'),...data('routes'),...data('eras'),...photos,...eraPhotos,...data('details'),data('offer'),data('offer').model,data('region')]
 assert.equal(new Set(entries.map(r=>r.id)).size,entries.length,'IDs must be unique across object types')
 for(const e of entries){
   assert(e.id&&e.era&&Object.hasOwn(e,'geometry'),e.id)
@@ -36,7 +36,7 @@ for(const e of entries){
   if(!e.source_ids.length)assert(['illustrative','unknown'].includes(e.evidence_status),e.id)
 }
 const required=['fonts/OFL.txt','fonts/text.woff','fonts/bold.woff','fonts/serif.woff','THIRD_PARTY.txt',
-  'assets/vegetation-canopy.webp','assets/vegetation-bark.webp','assets/pbr/courtyard.webp']
+  'assets/start-wide.jpg','assets/start-tall.jpg','assets/vegetation-canopy.webp','assets/vegetation-bark.webp','assets/pbr/courtyard.webp']
 for(const material of ['plaster','cement','asphalt','earth','steel','glass','brick'])
   for(const layer of ['','-orm','-n'])required.push('assets/pbr/'+material+layer+'.webp')
 for(const sky of ['day','dusk'])for(const ext of ['.webp','.hdr'])required.push('assets/pbr/'+sky+ext)

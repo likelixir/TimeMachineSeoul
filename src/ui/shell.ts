@@ -26,6 +26,7 @@ export function shell(){
       <canvas id="city" tabindex="0" aria-label="3D 잠실주공 3단지. 드래그로 시점을 바꾸고 건물을 선택하세요." aria-describedby="keys"></canvas>
       <div class="shade"></div>
       <div id="spots" class="spots"></div>
+      <div id="floor-band" hidden aria-hidden="true"><b></b></div>
       <div id="regional" hidden>
         <div class="regional-title"><span>1975</span> 잠실주공 1~4단지 <small>경계 추정</small></div>
         <small class="regional-stat"></small>
@@ -44,7 +45,7 @@ export function shell(){
         <button data-action="dusk" aria-label="해질녘" aria-pressed="false">${icon('dusk',19)}<span>해질녘</span></button>
       </div>
       <div class="tour" hidden></div>
-      <div id="loading" role="status"><i></i><span>단지 모형을 불러오는 중</span></div>
+      <div id="loading" role="status"><i></i><span>조감도 미리보기 · 3D 준비 중</span></div>
       <div id="offline" hidden></div>
       <button class="miniature" data-action="map" aria-label="배치도 비교 열기">
         <span class="mini-header">${icon('map',16)}<b>단지 배치도</b>${icon('expand',14)}</span>

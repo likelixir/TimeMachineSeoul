@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {byId,bySource,details,region,plan,sources,viewpoints} from '../src/records'
+import {byId,bySource,details,offer,region,plan,sources,viewpoints} from '../src/records'
 import eras from '../data/eras.json'
 import photos from '../data/photos.json'
 import type {Building} from '../src/types'
@@ -48,8 +48,18 @@ describe('사료의 범위와 비교 시점',()=>{
     }
     expect(details.filter(d=>!!d.geometry.overlay).map(d=>d.geometry.overlay).sort()).toEqual(['antenna','planter'])
   })
+  it('모집 공고의 층별 두 가격과 3D 연출을 분리한다',()=>{
+    expect(offer).toMatchObject({noticeDate:'1975-09-06',currency:'KRW',geometry:null,era:1975})
+    expect(offer.prices.map(r=>r.floor)).toEqual([1,2,3,4,5])
+    expect(offer.prices.map(r=>r.advertised)).toEqual([2787000,3017000,3017000,2873000,2671000])
+    expect(offer.prices.map(r=>r.occupancy)).toEqual([1376000,1606000,1606000,1462000,1260000])
+    expect(offer.prices.every(r=>r.advertised-r.occupancy===1411000)).toBe(true)
+    expect(offer.model.evidence_status).toBe('illustrative')
+    expect(byId.get(offer.model.geometry.host)).toMatchObject({number:null,type:15})
+    expect(bySource.get(offer.source_ids[0])?.year).toBe('2016')
+  })
   it('각 시대의 사료와 이웃 단지 호수에 유효한 출처가 있다',()=>{
-    for(const record of [...eras,...viewpoints,...photos,...details,region]){
+    for(const record of [...eras,...viewpoints,...photos,...details,region,offer,offer.model]){
       expect(record.id).not.toBe('')
       expect(record.source_ids.length).toBeGreaterThan(0)
       for(const key of record.source_ids)expect(bySource.has(key),record.id+' / '+key).toBe(true)

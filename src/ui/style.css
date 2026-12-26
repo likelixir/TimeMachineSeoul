@@ -49,7 +49,8 @@ h1,h2,h3,p,figure{margin:0}
 #exhibit{position:relative;min-height:0;display:flex;overflow:hidden;isolation:isolate}
 .view{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:#c9d1c5;isolation:isolate;user-select:none;container-type:size}
 .placeholder,#city,.shade,.spots{position:absolute;inset:0;width:100%;height:100%}
-.placeholder{background:linear-gradient(157deg,#d1d9d5 5%,#c2c6b3 40%,#afa788)}
+.placeholder{background:#c2c6b3 url(/assets/start-wide.jpg) center/cover no-repeat}
+@media(max-aspect-ratio:4/5){.placeholder{background-image:url(/assets/start-tall.jpg)}}
 #city{display:block;touch-action:none;cursor:grab;opacity:0}
 .ready #city{opacity:1}
 .ready .placeholder{display:none}
@@ -164,11 +165,16 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 .clean .show-tools{display:inline-flex;position:absolute;right:16px;top:15px;background:#fffef5aa;opacity:.42}
 .clean .show-tools:hover,.clean .show-tools:focus{opacity:1}
 #loading,#toast{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);background:#27302bed;color:#fffefa;font-size:14px;padding:12px 21px;box-shadow:var(--shade);border-radius:30px;text-align:center;display:flex;align-items:center;gap:10px;z-index:3;width:max-content;max-width:90%;pointer-events:none}
+#museum:not(.ready) .view :is(.dock-area,.daylight,.corner,.miniature){display:none}
+#museum:not(.ready) #city{cursor:progress}
+#loading{top:auto;bottom:max(22px,6%);transform:translateX(-50%);box-shadow:var(--shade);font-size:14px}
 #loading i{border:2px solid #ffffff36;border-right-color:#fffefa;border-radius:50%;width:17px;height:17px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #toast{top:60%;background:#29372ef7}
 #offline{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:20px;border-radius:18px;background:var(--ivory);z-index:3;max-width:min(90%,380px);width:100%;box-shadow:var(--shade)}
 #offline b{display:block;margin-bottom:9px}
+@container(max-height:466px){#offline{top:auto;bottom:12px;transform:translateX(-50%);max-height:calc(100% - 24px);overflow-y:auto;font-size:13px;padding:13px 16px}}
+@container(max-height:370px){.view:has(#offline:not([hidden])) .intro{display:none}}
 #offline .row{margin-top:16px}
 .panel-open .miniature,.panel-open .daylight,.panel-open .dock-area,.panel-open .view.touch.walk .joystick{display:none}
 .panel-open .compact-location{display:inline-flex}

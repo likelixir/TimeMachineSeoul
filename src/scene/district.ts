@@ -201,7 +201,7 @@ export class District {
     if(detailed){
       // Select only close shells. Visibility of boundary candidates is conservative.
       const examining=!walking&&(!!view||camera.fov<37)
-      const pointsOfInterest=view&&'photo' in view?[view.geometry.host]:
+      const pointsOfInterest=view&&'host' in view.geometry?[view.geometry.host]:
         view?.id==='look-end'?['unknown-A9']:view?.id==='look-alley'?['unknown-A1','unknown-A4']:[]
       const frustum=examining?new T.Frustum().setFromProjectionMatrix(
         new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)):null

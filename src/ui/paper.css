@@ -128,8 +128,19 @@
 .register-start{width:100%;height:38px;gap:7px;border:1px solid #bcac99;border-radius:7px;font-size:13px;color:#81371f;margin-top:10px;background:#fffdf7}
 .register-start:hover{background:#f9e7d7}
 #fit-result{display:grid;gap:4px;font-size:12px;color:#4b534c;line-height:1.55;padding:10px 12px;border-radius:6px;background:#edf0e7;margin:7px 0}
-#panel.calibrating{width:100%;max-width:none;position:absolute;inset:0;height:100%;z-index:6}
-.calibrating #panel-body{display:flex;flex-direction:column;padding:12px 3vw 22px}
+#museum #panel.calibrating{width:min(61%,935px);max-width:none;position:relative;height:100%;z-index:6}
+@media(max-width:1020px){
+ #museum #panel.calibrating{width:100%;position:absolute;inset:0;height:100%;border-radius:0}
+}
+@media(max-height:510px){
+ #museum #panel.calibrating .panel-head{display:none}
+ #museum .calibrating #panel-body{padding:9px 14px}
+ #museum .calibrating #survey{display:flex;gap:8px;font-size:12px}
+ #museum .calibrating #survey p{font-size:11px}
+ #museum .calibrating .survey-tools{gap:4px}
+ #museum .calibrating .survey-tools button{font-size:12px;padding-inline:8px;min-height:36px}
+}
+.calibrating #panel-body{display:flex;flex-direction:column;padding:12px min(3vw,28px) 22px}
 .calibrating .map-content{display:flex;flex-direction:column;height:100%;min-height:0;gap:12px;padding:0}
 .calibrating .map-content>:not(#survey,.map-box),.calibrating .neighbor-btn,.calibrating .viewer-mark,.calibrating .walk-line{display:none}
 .calibrating .map-box{height:auto;flex:1;min-height:135px}

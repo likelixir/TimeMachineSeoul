@@ -5,10 +5,11 @@ import eras from '../../data/eras.json'
 import {icon,iconButton,external,escape} from './icons'
 import {mapFigure} from './plan'
 import {lengthOf} from '../scene/movement'
+import {offeredPrices} from './prices'
 
-export type Panel='map'|'time'|'archive'|'profile'|'basis'|'life'
+export type Panel='map'|'time'|'archive'|'profile'|'basis'|'life'|'offer'
 export const titles:Record<Panel,string>={
-  map:'배치도 비교',time:'시간 여행',archive:'사료실',profile:'장소 기록',basis:'복원 근거와 한계',life:'1975년의 장바구니'
+  map:'배치도 비교',time:'시간 여행',archive:'사료실',profile:'장소 기록',basis:'복원 근거와 한계',life:'1975년의 장바구니',offer:'층별 분양 공고'
 }
 const evidence:Record<Evidence,[string,string]>={
   verified:['확인','기록에서 직접 읽거나 여러 자료로 대조했습니다.'],
@@ -47,6 +48,11 @@ export function basisContent(){
     <p class="kicker">1975년 계획 · 1976년 완공</p><h2>도면에서 거리까지</h2>
     <p>1975년 11월 6일, 미곡과 연탄 판매점 개점허가에 협조를 요청하는 문서가 작성됐습니다. 서울기록원은 이 문서와 함께 잠실단지배치도를 소개합니다. 도면의 정확한 제도일은 확인되지 않았습니다.</p>
     <p>서울기록원은 1~4단지 5층 건물의 완공 시점을 1976년으로 설명합니다. 이곳에서 걷는 거리는 계획과 후대 사진을 바탕으로 구성했습니다.</p>
+    <details class="detail"><summary>3단지는 몇 월에 지어졌을까요?${icon('down',16)}</summary>
+      <p>서울시정개발연구원 보고서의 건축 연월은 1976년 2월, 파이낸셜뉴스 기사의 완공 시점은 1976년 8월입니다. 두 기록이 어떤 공사 단계를 가리키는지 확인할 자료는 아직 없습니다.</p>
+      <p>2019년 연구 표의 ‘년도’에는 75가 적혀 있습니다. 이 숫자의 기준이 불분명해 개별 동의 준공일이나 입주일은 표시하지 않았습니다.</p>
+      ${reading(['rebuild08','press00','heating','seoul76'],'연월을 대조한 기록')}
+    </details>
     ${legend()}
     ${quantityTable()}
     <p>1999년 기사와 2006년 판결에서 전체 71동과 두 평형의 가구 수를 대조했습니다. 판결문에서는 단지 번호를 가렸습니다.</p>
@@ -59,7 +65,7 @@ export function basisContent(){
     <h3>모형의 세부 표현</h3>
     ${interpretations.map((r,i)=>`<details class="detail"><summary>${terms[i]}${badge(r.evidence_status)}${icon('down',16)}</summary><p>${escape(r.notes)}</p>${proof(r)}${r.source_ids.length?reading(r.source_ids):''}</details>`).join('')}
     ${statusInfo}
-    ${reading(['plan75','seoul','seoul76','press99','case06','heating','press00','minutes96','layout15','urban17'])}
+    ${reading(['plan75','seoul','seoul76','press99','case06','heating','rebuild08','press00','minutes96','layout15','urban17'])}
   </article>`
 }
 export function profileContent(b:Building){
@@ -86,10 +92,14 @@ export function profileContent(b:Building){
       ${home?`<div>${badge(b.numberStatus??'unknown')}<p>${b.number===null?'개별 동 번호, 층별 가구 수와 실내 평면은 확인되지 않았습니다.':b.number+'동으로 판독했습니다.'}</p></div>`:''}
     </div>
     ${home?rowButton('photo-96','camera','1996년 사진과 비교'):rowButton('life','basket','1975년의 쌀값과 연탄값')}
+    ${home&&b.type===15?rowButton('offer','buildings','1975년 층별 공고 가격'):''}
     ${other?`<button class="link-row" data-bid="${other.id}">${icon('store',18)}<span>옆 ${label(other)} 기록 보기</span>${icon('right',16)}</button>`:''}
     ${rowButton('map','map','배치도에서 확인')}
     ${reading([...b.source_ids,...extra])}${statusInfo}
   </article>`
+}
+export function offerContent(floor:number){
+  return offeredPrices(floor)+rowButton('life','basket','1975년 서울의 생활 물가')+reading(['offer16'],'가격의 출처')+'</article>'
 }
 export function lifeContent(){
   return `<article class="story">
@@ -101,8 +111,9 @@ export function lifeContent(){
   <div class="price"><span>연탄 한 장 <small>3.6kg · 가정도</small></span><strong>35원</strong></div>
   <p>서울연구원의 건축 현황표에는 잠실 3단지의 난방 연료가 연탄으로 나옵니다. 세대 안에서 보일러가 어디에 있었는지는 확인되지 않았습니다.</p>
   <p>1975년 4월 2일 서울 기준으로 공장에서 28.2원, 판매소에서 31.2원, 가정에 도착한 가격은 35원이었습니다.</p>
-  <p class="callout">두 가격은 서울의 통계입니다. 이 점포들의 실제 거래 내역과 당시 아파트 분양가는 확인되지 않았습니다.</p>
+  <p class="callout">두 가격은 서울의 통계입니다. 이 점포들의 실제 영업과 거래 내역은 확인되지 않았습니다.</p>
   <button data-route="shops" class="primary wide">${icon('walk',18)}가게 앞까지 가기</button>
+  ${rowButton('offer','buildings','잠실 AID 15평형 분양 공고')}
   <h3>가게에서 시장까지</h3>
   <p>2004년의 새마을시장 보도는 재건축으로 주민들이 이주한 뒤의 상인과 3단지 입구를 기록했습니다. 1975년의 시장 경계와 상점 위치는 판단을 보류했습니다.</p>
   ${reading(['daily03','energy02','heating','seoul','rice75','coal74','market04','coalSpec','coalHoles','sackSpec'])}
@@ -172,7 +183,7 @@ export function timeContent(era:number,index:number) {
   const body=era===0?`<button class="plan-card" data-action="map">${mapFigure('figure')}<span>${icon('map',16)}배치도 비교</span></button>
     <p>서울기록원은 잠실 1~4단지가 1976년에 완공됐다고 설명합니다. 계획과 실제 공사 과정에는 차이가 있을 수 있습니다.</p>
     ${quantityTable()}<p class="fineprint">동 번호 범위와 평형별 동수는 제공된 도면 판독값입니다. 원도 표의 세부 검독은 남아 있습니다.</p>
-    ${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
+    ${rowButton('offer','buildings','15평형 모집 공고와 층별 가격')}${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
     era===3?currentSummary()+'<p>재건축 전에는 단지 안쪽의 상가가 동네의 중심이었습니다. 재건축 뒤에는 상업시설이 대로변을 향하는 변화가 나타났다고 연구자들은 설명합니다.</p>':`${photoFigure(index)}${detailsOf(p.id)}
     <button class="primary wide" data-viewpoint="${p.target}">${icon('camera',18)}${era===2?'1975년 조감도와 비교':'사진 구도로 비교'}</button>
     <p class="photo-observation">${p.notes}</p>
@@ -187,12 +198,12 @@ export function timeContent(era:number,index:number) {
     </article>`
 }
 
-const lifeSourceIds=['daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
+const lifeSourceIds=['offer16','daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
 export function archiveContent(){
   return `<div class="archive-head">
     <div class="search">${icon('search',18)}<input id="query" type="search" autocomplete="off" placeholder="기록명, 연도, 기관 검색" aria-label="사료 검색"></div>
     <div class="filters">${['전체','도면·문헌','사진','생활사'].map((v,i)=>`<button data-filter="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
-    <div class="group-links">${rowButton('basis','book','복원 근거') }${rowButton('life','basket','생활 물가')}</div>
+    <div class="group-links">${rowButton('basis','book','복원 근거') }${rowButton('life','basket','생활 물가')}${rowButton('offer','buildings','분양 공고')}</div>
     <p class="fineprint">한 기록을 여러 곳에 게시한 경우 같은 자료로 보았습니다. 연도는 제작 또는 기록 대상 연도입니다.</p>
   </div><div id="archive-results"></div>`
 }
@@ -201,7 +212,7 @@ function sourceRow(s:Source) {
   return `<details class="source-row"><summary><span class="year">${s.year}</span>
     <span class="ref-name"><b>${escape(s.title)}</b><small>${escape(s.publisher)}</small></span>${icon('down',17)}</summary>
     <div class="source-body"><p>${escape(s.summary)}</p><p class="fineprint">${escape(s.access)}<br>${escape(s.rights)}</p><div class="row">
-    ${photo>=0?`<button class="link-button" data-photo="${photo}">${icon('camera',17)}사진으로 이동</button>`:s.id==='plan75'?`<button class="link-button" data-action="map">도식과 비교</button>`:'<span></span>'}
+    ${photo>=0?`<button class="link-button" data-photo="${photo}">${icon('camera',17)}사진으로 이동</button>`:s.id==='offer16'?`<button class="link-button" data-action="offer">층별 가격 보기</button>`:s.id==='plan75'?`<button class="link-button" data-action="map">도식과 비교</button>`:'<span></span>'}
     ${external(s.url,'출처 열기','link-button')}</div></div>
   </details>`
 }
@@ -210,7 +221,7 @@ export function archiveResults(query='',filter=0){
   const match=clean(query)
   const records=sources.filter(s=>{
     const category=s.id.startsWith('photo')?2:lifeSourceIds.includes(s.id)?3:1
-    return (!filter||filter===category)&&(!match||clean([s.year,s.publisher,s.summary,s.title].join(' ')).includes(match))
+    return (!filter||filter===category)&&(!match||clean([s.year,s.publisher,s.summary,s.title,s.access].join(' ')).includes(match))
   })
   return `<p class="result-count" role="status">링크 ${records.length}건 · 자료 계열 ${new Set(records.map(r=>r.group)).size}개</p>${records.length?records.map(sourceRow).join(''):'<p class="empty">이 검색어와 일치하는 기록이 없습니다.</p>'}`
 }
