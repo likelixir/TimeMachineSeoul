@@ -18,7 +18,9 @@ export class Daylight {
   scene:T.Scene
   renderer:T.WebGLRenderer
   surfaces:Surfaces
-  sky=new T.Mesh(new T.SphereGeometry(1450,48,26),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,fog:false,depthWrite:false}))
+  panorama=new T.SphereGeometry(1450,48,26)
+  simpleSky=new T.SphereGeometry(1450,18,10)
+  sky=new T.Mesh(this.panorama,new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,fog:false,depthWrite:false}))
   dusk=false
   dir=new T.Vector3()
   constructor(scene:T.Scene,renderer:T.WebGLRenderer,surfaces:Surfaces){
@@ -36,7 +38,7 @@ export class Daylight {
         // At altitude the visible horizon is below eye level. Fade into
         // atmospheric perspective at the same distance as the ground.
         float slope=clamp(cameraPosition.y/max(869.,cameraPosition.y*.86+760.),0.,.65);
-        float mist=1.-smoothstep(-slope-.004, .021-slope*.57, elevation);
+        float mist=1.-smoothstep(-slope*.72+.002, .037-slope*.20, elevation);
         diffuseColor.rgb=mix(diffuseColor.rgb,haze,.115+.885*mist*(.15+.85*aerial));`)
     }
     this.sky.renderOrder=100

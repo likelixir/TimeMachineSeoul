@@ -377,11 +377,11 @@ export function createVegetation(items: Plant[], quality: Quality, blocks: reado
     viewer.setFromMatrixPosition(camera.matrixWorld)
     const raised = viewer.y >= 32
     const realShadows = !moving && !low && !raised
-    const shrubsEnd = moving ? (low ? 30 : 48) : 174 * qualityScale
+    const shrubsEnd = moving ? (low ? 18 : 28) : 174 * qualityScale
     const grassEnd = moving ? (low ? 4 : 8) : 30 * qualityScale
-    const radius = raised ? (moving ? 515 : 860) : (moving ? 235 : low ? 355 : 530)
+    const radius = raised ? (moving ? 425 : 860) : (moving ? 208 : low ? 355 : 530)
     const farLimit = radius ** 2 + viewer.y ** 2
-    const shadeLimit = (moving ? (low ? 115 : 215) : low ? 285 : high ? 610 : 445) ** 2
+    const shadeLimit = (moving ? (raised ? 136 : 98) : low ? 285 : high ? 610 : 445) ** 2
     // Exposed leaves already carry sunlit highlights in the generated texture.
     // Cooler mids keep the many tiny crown samples from turning yellow at distance.
     distant.color.setRGB(dusk ? .49 : .51, dusk ? .33 : .62, dusk ? .31 : .90)
@@ -412,7 +412,7 @@ export function createVegetation(items: Plant[], quality: Quality, blocks: reado
       } else {
         const species = speciesBatches[p.species]
         const lod = THREE.MathUtils.clamp(p.h * 6.2, 20, 45)
-        const close = moving ? distance2 < 3.25 ** 2 : d2 < (lod * (p.close && !qualityChange ? 1.12 : 1)) ** 2
+        const close = moving ? distance2 < 1.18 ** 2 : d2 < (lod * (p.close && !qualityChange ? 1.12 : 1)) ** 2
         if (!moving) p.close = close
         if (close) {
           push(species.wood, p.matrix)

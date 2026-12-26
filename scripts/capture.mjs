@@ -42,6 +42,9 @@ for(const mobile of [false,true]){
     await action('settings');await click('[data-quality="'+quality+'"]');await action('settings')
   }
   await shot('aerial')
+  if(!mobile&&['desktop','both'].includes(mode)){
+    await action('dusk');await shot('aerial-dusk');await action('day')
+  }
   if(mode==='region'){
     await action('map');await action('neighbors');await click('.regional-labels [data-district="district-2"]')
     await shot('area')
@@ -55,6 +58,13 @@ for(const mobile of [false,true]){
         await action('routes');await click('[data-route="shops"]');await shot('shops')
         await action('dusk');await shot('dusk');await action('day')
       }
+    }
+    if(mode!=='brief'){
+      await action('routes');await click('.course-menu [data-route="garden"]')
+      await action('play')
+      await p.waitForFunction(()=>window.exhibitQA.snapshot().progress>=1)
+      await shot('garden')
+      await action('free');await shot('bench')
     }
     await action('home')
     await action('map');await shot('plan')

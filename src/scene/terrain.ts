@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type {Building,Footprint,Road,XY} from '../types'
 import type {Surfaces} from './surfaces'
+import {paving} from './pavement'
 import {deg,world,random} from './math'
 import {roofY,design} from './housing'
 
@@ -38,6 +39,8 @@ function path(ctx:CanvasRenderingContext2D,points:XY[],solid=false){
 
 export class GroundAtlas {
   canvas=document.createElement('canvas')
+  readonly lightMask=new T.CanvasTexture(document.createElement('canvas'))
+  readonly pavement:ReturnType<typeof paving>
   base=document.createElement('canvas')
   texture:T.CanvasTexture
   inner={value:0}
@@ -50,6 +53,8 @@ export class GroundAtlas {
   offset:XY
   constructor(blocks:Building[],roads:Road[],surfaces:Surfaces,span=1260,size=2048,offset:XY=[0,0]){
     this.span=span;this.size=size;this.blocks=blocks;this.offset=offset
+    this.lightMask.image.width=this.lightMask.image.height=1024
+    this.pavement=paving(roads,blocks,this.lightMask)
     this.canvas.width=this.canvas.height=this.base.width=this.base.height=size
     this.texture=new T.CanvasTexture(this.canvas)
     this.texture.colorSpace=T.SRGBColorSpace
@@ -58,22 +63,31 @@ export class GroundAtlas {
     this.mesh.material.onBeforeCompile=shader=>{
       shader.uniforms.inner=this.inner
       shader.uniforms.grit={value:surfaces.textures.get('asphalt')}
+      shader.uniforms.field={value:surfaces.textures.get('earth')}
       shader.vertexShader='varying vec2 offsetXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\noffsetXZ=(modelMatrix*vec4(position,1.)).xz-cameraPosition.xz;')
-      shader.fragmentShader='varying vec2 offsetXZ; uniform float inner; uniform sampler2D grit;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      shader.fragmentShader='varying vec2 offsetXZ; uniform float inner; uniform sampler2D grit; uniform sampler2D field;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
         if (vFogDepth>fogFar) discard;
         if(inner>1. && length(offsetXZ)<inner) discard;
         #include <map_fragment>
         if(inner>1.)diffuseColor.a*=smoothstep(inner,inner+22.,length(offsetXZ));
         // Match the road's spatial frequency in the pedestrian and aerial
         // representations. The coarse shadow atlas already contains sunlight.
-        if(vFogDepth<173.) {
+        if(inner>=0. && vFogDepth<173.) {
           vec2 metres=offsetXZ+cameraPosition.xz;
           float level=clamp(log2(max(.001,vFogDepth)*.56),0.,6.);
           float a=textureLod(grit,metres/5.5,level).g;
           float gain=clamp(.62+a*2.46,.55,1.48);
           float brush=mix(1.,gain,1.-smoothstep(25.,173.,vFogDepth));
           diffuseColor.rgb*=brush;
+        }
+        if(inner>=0. && vFogDepth<258.){
+          vec2 loc=offsetXZ+cameraPosition.xz;
+          float lawn=smoothstep(.004,.038,diffuseColor.g-diffuseColor.b)*smoothstep(-.060,.007,diffuseColor.g-diffuseColor.r);
+          float level=clamp(log2(max(.001,vFogDepth)*.16),0.,6.);
+          vec3 col=textureLod(field,loc/11.7,level).rgb;
+          vec3 stipple=clamp(col*vec3(4.45,4.57,6.4),.64,1.55);
+          diffuseColor.rgb*=mix(vec3(1.),stipple,lawn*(1.-smoothstep(140.,258.,vFogDepth))*.84);
         }`)
     }
     this.baseMaterial=this.mesh.material
@@ -168,8 +182,9 @@ export class GroundAtlas {
     }
     ctx.putImageData(pixels,0,0)
   }
-  closeUp(active:boolean){
-    this.inner.value=active?54:0
+  closeUp(active:boolean,moving=false,height=0){
+    this.inner.value=active?54:moving?-1:0
+    this.pavement.visible=!active&&!moving&&height<440
     this.mesh.position.y=active?.115:.001
     this.mesh.material=active?this.blendMaterial:this.baseMaterial
     this.mesh.renderOrder=active?-2:3
@@ -179,13 +194,22 @@ export class GroundAtlas {
     ctx.setTransform(k,0,0,k,this.size*.5-this.offset[0]*k,this.size*.5-this.offset[1]*k)
   }
   paint(dir:T.Vector3,dusk=false,skip:ReadonlySet<string>=new Set()){
+    const scale=this.lightMask.image.width/768
+    const mask=this.lightMask.image.getContext('2d')!
+    mask.setTransform(scale,0,0,scale,384*scale,384*scale)
+    mask.fillStyle='#ffffff'
+    mask.fillRect(-384,-384,768,768)
+    mask.fillStyle=dusk?'#484965':'#3f454e'
     const ctx=this.canvas.getContext('2d')!
     ctx.resetTransform();ctx.drawImage(this.base,0,0)
     this.transform(ctx)
     ctx.save()
     for(const b of this.blocks){
       if(skip.has(b.id))continue
-      path(ctx,shadowOf(b,dir),true)
+      const outline=shadowOf(b,dir)
+      path(ctx,outline,true)
+      path(mask,outline,true)
+      mask.fill()
       ctx.fillStyle=dusk?'rgba(33,37,57,.52)':'rgba(32,43,54,.57)'
       ctx.fill()
       path(ctx,corners(b.geometry),true)
@@ -195,9 +219,15 @@ export class GroundAtlas {
       ctx.shadowBlur=0
     }
     ctx.restore()
+    this.lightMask.needsUpdate=true
+    this.pavement.material.color.set(dusk?'#eab58a':'#ffffff')
     this.texture.needsUpdate=true
     this.baseMaterial.color.set(dusk?'#eab58a':'#ffffff')
     this.blendMaterial.color.copy(this.baseMaterial.color)
   }
-  dispose(){this.mesh.geometry.dispose();this.blendMaterial.dispose();this.baseMaterial.dispose();this.texture.dispose()}
+  dispose(){
+    this.pavement.geometry.dispose()
+    this.pavement.material.dispose()
+    this.lightMask.dispose()
+    this.mesh.geometry.dispose();this.blendMaterial.dispose();this.baseMaterial.dispose();this.texture.dispose()}
 }

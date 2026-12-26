@@ -11,6 +11,14 @@ mkdirSync(dir,{recursive:true})
 try{
   const p=await browser.newPage({viewport:{width:1440,height:824},deviceScaleFactor:1,serviceWorkers:'block'})
   const errors=await localOnly(p)
+  if(process.argv.includes('single')){
+    await p.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext=function(id,options){
+        return get.call(this,id,id==='webgl2'?{...options,antialias:false}:options)
+      }
+    })
+  }
   await p.goto(base+'/scripts/views.html?q=balanced')
   await p.waitForFunction(()=>window.survey,undefined,{timeout:50000})
   const stats={}

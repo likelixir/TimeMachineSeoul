@@ -96,7 +96,7 @@ export class District {
     }
     this.backdrop.renderOrder=5
     this.backdrop.position.y=-.13
-    scene.add(this.blooms.mesh,this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
+    scene.add(this.blooms.mesh,this.field.pavement,this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
     // Bin long utility circuits locally. A whole road must not force every
     // insulator and every metre of wire into the close geometry pass.
     const sectors=new Map<string,{x:number;z:number;parts:Part[];r:number}>()
@@ -241,7 +241,8 @@ export class District {
     this.prevShadows=shadows
     for(const o of [this.ground,this.roadGroup,this.details])if(o)o.visible=detailed
     // Continue the road network beyond the detailed walkable patch.
-    this.field.closeUp(detailed)
+    light.sky.geometry=motion?light.simpleSky:light.panorama
+    this.field.closeUp(detailed,motion,y)
     this.contact.visible=!motion&&!regional
     this.highlight.visible=!!this.selected&&y>9
     for(const it of this.fixtures){

@@ -66,7 +66,7 @@ export function landscaping(g:Garden){
 type V=T.Vector3
 /** A deterministic square metre of small composites, folded leaves and stems.
  * Shared by all the beds in the full exhibit. No image cutouts. */
-function flowers(){
+function flowers(simple=false){
   const rand=random(5573)
   const positions:number[]=[],colors:number[]=[]
   const V=T.Vector3
@@ -86,10 +86,11 @@ function flowers(){
   const leafColors=['#5d7e35','#798733','#55732c','#677f35','#758742','#546836','#384d26']
   const petals=['#fff9db','#edafb4','#f2ccc7','#f4f0de','#c65063','#d8687d','#b74448']
   const green=new T.Color('#617332')
-  for(let i=0;i<34;i++){
-    const foot=new V(((i%6)+rand())/6-.5,0,(Math.floor(i/6)+rand())/6-.5)
-    for(let j=0;j<9;j++){
-      blade(foot,j*2.39+rand(),.01+rand()*.013,.079+rand()*.183,.061+rand()*.128,new T.Color(leafColors[Math.floor(rand()*7)]))
+  const count=simple?3:6
+  for(let i=0;i<(simple?9:34);i++){
+    const foot=new V(((i%count)+rand())/count-.5,0,(Math.floor(i/count)+rand())/count-.5)
+    for(let j=0;j<(simple?4:9);j++){
+      blade(foot,j*2.39+rand(),(simple?.055:.01)+rand()*.013,.079+rand()*.183,.061+rand()*.128,new T.Color(leafColors[Math.floor(rand()*7)]))
     }
     const h=.192+.198*rand()
     const top=new V(foot.x+rand()*.199-.09,h,foot.z+rand()*.224-.12)
@@ -97,19 +98,20 @@ function flowers(){
     const side=new V(.003,0,-.002)
     tri(foot.clone().sub(side),top.clone().add(side),top.clone().sub(side),green)
     tri(foot.clone().sub(side),foot.clone().add(side),top.clone().add(side),green)
-    for(let j=0;j<5;j++){
+    for(let j=0;j<(simple?1:5);j++){
       blade(foot.clone().lerp(top,.16+j*.137),.3*i+j*2.4,.012,.04+rand()*.035,.046+rand()*.059,green)
     }
     if(rand()<.19)continue
     dir.x+=rand()-.5;dir.z+=rand()-.5;dir.normalize()
     const dx=dir.clone().cross(new V(0,0,-1)).normalize()
     const dz=dx.clone().cross(dir)
-    const r=.028+rand()*.018,petal=new T.Color(petals[Math.floor(rand()*petals.length)])
+    const r=(simple?.052:.028)+rand()*.018,petal=new T.Color(petals[Math.floor(rand()*petals.length)])
     const pollen=new T.Color(rand()>.43?'#d79928':'#ecc348')
     const point=(a:number,q:number,h:number)=>top.clone().addScaledVector(dx,Math.cos(a)*r*q)
       .addScaledVector(dz,Math.sin(a)*r*q).addScaledVector(dir,h)
-    const da=Math.PI*2/8
-    for(let j=0;j<8;j++){
+    const lobes=simple?4:8
+    const da=Math.PI*2/lobes
+    for(let j=0;j<lobes;j++){
       const a=da*j,peak=.004+.01*rand()
       const left=point(a,.94,peak),tip=point(a+da*.33,1.03,peak),right=point(a+da*.76,.9,peak)
       tri(top,tip,left,petal,.6)
@@ -138,7 +140,8 @@ export function flowerBeds(){
       }
     }
   }
-  const mesh=new T.InstancedMesh(flowers(),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),matrices.length)
+  const full=flowers(),coarse=flowers(true)
+  const mesh=new T.InstancedMesh(full,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),matrices.length)
   mesh.name='체험용 꽃밭'
   mesh.receiveShadow=true
   mesh.frustumCulled=false
@@ -148,7 +151,8 @@ export function flowerBeds(){
     mesh.visible=false
     if(p.y>32)return
     mesh.count=0
-    const max=moving?11:43
+    mesh.geometry=moving?coarse:full
+    const max=moving?13:43
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     frustum.setFromProjectionMatrix(vp)
     for(const {x,z,m} of matrices){

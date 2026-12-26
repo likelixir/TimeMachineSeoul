@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import sheet from '../data/plan.json'
 import {blocks,byId,bySource,interpretations,plan,routes,sources} from '../src/records'
 import {housing,modules,roofY} from '../src/scene/housing'
+import {pavingGeometry} from '../src/scene/pavement'
 import {HousingLOD} from '../src/scene/lod'
 import {makeLandscape} from '../src/scene/landscape'
 import {Collision} from '../src/scene/movement'
@@ -128,17 +129,31 @@ describe('독립 검산 · 입체 모형과 장면 전환',()=>{
       expect(sides,b.id).toEqual(new Set([-1,1]))
     }
   })
+  it('조감도 보도 이음과 연석은 완전한 사각형이고 속성에 누락이 없다',()=>{
+    const g=pavingGeometry(plan.roads,plan.buildings)
+    const vertices=g.getAttribute('position').count
+    expect(vertices).toBeGreaterThan(4*plan.buildings.length)
+    for(const key of ['position','color','slab']){
+      const attr=g.getAttribute(key)
+      expect(attr.count).toBe(vertices)
+      expect(attr.array.every(Number.isFinite)).toBe(true)
+    }
+    expect(g.index?.count).toBe(vertices*6/4)
+    expect(g.index?.array.every(i=>i<vertices)).toBe(true)
+    expect(g.boundingSphere?.radius).toBeLessThan(600)
+    g.dispose()
+  })
   it('조감도, 근경 제외, 이동 중 단계 전환에서 개수와 인스턴스 범위를 지킨다',()=>{
     const maps=new Map(['south','north','west','tiles'].map(face=>['facade-'+face,new THREE.Texture()]))
     const lod=new HousingLOD(plan.buildings,maps)
     // A conservative bound for every camera. Keep all distant blocks. A medium
-    // facade can only appear inside the block's axis-aligned box padded by 122m.
+    // facade can only appear inside the block's axis-aligned box padded by 153m.
     // Nonnegative weighted overlap reaches its maximum at a pair of lower edges.
     const coarse=lod.shells.reduce((s,b)=>s+b.coarse.length,0)
     const extents=lod.shells.map(({b,medium})=>{
       const {x,z,width,depth,angle}=b.geometry
       const a=angle*Math.PI/180,s=Math.abs(Math.sin(a)),c=Math.abs(Math.cos(a))
-      const dx=122+(c*width+s*depth)/2,dz=122+(c*depth+s*width)/2
+      const dx=153+(c*width+s*depth)/2,dz=153+(c*depth+s*width)/2
       return {x0:x-dx,x1:x+dx,z0:z-dz,z1:z+dz,weight:medium.length}
     })
     let worst=0
@@ -172,10 +187,12 @@ describe('독립 검산 · 입체 모형과 장면 전환',()=>{
     camera.updateMatrixWorld()
     lod.update(camera,new Set())
     const still=lod.level.surfaces.count
+    expect(lod.level.rails.count).toBeGreaterThan(0)
     capacity()
     lod.update(camera,new Set(),true)
     expect(lod.level.surfaces.count).toBeGreaterThan(0)
     expect(lod.level.surfaces.count).toBeLessThan(still)
+    expect(lod.level.rails.count).toBe(0)
     capacity()
   })
 })

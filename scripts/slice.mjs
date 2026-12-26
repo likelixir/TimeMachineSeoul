@@ -5,6 +5,7 @@ if(!/^[a-z0-9_-]+$/.test(id))throw Error('invalid label')
 const browser=await launchBrowser()
 const dir='docs/iterations/'+id
 mkdirSync(dir,{recursive:true})
+mkdirSync('.work',{recursive:true})
 try{
   const p=await browser.newPage({viewport:{width:1440,height:810},deviceScaleFactor:1,serviceWorkers:'block'})
   const errors=await localOnly(p)

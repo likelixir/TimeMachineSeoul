@@ -1,0 +1,102 @@
+{
+  "browser": "156.0.8078.79",
+  "stats": {
+    "aerial": {
+      "samples": 0,
+      "w360": {
+        "ms": 54.57,
+        "triangles": 12090,
+        "calls": 11
+      },
+      "w480": {
+        "ms": 64.74,
+        "triangles": 12090,
+        "calls": 11
+      },
+      "w576": {
+        "ms": 74.47,
+        "triangles": 12090,
+        "calls": 11
+      },
+      "w720": {
+        "ms": 105.84,
+        "triangles": 12090,
+        "calls": 11
+      },
+      "nohouses": {
+        "ms": 55.89,
+        "triangles": 7524,
+        "calls": 6
+      },
+      "notrees": {
+        "ms": 37.73,
+        "triangles": 9982,
+        "calls": 9
+      },
+      "nostreets": {
+        "ms": 57.16,
+        "triangles": 12088,
+        "calls": 10
+      },
+      "nosky": {
+        "ms": 77.07,
+        "triangles": 9690,
+        "calls": 10
+      },
+      "blank": {
+        "ms": 0.54,
+        "triangles": 0,
+        "calls": 0
+      }
+    },
+    "walk": {
+      "samples": 0,
+      "w360": {
+        "ms": 49.39,
+        "triangles": 24938,
+        "calls": 17
+      },
+      "w480": {
+        "ms": 62.31,
+        "triangles": 24938,
+        "calls": 17
+      },
+      "w576": {
+        "ms": 72.55,
+        "triangles": 24938,
+        "calls": 17
+      },
+      "w720": {
+        "ms": 98.77,
+        "triangles": 24938,
+        "calls": 17
+      },
+      "nohouses": {
+        "ms": 47.06,
+        "triangles": 17742,
+        "calls": 12
+      },
+      "notrees": {
+        "ms": 51.86,
+        "triangles": 24012,
+        "calls": 12
+      },
+      "nostreets": {
+        "ms": 52.2,
+        "triangles": 24936,
+        "calls": 16
+      },
+      "nosky": {
+        "ms": 60.17,
+        "triangles": 22538,
+        "calls": 16
+      },
+      "blank": {
+        "ms": 0.74,
+        "triangles": 0,
+        "calls": 0
+      }
+    }
+  },
+  "errors": []
+}
