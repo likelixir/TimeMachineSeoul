@@ -1,0 +1,286 @@
+import * as T from 'three'
+import type {Building,Mode,Quality,WalkPose,XY} from '../types'
+import {routes,startPose,type Route} from '../records'
+import {District} from './district'
+import {setupRenderer} from './light'
+import {along,eyeHeight,lengthOf} from './movement'
+import {clamp} from './math'
+
+interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number}
+const reset=(small=false):Orbit=>({x:-27,z:-85,yaw:.61,tilt:small?.32:.244,distance:small?342:312})
+export interface FrameInfo {
+  x:number;z:number;y:number;yaw:number;pitch:number
+  mode:Mode;quality:Quality;dusk:boolean;moving:boolean;calls:number;triangles:number
+  width:number;height:number;selected?:string;route?:string;progress:number;playing:boolean
+}
+export class Museum {
+  canvas:HTMLCanvasElement
+  renderer:T.WebGLRenderer
+  camera=new T.PerspectiveCamera(44,1,.075,2700)
+  district:District
+  mode:Mode='aerial'
+  orbit=reset()
+  pose:WalkPose=startPose(routes[0])
+  route?:Route
+  progress=0
+  autoplay=false
+  keys=new Set<string>()
+  stick:XY=[0,0]
+  width=1;height=1
+  hardwareName=''
+  software=false
+  frame=0
+  loaded=false
+  resizeObserver?:ResizeObserver
+  screenListener=(info:FrameInfo)=>{}
+  selectListener=(block?:Building)=>{}
+  stateListener=()=>{}
+  private next=0
+  private idle=0
+  private last=0
+  private quick=false
+  private ptrs=new Map<number,XY>()
+  private down?:XY
+  private moved=false
+  private previousGap=0
+  quality:Quality
+  constructor(canvas:HTMLCanvasElement,requested?:Quality){
+    this.canvas=canvas
+    const mobile=innerWidth<720
+    this.quality=requested??(mobile?'low':'balanced')
+    this.renderer=setupRenderer(canvas,!mobile)
+    const gl=this.renderer.getContext()
+    const ext=gl.getExtension('WEBGL_debug_renderer_info')
+    this.hardwareName=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'WebGL 2'
+    this.software=/swiftshader|llvmpipe|software/i.test(this.hardwareName)
+    this.district=new District(this.renderer,this.quality,this.software)
+    this.orbit=reset(mobile)
+  }
+  async start(){
+    await this.district.init()
+    this.width=this.canvas.clientWidth;this.height=this.canvas.clientHeight
+    this.loaded=true
+    this.resizeObserver=new ResizeObserver(()=>{
+      if(this.width!==this.canvas.clientWidth||this.height!==this.canvas.clientHeight)this.invalidate(false)
+    })
+    this.resizeObserver.observe(this.canvas)
+    this.register()
+    this.draw(false)
+  }
+  get heading(){return this.mode==='walk'?this.pose.yaw:this.orbit.yaw}
+  get dusk(){return this.district.light.dusk}
+  get info():FrameInfo {
+    const {position:p,rotation:r}=this.camera
+    const stats=this.renderer.info.render
+    return {x:p.x,z:p.z,y:p.y,yaw:this.heading,pitch:r.x,mode:this.mode,quality:this.quality,
+      dusk:this.dusk,moving:this.quick,calls:stats.calls,triangles:stats.triangles,width:this.canvas.width,height:this.canvas.height,
+      selected:this.district.selected?.id,route:this.route?.id,progress:this.progress,playing:this.autoplay}
+  }
+  draw(quick:boolean){
+    const {canvas,camera,renderer,mode,pose,orbit}=this
+    const w=this.width=Math.max(1,canvas.clientWidth),h=this.height=Math.max(1,canvas.clientHeight)
+    const ratio=this.quality==='high'?Math.min(1.6,devicePixelRatio):
+      this.quality==='low'?(w<720?Math.min(1.25,devicePixelRatio):.72):Math.min(1.20,devicePixelRatio)
+    const dpr=quick?(this.software?Math.min(.75,360/Math.max(w,h)):Math.min(1,ratio)) :ratio
+    const rw=Math.round(w*dpr),rh=Math.round(h*dpr)
+    if(canvas.width!==rw||canvas.height!==rh)renderer.setSize(rw,rh,false)
+    camera.aspect=w/h
+    camera.fov=mode==='walk'?(w<h?68:57):w<h?57:43
+    if(mode==='walk'){
+      camera.position.set(pose.x,eyeHeight,pose.z)
+      camera.rotation.set(pose.pitch,-pose.yaw,0,'YXZ')
+      camera.near=.062
+    }else{
+      // Keep the close orbit above the roof stairwells, preserving its look-at point.
+      const tilt=Math.max(orbit.tilt,Math.asin(11.2/orbit.distance))
+      const radius=orbit.distance*Math.cos(tilt)
+      camera.position.set(orbit.x-Math.sin(orbit.yaw)*radius,7+orbit.distance*Math.sin(tilt),orbit.z+Math.cos(orbit.yaw)*radius)
+      camera.rotation.set(-tilt,-orbit.yaw,0,'YXZ')
+      camera.near=.65
+    }
+    camera.updateProjectionMatrix()
+    this.quick=quick
+    this.district.draw(camera,quick,mode==='walk')
+    this.frame++
+    this.screenListener(this.info)
+  }
+  project(x:number,y:number,z:number){
+    const v=new T.Vector3(x,y,z).project(this.camera)
+    return {x:(v.x+1)*.5*this.width,y:(1-v.y)*.5*this.height,visible:v.z>-1&&v.z<1}
+  }
+  invalidate(quick=false){
+    if(!this.loaded)return
+    if(quick){
+      this.quick=true
+      window.clearTimeout(this.idle)
+      this.idle=window.setTimeout(()=>{this.quick=false;this.invalidate()},195)
+    }else if(!this.active)this.quick=false
+    if(!this.next)this.next=requestAnimationFrame(this.tick)
+  }
+  private get active(){return this.keys.size>0||this.stick.some(v=>v!==0)||this.autoplay}
+  private tick=(time:number)=>{
+    this.next=0
+    if(!this.loaded)return
+    const dt=clamp(this.last?(time-this.last)/1000:1/60,.004,.17)
+    this.last=time
+    if(this.active){
+      this.advance(dt)
+      this.invalidate(true)
+    }else this.last=0
+    this.draw(this.quick)
+  }
+  private advance(dt:number){
+    const k=(key:string)=>Number(this.keys.has(key))
+    const dx=k('KeyD')-k('KeyA')+this.stick[0]
+    const dy=k('KeyW')-k('KeyS')+this.stick[1]
+    const dr=k('ArrowRight')-k('ArrowLeft')
+    const dv=k('ArrowUp')-k('ArrowDown')
+    if(this.mode==='aerial'){
+      this.orbit.yaw+=dr*dt
+      this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,.145,1.545)
+      if(dx||dy)this.pan(-dx*dt*380,dy*dt*380)
+      return
+    }
+    if(this.autoplay&&this.route){
+      const len=lengthOf(this.route.geometry.path)
+      this.progress=Math.min(1,this.progress+dt*2.4/len)
+      const next=along(this.route,this.progress*len)
+      this.district.landscape.collision.step(this.pose,next.x-this.pose.x,next.z-this.pose.z)
+      this.pose.pitch=next.pitch;this.pose.yaw=next.yaw
+      if(this.progress>=1){this.autoplay=false;this.stateListener()}
+      return
+    }
+    const p=this.pose
+    p.yaw+=dr*dt*1.26;p.pitch=clamp(p.pitch+dv*dt,-1.3,1.35)
+    if(dx||dy){
+      const speed=dt*(k('ShiftLeft')||k('ShiftRight')?4.6:2.12)/Math.max(1,Math.hypot(dx,dy))
+      this.district.landscape.collision.step(p,speed*(Math.cos(p.yaw)*dx+Math.sin(p.yaw)*dy),speed*(Math.sin(p.yaw)*dx-Math.cos(p.yaw)*dy))
+    }
+  }
+  stop(){
+    this.keys.clear();this.stick=[0,0];this.autoplay=false
+  }
+  manual(){
+    if(this.autoplay||this.route){
+      this.autoplay=false;this.progress=0;this.route=undefined;this.stateListener()
+    }
+  }
+  startWalk(route?:Route,block?:Building){
+    this.stop();this.mode='walk'
+    this.route=route
+    this.progress=0
+    this.pose=block?this.district.landscape.collision.near(block):startPose(route??routes[0])
+    this.district.select(undefined)
+    this.canvas.focus({preventScroll:true})
+    this.invalidate()
+    this.stateListener()
+  }
+  tour(toggle:boolean){
+    if(!this.route)return
+    if(toggle&&this.progress>=1){this.progress=0;this.pose=startPose(this.route)}
+    this.autoplay=toggle
+    this.invalidate(toggle);this.stateListener()
+  }
+  aerial(home=false){
+    this.stop()
+    this.mode='aerial'
+    this.route=undefined
+    this.progress=0
+    if(home){this.orbit=reset(this.canvas.clientWidth<720);this.district.select(undefined)}
+    this.invalidate();this.stateListener()
+  }
+  focus(b:Building){
+    this.aerial()
+    this.orbit={x:b.geometry.x,z:b.geometry.z,distance:Math.max(64,b.geometry.width*1.92),yaw:.37,tilt:.53}
+    this.district.select(b)
+    this.invalidate()
+  }
+  overview(){
+    this.aerial()
+    this.orbit={x:0,z:-15,distance:this.width<this.height?1230:760,yaw:0,tilt:1.44}
+    this.invalidate()
+  }
+  zoom(amount:number){
+    if(this.mode==='walk')return
+    this.orbit.distance=clamp(this.orbit.distance*amount,41,1310)
+    this.invalidate(true)
+  }
+  private pan(dx:number,dy:number){
+    const factor=this.orbit.distance/this.height*.71,yaw=this.orbit.yaw
+    this.orbit.x=clamp(this.orbit.x+(-dx*Math.cos(yaw)+dy*Math.sin(yaw))*factor,-285,270)
+    this.orbit.z=clamp(this.orbit.z+(-dx*Math.sin(yaw)-dy*Math.cos(yaw))*factor,-295,275)
+  }
+  setQuality(q:Quality){
+    if(this.quality===q)return
+    this.quality=q
+    this.district.setQuality(q)
+    this.invalidate();this.stateListener()
+  }
+  setDusk(dusk:boolean){
+    this.district.setDusk(dusk);this.invalidate();this.stateListener()
+  }
+  private rotate(dx:number,dy:number){
+    if(this.mode==='walk'){
+      this.manual()
+      this.pose.yaw+=dx*.00365;this.pose.pitch=clamp(this.pose.pitch-dy*.00365,-1.28,1.35)
+    }else{
+      this.orbit.yaw-=dx*.005
+      this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,.145,1.55)
+    }
+  }
+  private register(){
+    const {canvas}=this
+    canvas.addEventListener('contextmenu',e=>e.preventDefault())
+    canvas.addEventListener('wheel',e=>{
+      e.preventDefault()
+      const scale=e.deltaMode===1?17:1
+      this.zoom(Math.exp(clamp(e.deltaY*scale*.00115,-.5,.5)))
+    },{passive:false})
+    canvas.addEventListener('pointerdown',e=>{
+      canvas.focus({preventScroll:true})
+      canvas.setPointerCapture(e.pointerId)
+      this.ptrs.set(e.pointerId,[e.clientX,e.clientY]);this.down=[e.clientX,e.clientY]
+      this.previousGap=0;this.moved=this.ptrs.size>1||e.button!==0
+      if(this.mode==='walk'&&this.autoplay){this.autoplay=false;this.stateListener()}
+    })
+    canvas.addEventListener('pointermove',e=>{
+      const old=this.ptrs.get(e.pointerId)
+      if(!old)return
+      this.ptrs.set(e.pointerId,[e.clientX,e.clientY])
+      const dx=e.clientX-old[0],dy=e.clientY-old[1]
+      if(!this.moved&&this.down&&Math.hypot(e.clientX-this.down[0],e.clientY-this.down[1])<4)return
+      this.moved=true
+      if(this.ptrs.size>=2&&this.mode==='aerial'){
+        const [a,b]=[...this.ptrs.values()]
+        const gap=Math.hypot(a[0]-b[0],a[1]-b[1])
+        if(this.previousGap&&gap)this.zoom(this.previousGap/gap)
+        this.previousGap=gap;this.pan(dx*.5,dy*.5)
+      }else if(this.mode==='aerial'&&(e.buttons===2||e.shiftKey))this.pan(dx,dy)
+      else this.rotate(dx,dy)
+      this.invalidate(true)
+    })
+    const release=(e:PointerEvent)=>{
+      if(e.type==='pointerup'&&!this.moved&&this.ptrs.has(e.pointerId)){
+        const rect=canvas.getBoundingClientRect()
+        this.selectListener(this.district.pick(this.camera,(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height))
+      }
+      this.ptrs.delete(e.pointerId)
+      if(!this.ptrs.size)this.down=undefined
+    }
+    canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release)
+    canvas.addEventListener('lostpointercapture',e=>this.ptrs.delete(e.pointerId))
+    window.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey||(e.target instanceof Element&&e.target.matches('input,textarea,select,[contenteditable]')))return
+      if(!['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowRight','ArrowDown','ArrowLeft','ShiftLeft','ShiftRight'].includes(e.code))return
+      if(document.querySelector('dialog[open]')||e.code.startsWith('Shift')&&this.mode!=='walk')return
+      e.preventDefault()
+      this.manual()
+      this.keys.add(e.code)
+      this.invalidate(true)
+    })
+    window.addEventListener('keyup',e=>this.keys.delete(e.code))
+    window.addEventListener('blur',()=>{
+      this.stop();this.ptrs.clear();this.stateListener()
+    })
+  }
+}

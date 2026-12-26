@@ -17,11 +17,16 @@ export interface Building extends RecordMeta {
   type: 15 | 17 | null
   number: number | null
   group?: string
+  candidateNumber?: number
+  numberStatus?: Evidence
+  typeStatus?: Evidence
   geometry: Footprint
   pixels?: { u: number; v: number; angle: number; width: number; depth: number }
 }
 export interface Road extends RecordMeta {
   kind: 'road'
+  role?: 'arterial' | 'street' | 'footway'
+  name?: string
   geometry: {points: XY[]; width: number}
 }
 export interface Plan {

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeMachineSeoul · 조망 연구</title><link rel="icon" href="data:,">
+<style>*{margin:0}canvas{display:block; width:100vw;height:100dvh;}body{background:#e1dfd3}</style>
+</head><body><canvas id="city" tabindex="0"></canvas>
+<script type="module">
+import {Museum} from '/src/scene/controller.ts'
+import {routes} from '/src/records.ts'
+const view=new Museum(document.querySelector('canvas'),new URLSearchParams(location.search).get('q')||undefined)
+await view.start()
+function snap(label) {
+  const gl=view.renderer.getContext()
+  gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+  return {...view.info,label,gl:gl.getError(),time:performance.now()}
+}
+const initial=snap('base')
+function camera(x,z,yaw,tilt,distance,moving=false){
+  view.mode='aerial';view.orbit={x,z,yaw,tilt,distance}
+  view.draw(moving)
+  return snap('orbit')
+}
+function street(num,motion=false) {
+  const r=routes[num], [x,z]=r.geometry.path[0]
+  view.mode='walk';view.pose={x,z,pitch:r.pitch,yaw:r.yaw};view.draw(motion)
+  return snap(r.id)
+}
+window.survey={camera,street,snap,initial,view}
+</script></body></html>

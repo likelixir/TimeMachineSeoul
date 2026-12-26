@@ -1,0 +1,42 @@
+[
+  {
+    "id":"lane","name":"주거동 사이","tag":"15평형","icon":"buildings",
+    "description":"창의 크기가 다른 두 입면을 비교하며 북서쪽 주거열 사이를 걷습니다.",
+    "era":1975,"geometry":{"path":[[-237,-215],[-211,-216],[-178,-216],[-145,-216]]},
+    "yaw":1.22,"pitch":0.19,"target":"unknown-A1","endYaw":2.23,
+    "notes":"1996년 골목 사진에는 왼쪽 301동, 오른쪽 304동의 벽면이 보입니다. 이곳은 두 동의 상대 위치를 참고한 후보 구간입니다.",
+    "source_ids":["plan75","photo96alley","photo96end"],"evidence_status":"illustrative","confidence":0.27
+  },
+  {
+    "id":"gate","name":"단지 입구","tag":"북쪽 진입로","icon":"gate",
+    "description":"넓은 간선도로에서 단지 안쪽으로 들어가 쌀점과 연탄점 곁을 지납니다.",
+    "era":1975,"geometry":{"path":[[-70,-274],[-70,-250],[-70,-232],[-70,-201]]},
+    "yaw":2.94,"pitch":0.105,"target":"rice-1","endYaw":2.65,
+    "notes":"1~4단지에는 외곽의 담장과 안쪽의 상가가 있었습니다. 진입로의 폭과 가로수 위치는 체험을 위해 정했습니다.",
+    "source_ids":["plan75","shops18"],"evidence_status":"illustrative","confidence":0.22
+  },
+  {
+    "id":"center","name":"종합상가 앞길","tag":"생활의 중심","icon":"store",
+    "description":"주거동 사이에서 별동 상가 앞까지 이어지는 길을 따라갑니다.",
+    "era":1975,"geometry":{"path":[[-58,-79],[-45,-78],[-33,-78],[-17,-78]]},
+    "yaw":0.96,"pitch":0.132,"target":"mall","endYaw":-0.94,
+    "notes":"상가는 단지 한가운데에 계획됐습니다. 길을 따라가며 주동과 상가가 독립된 건물이라는 점을 살펴보세요.",
+    "source_ids":["plan75","shops18"],"evidence_status":"illustrative","confidence":0.35
+  },
+  {
+    "id":"shops","name":"쌀점과 연탄점","tag":"생활 물자","icon":"basket",
+    "description":"쌀가마와 연탄 더미 곁을 지나며 1975년의 먹거리와 난방비를 살펴봅니다.",
+    "era":1975,"geometry":{"path":[[-156,-5],[-149,-5],[-143,-5],[-136,-5]]},
+    "yaw":0.79,"pitch":0.085,"target":"rice-2","endYaw":-0.7,
+    "notes":"점포 개점허가 협조 요청이 남아 있습니다. 두 업종을 나란히 놓은 가게와 물품의 모습은 연출입니다.",
+    "source_ids":["plan75","seoul","daily03","energy02"],"evidence_status":"illustrative","confidence":0.14
+  },
+  {
+    "id":"long","name":"긴 주거동 옆길","tag":"17평형 비교","icon":"buildings",
+    "description":"사선으로 기울어진 북동쪽 주거열을 따라 긴 형태의 주동을 살핍니다.",
+    "era":1975,"geometry":{"path":[[12,-180],[37,-187],[61,-194],[92,-202]]},
+    "yaw":1.03,"pitch":0.184,"target":"unknown-G2","endYaw":0.18,
+    "notes":"17평형 4동의 자리는 미확인입니다. 여기서는 두 규모의 차이를 느낄 수 있도록 긴 동에 17평형을 대응했습니다.",
+    "source_ids":["plan75","case06","press99"],"evidence_status":"illustrative","confidence":0.15
+  }
+]

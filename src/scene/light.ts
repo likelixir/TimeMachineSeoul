@@ -18,11 +18,17 @@ export class Daylight {
   scene:T.Scene
   renderer:T.WebGLRenderer
   surfaces:Surfaces
+  sky=new T.Mesh(new T.SphereGeometry(1450,72,36),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,fog:false,depthWrite:false}))
   dusk=false
   dir=new T.Vector3()
   constructor(scene:T.Scene,renderer:T.WebGLRenderer,surfaces:Surfaces){
     this.scene=scene;this.renderer=renderer;this.surfaces=surfaces
-    scene.add(this.hemi,this.sun,this.sun.target)
+    this.sky.renderOrder=100
+    this.sky.frustumCulled=false
+    this.sky.onBeforeRender=(_r,_s,camera)=>{
+      this.sky.matrixWorld.copy(new T.Matrix4().setPosition(camera.position))
+    }
+    scene.add(this.hemi,this.sun,this.sun.target,this.sky)
     this.sun.castShadow=true
     this.set(false)
   }
@@ -30,7 +36,10 @@ export class Daylight {
     this.dusk=dusk
     const name=dusk?'dusk':'day'
     this.dir.fromArray(dusk?[-.82,.31,.50]:[.65,.67,.48]).normalize()
-    this.scene.background=this.surfaces.textures.get(name)!
+    const map=this.surfaces.textures.get(name)!
+    map.mapping=T.UVMapping;map.repeat.x=-1;map.offset.x=1
+    this.sky.material.map=map
+    this.scene.background=new T.Color(dusk?0xdec0a3:0xd5dcdd)
     this.scene.environment=this.surfaces.env.get(name)!
     this.scene.environmentIntensity=dusk?.58:.62
     this.scene.backgroundIntensity=1.0
@@ -39,7 +48,7 @@ export class Daylight {
     this.sun.intensity=dusk?3.2:4.05
     this.hemi.color.set(dusk?'#e6e7ff':'#c2d5ee')
     this.hemi.groundColor.set(dusk?'#efb499':'#dec3a4')
-    this.hemi.intensity=dusk?.87:1.03
+    this.hemi.intensity=dusk?.86:.95
     this.renderer.shadowMap.needsUpdate=true
   }
   focus(x:number,z:number,radius:number,q:Quality){

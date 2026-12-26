@@ -1,13 +1,13 @@
 import * as T from 'three'
 import type {Building} from '../types'
-import {modules,roofY} from './housing'
+import {modules,roofY,design} from './housing'
 import {deg,random,seedOf,world,distanceTo} from './math'
 import {tint} from './surfaces'
 
 const faces=['south','north','west','tiles'] as const
 type Panel=typeof faces[number]
 type Instance={m:T.Matrix4; c:T.Color; repeat:number}
-const high=roofY+.48
+const high=roofY+design.parapet
 
 function wallMaterial(map:T.Texture) {
   map.wrapS=T.RepeatWrapping
@@ -32,7 +32,7 @@ function object(geo:T.BufferGeometry,mat:T.Material,count:number){
 class Tier {
   group=new T.Group()
   elevations={} as Record<Panel,T.InstancedMesh>
-  surfaces=object(new T.BoxGeometry(),new T.MeshLambertMaterial(),thisCapacity())
+  surfaces=object(new T.BoxGeometry(),new T.MeshLambertMaterial(),8192)
   init(textures:Map<string,T.Texture>,count:number){
     for(const key of faces){
       const geo=new T.PlaneGeometry()
@@ -45,8 +45,7 @@ class Tier {
     this.group.add(this.surfaces)
   }
 }
-// A near block has more relief. Storage is bounded irrespective of quality.
-function thisCapacity(){return 8192}
+
 
 function compile(b:Building){
   const f=b.geometry, w=f.width, d=f.depth-.98, n=modules(b), span=w/n
@@ -87,13 +86,13 @@ function compile(b:Building){
       relief(medium,'#aea68f',u+k*.9,roofY/2,back-.142,.15,roofY,.3)
     }
     relief(medium,'#e3d8be',u,2.63,back-.88,2.82,.19,1.82)
-    for(let k=0;k<5;k++){
+    for(let k=0;k<design.floors;k++){
       const pos=2*j-n*.5
       for(const side of [-1,1]) {
         const x=(pos+1+side*.712)*span
-        relief(medium,'#cbc3b3',x,.51+2.68*k,front+.33,span*.59,.116,.87)
-        relief(medium,'#4a4842',x,1.58+2.68*k,front+.79,span*.59,.043,.044)
-        relief(medium,'#e4ddcd',x+side*span*.201,.926+2.68*k,front+.783,span*.171,.755,.067)
+        relief(medium,'#cbc3b3',x,design.base+.01+design.storey*k,front+.33,span*.59,.116,.87)
+        relief(medium,'#4a4842',x,design.base+1.08+design.storey*k,front+.79,span*.59,.043,.044)
+        relief(medium,'#e4ddcd',x+side*span*.201,design.base+.426+design.storey*k,front+.783,span*.171,.755,.067)
       }
     }
   }

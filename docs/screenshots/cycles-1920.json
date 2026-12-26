@@ -1,0 +1,17 @@
+{
+  "engine": "Blender 4.5.18 LTS Cycles CPU",
+  "width": 1920,
+  "height": 1080,
+  "samples": 42,
+  "elapsedSeconds": 250.022,
+  "pose": {
+    "x": -237,
+    "z": -215,
+    "yaw": 1.22,
+    "pitch": 0.19
+  },
+  "fov": 57,
+  "eye": 1.6,
+  "parts": 7315,
+  "plants": 1393
+}

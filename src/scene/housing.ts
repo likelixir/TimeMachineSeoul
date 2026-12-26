@@ -3,7 +3,7 @@ import {builder, type Add, type Part} from './parts'
 import {clamp,random,seedOf} from './math'
 import config from '../../data/architecture.json'
 
-const design=config.geometry
+export const design=config.geometry
 export const roofY=design.base+design.floors*design.storey
 const trim='#cdc7b2', metal='#5a574a', posts='#514c43'
 const paints=['#fff5e1','#f9f4e7','#f5eede','#f0e8d8','#fff9e9','#f8efde']

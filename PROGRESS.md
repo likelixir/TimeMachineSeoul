@@ -30,3 +30,10 @@
 - `node scripts/export.mjs`, `../ts3d/photo/lts/bin/python scripts/bake.py`, `../ts3d/.venv/bin/python scripts/pack_bake.py` 성공. 샘플을 내보내고 중립광 두 채널을 계산해 앱용 WebP로 압축했다.
 - `node scripts/slice.mjs 03 flat front rear`와 Cycles 기준 렌더, `node scripts/plan-transform.mjs --self-test` 통과. 경로 단절 검사를 추가해 12개 잘못된 입력을 모두 검출한다.
 - 다음은 전체 생성에 앞선 네 번째 골목 검토와 원거리 입면 렌더 비용 비교.
+
+## 01:54 골목 원형 04와 단지 확장
+
+- [x] 4단계 골목 시각 검증과 CPU Cycles 1920×1080 참조 렌더. 거리·건물·점포·식재·전선·5개 탐험 경로를 통합.
+- [x] 71개 주거동 도식 및 9개 생활시설의 수량·위치 검산. 계획도 개별 번호는 미판독 상태를 유지.
+- 마지막 성공 명령은 `node scripts/views.mjs study balanced north angle close west center high full long 0 2 3 1 4`다. 원형 검증은 `node scripts/slice.mjs 04 moving dusk`로 실행. 최초 전체 조감도의 안개와 도로 문제를 QA.md에 남겼다.
+- 다음은 조감도 거리감·선택·걷기의 검증, 한국어 사용자 화면, 배치도 및 시간별 사료 대조, 실제 E2E와 배포용 로컬 빌드.

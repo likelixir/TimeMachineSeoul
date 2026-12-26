@@ -1,0 +1,39 @@
+import {launchBrowser,localOnly,base} from './browser.mjs'
+import {writeFileSync,mkdirSync} from 'node:fs'
+const id=process.argv[2]||'current'
+const quality=process.argv[3]||'balanced'
+if(!/^[a-z0-9_-]+$/.test(id)||!['high','balanced','low'].includes(quality))throw Error('invalid label')
+const browser=await launchBrowser()
+const dir='.work/'+id
+mkdirSync(dir,{recursive:true})
+const views={
+  north:[-26,-77,.51,.325,383],full:[0,-15,0,1.44,760],
+  angle:[-13,-76,-.72,.304,282],close:[-26,-94,-.43,.247,183],
+  west:[-50,-103,.94,.283,263],center:[-35,-90,-.56,.43,194],
+  high:[-9,-51,.31,.531,387],gate:[-76,-136,-.25,.304,183],
+  long:[-27,-85,.61,.244,312,true]
+}
+try{
+  const p=await browser.newPage({viewport:{width:1440,height:824},deviceScaleFactor:1,serviceWorkers:'block'})
+  const errors=await localOnly(p)
+  p.on('console',m=>{if(m.type()==='warning'&&!m.text().includes('ReadPixels')) console.log('WARN',m.text().slice(0,160))})
+  await p.goto(base+'/scripts/views.html?q='+quality)
+  await p.waitForFunction(()=>window.survey,undefined,{timeout:50000})
+  const stats=await p.evaluate(()=>({base:window.survey.initial}))
+  console.log(stats)
+  await p.screenshot({path:dir+'/base.png'})
+  for(const label of process.argv.slice(4)){
+    const number=Number(label)
+    const view=views[label]
+    if(!view&&(!Number.isInteger(number)||number<0||number>4))throw Error('invalid preset')
+    stats[label]=await p.evaluate(({view,number})=>{
+      const start=performance.now()
+      const rs=view?window.survey.camera(...view):window.survey.street(number)
+      return {...rs,ms:performance.now()-start}
+    },{view,number})
+    await p.screenshot({path:dir+'/'+label+'.png'})
+    console.log(label,stats[label].triangles,stats[label].calls,stats[label].ms)
+  }
+  writeFileSync(dir+'/stats.json',JSON.stringify({browser:browser.version(),stats,errors},null,2)+'\n')
+  if(errors.length||stats.base.gl)process.exitCode=1
+}finally{await browser.close()}

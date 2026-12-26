@@ -91,7 +91,7 @@ def sky(sunset=False):
     sun = sun/np.linalg.norm(sun)
     mu = np.maximum(0,dx*sun[0]+dy*sun[1]+dz*sun[2])
     atmo = np.exp(-(np.maximum(0,dy)*3.5)**.88)
-    zenith = np.array([82,135,176] if not sunset else [72,98,133], 'f')
+    zenith = np.array([81,136,178] if not sunset else [72,98,133], 'f')
     horizon = np.array([232,231,219] if not sunset else [255,194,137], 'f')
     c = zenith + (horizon-zenith)*atmo[...,None]
     # Fractal cloud density in a projected horizontal layer.
@@ -105,12 +105,17 @@ def sky(sunset=False):
             accum += cv.remap(seed,(a*s).astype('f'),(b*s).astype('f'),cv.INTER_CUBIC,borderMode=cv.BORDER_WRAP)*(.665**k)
         return accum
     seeds = [rng.standard_normal((128,128)).astype('f') for i in range(8)]
-    density = cloud(u,v)
-    clouds = np.clip((density-.15)*1.06,0,1)*np.clip((dy-.055)*5,0,1)
-    light = np.clip((cloud(u+2,v-2)-density)*1.25 + .4,0,1)
+    bend = cloud(u*.55,v*.55)
+    u += bend*2.1
+    v += bend*1.75
+    density = cloud(u*.6,v*1.18)*.65 + bend*.46
+    clouds = np.clip((density+.23)*.56,0,1)**1.36*np.clip((dy-.045)*6,0,1)
+    cirrus = np.clip(cloud(u*.18,v*1.58)+.12,0,2.2)*.07
+    clouds = np.clip(clouds*.73+cirrus,0,1)
+    light = np.clip((cloud((u+1)*.6,(v-2)*1.18)-density)*1.25 + .4,0,1)
     top = np.array([255,254,245] if not sunset else [255,214,173])
     cc = top - light[...,None]*[27,28,23]
-    c = c+(cc-c)*(clouds*.55)[...,None]
+    c = c+(cc-c)*(clouds*.48)[...,None]
     sunbright = np.array([255,231,181] if not sunset else [255,161,83])
     c += (mu**5*.14 + mu**100*.24 + mu**2800*.8)[...,None]*sunbright
     c += rng.standard_normal((h,w,1)).astype('f')*1.05
@@ -127,8 +132,8 @@ def sky(sunset=False):
         for i in range(11):
             ridge += np.sin(theta*(5+i*3+level*4)+rng.random()*pi*2)*volume*(.56**i)*.48
         for i in range(18):
-            ridge += np.sin(theta*(43+i*42)+rng.random()*pi*2)*volume*.112*(.81**i)
-        ridge += mean*.74 + rng.normal(0,.0013,w)
+            ridge += np.sin(theta*(43+i*42)+rng.random()*pi*2)*volume*.05*(.81**i)
+        ridge += mean*.91 + rng.normal(0,.0013,w)
         mask = np.clip((ridge-alt)*460,0,1)
         mist = np.clip((ridge-alt)*6,0,.62)[...,None]
         col = np.array(clr if not sunset else np.array(clr)*[1,.81,.74])

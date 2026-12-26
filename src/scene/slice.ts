@@ -3,6 +3,7 @@ import {apron,planting,roadParts,pilotLane,ground} from './streets'
 import type {Part} from './parts'
 import {powerLines,railing} from './utilities'
 import {housing} from './housing'
+import {random} from './math'
 
 /** Two unnumbered silhouettes for the pilot. No allocation of residents per unit. */
 export const pair:Building[]=[-232,-200].map((z,i)=>({
@@ -13,11 +14,19 @@ export const pair:Building[]=[-232,-200].map((z,i)=>({
 export const pose:WalkPose={x:-237,z:-215,yaw:1.22,pitch:.19}
 export function sample(){
   const lane=pilotLane([-270,-216],[-70,-216])
-  const parts:Part[]=[...ground(),...roadParts(lane),...powerLines(lane).parts,...railing(pair[0].geometry).parts]
+  const fixtures=[...powerLines(lane).parts,...railing(pair[0].geometry).parts]
+  const parts:Part[]=[...ground(),...roadParts(lane),...fixtures]
   const plants:Plant[]=[]
   for(const b of pair){
     parts.push(...housing(b),...apron(b))
     plants.push(...planting(b))
   }
-  return {parts,plants}
+  const rng=random(197512)
+  for(let i=0;i<125;i++){
+    const x=-177+rng()*145
+    const side=i%2===0?1:-1
+    const z=-216+side*(5+rng()*21)
+    plants.push({x,z,height:3.9+rng()*5,seed:i*571,kind:'tree'})
+  }
+  return {parts,plants,lane,fixtures}
 }

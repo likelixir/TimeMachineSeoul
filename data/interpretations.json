@@ -1,0 +1,10 @@
+[
+  {"id":"light","era":1975,"geometry":"sky dome and sun","source_ids":[],"evidence_status":"illustrative","confidence":0,"notes":"낮과 해질녘의 하늘, 산의 윤곽과 빛은 특정 날짜의 기상을 재현하지 않은 연출입니다."},
+  {"id":"planting","era":1975,"geometry":"seeded tree, hedge and grass instances","source_ids":["photo96","photo96alley"],"evidence_status":"illustrative","confidence":0.12,"notes":"후대 사진의 수목을 참고했습니다. 어린 나무의 높이, 수종과 위치는 임의로 정한 연출입니다."},
+  {"id":"paving","era":1975,"geometry":"road section, curbs, gutter, steps","source_ids":["plan75"],"evidence_status":"illustrative","confidence":0.15,"notes":"도로와 건물 사이 보도, 포장 상태와 배수구는 보행 체험을 위한 표현입니다."},
+  {"id":"utility","era":1975,"geometry":"posts, lamps, wires, rails","source_ids":["photo96close","shops18"],"evidence_status":"illustrative","confidence":0.15,"notes":"울타리는 후대 사진과 문헌을 참고했습니다. 가로등과 전봇대의 형태나 배선은 확인하지 못했습니다."},
+  {"id":"storefront","era":1975,"geometry":"shop module, signage and awning","source_ids":["seoul","shops18"],"evidence_status":"illustrative","confidence":0.15,"notes":"간판, 가림막, 층수와 점포의 세부 배치는 업종을 알아보기 위한 연출입니다. 실제 상호는 사용하지 않았습니다."},
+  {"id":"supplies","era":1975,"geometry":"straw sacks, wooden pallets and briquettes","source_ids":["seoul","rice75","coal74","coalSpec","coalHoles","sackSpec"],"evidence_status":"illustrative","confidence":0.1,"notes":"가마니 폭은 약 85cm, 연탄은 지름 15cm의 19공탄을 예로 들었습니다. 일반적인 규격을 참고한 모형입니다. 이곳에서 실제로 영업했는지는 확인되지 않았습니다."},
+  {"id":"ground","era":1975,"geometry":"graded flat field and outer landscape","source_ids":["plan75","national"],"evidence_status":"illustrative","confidence":0.1,"notes":"높낮이 자료가 없어 지면을 평평하게 두었습니다. 주변의 빈 땅은 복원 범위 밖이며 당시 공터였다는 뜻이 아닙니다."},
+  {"id":"flat","era":1975,"geometry":null,"source_ids":[],"evidence_status":"unknown","confidence":0,"notes":"세대 안의 구조와 개별 동의 가구수는 확인되지 않아 내부를 구현하지 않았습니다."}
+]

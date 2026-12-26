@@ -1,0 +1,157 @@
+import * as T from 'three'
+import type {Building,Footprint,Road,XY} from '../types'
+import type {Surfaces} from './surfaces'
+import {deg,world,random} from './math'
+import {roofY,design} from './housing'
+
+/** Ground shading atlas for the wider landscape. The streets near the eye
+ * use real curbs; this layer continues the same alignments into the distance. */
+function hull(points:XY[]) {
+  points.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  const turn=(a:XY,b:XY,c:XY)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+  function half(p:XY[]){
+    const out:XY[]=[]
+    for(const point of p){
+      while(out.length>=2&&turn(out.at(-2)!,out.at(-1)!,point)<=0)out.pop()
+      out.push(point)
+    }
+    return out.slice(0,-1)
+  }
+  return [...half(points),...half(points.reverse())]
+}
+export function corners(f:Footprint):XY[]{
+  const x=f.width*.5,z=f.depth*.5
+  return [[-x,-z],[x,-z],[x,z],[-x,z]].map(([u,v])=>world(f,u,v))
+}
+export function shadowOf(b:Building,dir:T.Vector3):XY[]{
+  const corners2=corners(b.geometry)
+  const h=b.kind==='residential'?roofY+design.parapet:b.kind==='mall'?7.5:3.66
+  return hull([...corners2,...corners2.map(([x,z]):XY=>[x-dir.x/dir.y*h,z-dir.z/dir.y*h])])
+}
+
+function path(ctx:CanvasRenderingContext2D,points:XY[],solid=false){
+  ctx.beginPath()
+  ctx.moveTo(...points[0])
+  for(let j=1;j<points.length;j++)ctx.lineTo(...points[j])
+  if(solid)ctx.closePath()
+}
+
+export class GroundAtlas {
+  canvas=document.createElement('canvas')
+  base=document.createElement('canvas')
+  texture:T.CanvasTexture
+  mesh:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>
+  blocks:Building[]
+  size:number
+  span:number
+  offset:XY
+  constructor(blocks:Building[],roads:Road[],surfaces:Surfaces,span=1260,size=2048,offset:XY=[0,0]){
+    this.span=span;this.size=size;this.blocks=blocks;this.offset=offset
+    this.canvas.width=this.canvas.height=this.base.width=this.base.height=size
+    this.texture=new T.CanvasTexture(this.canvas)
+    this.texture.colorSpace=T.SRGBColorSpace
+    this.texture.anisotropy=4
+    this.mesh=new T.Mesh(new T.PlaneGeometry(span,span).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:this.texture,toneMapped:false}))
+    this.mesh.name='조감도 지면'
+    this.mesh.position.set(offset[0],.001,offset[1])
+    const ctx=this.base.getContext('2d')!
+    ctx.save()
+    ctx.fillStyle='#bcb28f';ctx.fillRect(0,0,size,size)
+    const pattern=ctx.createPattern(surfaces.textures.get('earth')!.image as HTMLImageElement,'repeat')!
+    pattern.setTransform(new DOMMatrix().scale(.49))
+    ctx.globalAlpha=.72;ctx.fillStyle=pattern;ctx.fillRect(0,0,size,size)
+    ctx.restore()
+    this.transform(ctx)
+    // Restrained, deterministic tonal variation. No interpreted footprints are inserted.
+    const rng=random(19750417)
+    for(let i=0;i<1100;i++){
+      const x=(rng()-.5)*span+offset[0],z=(rng()-.5)*span+offset[1],r=6+42*rng()
+      const grad=ctx.createRadialGradient(x,z,0,x,z,r)
+      grad.addColorStop(0,rng()>.41?'#6e79413e':'#e3c68949')
+      grad.addColorStop(1,'rgba(152,130,84,0)')
+      ctx.fillStyle=grad;ctx.fillRect(x-r,z-r,2*r,2*r)
+    }
+    for(const b of blocks){
+      const f=b.geometry
+      ctx.save();ctx.translate(f.x,f.z);ctx.rotate(f.angle*deg)
+      if(b.kind==='residential'){
+        ctx.fillStyle='rgba(107,120,56,.45)'
+        ctx.fillRect(-f.width*.5-1,-f.depth*.5-5,f.width+2,f.depth+10)
+        ctx.fillStyle='#bdb497'
+        ctx.fillRect(-f.width*.5-.3,-f.depth*.5-3.03,f.width+.6,1.72)
+        ctx.fillRect(-f.width*.5-.3,f.depth*.5-.62,f.width+.6,1.22)
+        const k=Math.max(2,Math.round(f.width/11.6))
+        for(let t=0;t<k;t++)ctx.fillRect(f.width*((t+.5)/k-.5)-.89,-f.depth*.5-6.5,1.78,5.3)
+      }else{
+        ctx.fillStyle='#c4b79e';ctx.fillRect(-f.width*.5-1,-f.depth*.5-1,f.width+2,f.depth+5.5)
+      }
+      ctx.restore()
+    }
+    ctx.lineCap='round';ctx.lineJoin='round'
+    function road(r:Road,extra:number,color:string){
+      path(ctx,r.geometry.points)
+      ctx.lineWidth=r.geometry.width+extra
+      ctx.strokeStyle=color;ctx.stroke()
+    }
+    for(const r of roads)if(r.geometry.width<4.8)road(r,0,'#c5b694')
+    for(const r of roads)if(r.geometry.width>=4.8){
+      road(r,r.geometry.width>12?6:3.6,'#897f6c')
+      road(r,r.geometry.width>12?5.68:3.21,'#cfc5ab')
+    }
+    for(const r of roads)if(r.geometry.width>=4.8){
+      road(r,0,r.geometry.width>12?'#797874':'#928d7e')
+    }
+    for(const r of roads)if(r.geometry.width>12){
+      path(ctx,r.geometry.points)
+      ctx.strokeStyle='#ac9d72';ctx.lineWidth=.45;ctx.stroke()
+      if(r.geometry.width>=30){
+        ctx.strokeStyle='#bbb294';ctx.lineWidth=r.geometry.width*.14;ctx.stroke()
+        ctx.strokeStyle='#838655';ctx.lineWidth=r.geometry.width*.12;ctx.stroke()
+      }
+      for(let i=1;i<r.geometry.points.length;i++){
+        const [ax,az]=r.geometry.points[i-1], [bx,bz]=r.geometry.points[i]
+        const len=Math.hypot(bx-ax,bz-az)
+        ctx.save();ctx.translate(ax,az);ctx.rotate(Math.atan2(bz-az,bx-ax))
+        ctx.strokeStyle='#cbc9ac';ctx.lineWidth=.16;ctx.setLineDash([3.5,6.8])
+        const lanes=Math.min(5,Math.floor(r.geometry.width/8))
+        for(const sign of [-1,1])for(let t=1;t<lanes;t++){
+          const z=sign*r.geometry.width*(t/lanes)*.5
+          ctx.beginPath();ctx.moveTo(9,z);ctx.lineTo(Math.max(10,len-9),z);ctx.stroke()
+        }
+        ctx.restore()
+      }
+    }
+    // Small-scale grain breaks up long uniform roads.
+    const pixels=ctx.getImageData(0,0,size,size),data=pixels.data
+    for(let i=0;i<data.length;i+=4){
+      const v=(rng()-.5)*10
+      data[i]+=v;data[i+1]+=v;data[i+2]+=v
+    }
+    ctx.putImageData(pixels,0,0)
+  }
+  private transform(ctx:CanvasRenderingContext2D){
+    const k=this.size/this.span
+    ctx.setTransform(k,0,0,k,this.size*.5-this.offset[0]*k,this.size*.5-this.offset[1]*k)
+  }
+  paint(dir:T.Vector3,dusk=false,skip:ReadonlySet<string>=new Set()){
+    const ctx=this.canvas.getContext('2d')!
+    ctx.resetTransform();ctx.drawImage(this.base,0,0)
+    this.transform(ctx)
+    ctx.save()
+    for(const b of this.blocks){
+      if(skip.has(b.id))continue
+      path(ctx,shadowOf(b,dir),true)
+      ctx.fillStyle=dusk?'rgba(33,37,57,.44)':'rgba(32,43,54,.51)'
+      ctx.fill()
+      path(ctx,corners(b.geometry),true)
+      ctx.shadowColor='rgba(36,29,13,.63)'
+      ctx.shadowBlur=3.6*this.size/this.span
+      ctx.fillStyle='rgba(55,44,29,.83)';ctx.fill()
+      ctx.shadowBlur=0
+    }
+    ctx.restore()
+    this.texture.needsUpdate=true
+    this.mesh.material.color.set(dusk?'#eab58a':'#ffffff')
+  }
+  dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose();this.texture.dispose()}
+}
