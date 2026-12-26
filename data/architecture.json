@@ -1,0 +1,8 @@
+{
+  "id":"walkup",
+  "era":1975,
+  "geometry":{"floors":5,"storey":2.68,"base":0.50,"parapet":0.48,"bay15":5.65,"bay17":5.95,"balcony":0.96},
+  "source_ids":["seoul76","photo96end","photo96alley","photo96yard","photo96close"],
+  "evidence_status":"inferred","confidence":0.51,
+  "notes":"5층은 서울기록원 해설로 확인했다. 판상형 외벽과 평지붕, 돌출 발코니, 환기구는 1996년 사진을 참고했다. 층고, 창호, 세부 치수와 반복 모듈은 체험용 가정이다. 외벽의 반복 단위는 세대 수나 평면을 뜻하지 않는다."
+}

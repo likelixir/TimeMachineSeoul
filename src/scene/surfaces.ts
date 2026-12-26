@@ -1,0 +1,138 @@
+import * as T from 'three'
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import type {Part, Surface, Shape} from './parts'
+import {scales} from './parts'
+import type {Quality} from '../types'
+
+const root = import.meta.env.BASE_URL+'assets/pbr/'
+const colorCache=new Map<string,T.Color>()
+export function tint(value:string) {
+  if (!colorCache.has(value)) colorCache.set(value,new T.Color(value))
+  return colorCache.get(value)!
+}
+
+/** Metric, non-normalized UVs for instanced boxes. Texture rotation follows each local face. */
+function metricUV(material:T.Material, scale:number) {
+  material.customProgramCacheKey=()=>`metric-${scale}`
+  material.onBeforeCompile=(program)=>{
+    program.vertexShader=program.vertexShader.replace('#include <uv_vertex>',`
+    #include <uv_vertex>
+    #ifdef USE_INSTANCING
+    vec3 sizeM=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    vec2 sizeUV=abs(normal.y)>.55?sizeM.xz:(abs(normal.x)>.55?sizeM.zy:sizeM.xy);
+    vec2 start=instanceMatrix[3].xz*vec2(.72,.55)+instanceMatrix[3].yy*vec2(.01,.44);
+    vec2 surfUV=( (uv-0.5)*sizeUV + start )/${scale.toFixed(3)};
+    #ifdef USE_MAP
+      vMapUv=surfUV;
+    #endif
+    #ifdef USE_NORMALMAP
+      vNormalMapUv=surfUV;
+    #endif
+    #ifdef USE_AOMAP
+      vAoMapUv=surfUV;
+    #endif
+    #ifdef USE_ROUGHNESSMAP
+      vRoughnessMapUv=surfUV;
+    #endif
+    #ifdef USE_METALNESSMAP
+      vMetalnessMapUv=surfUV;
+    #endif
+    #endif`)
+  }
+}
+
+export class Surfaces {
+  textures = new Map<string,T.Texture>()
+  shapes:Record<Shape,T.BufferGeometry>={box:new T.BoxGeometry(),round:new RoundedBoxGeometry(1,1,1,1,.026),tube:new T.CylinderGeometry(.5,.5,1,9)}
+  materials=new Map<string,T.Material>()
+  env=new Map<string,T.DataTexture>()
+  ready:Promise<void>
+  quality:Quality
+  constructor(quality:Quality) {
+    this.quality=quality
+    this.ready=this.load()
+  }
+  async load() {
+    const loader=new T.TextureLoader()
+    const names=Object.keys(scales).flatMap(k=>[k,k+'-orm',k+'-n'])
+    await Promise.all([...names,'day','dusk'].map(async name=>{
+      const t=await loader.loadAsync(root+name+'.webp')
+      if(!name.endsWith('-n')&&!name.endsWith('-orm')) t.colorSpace=T.SRGBColorSpace
+      if(name==='day'||name==='dusk') t.mapping=T.EquirectangularReflectionMapping
+      else {
+        t.wrapS=t.wrapT=T.RepeatWrapping
+        t.anisotropy=4
+      }
+      t.name=name
+      this.textures.set(name,t)
+    }))
+    await Promise.all(['day','dusk'].map(async name=>{
+      const h=await new HDRLoader().loadAsync(root+name+'.hdr')
+      h.mapping=T.EquirectangularReflectionMapping
+      this.env.set(name,h)
+    }))
+  }
+  get(key:Surface,cheap=false) {
+    const lite=cheap||this.quality==='low'
+    const id=key+(lite?'-lite':'')
+    const found=this.materials.get(id)
+    if(found)return found
+    let m:T.Material
+    if(key==='dark') m=new T.MeshBasicMaterial({color:0xffffff})
+    else if(!(key in scales)) {
+      m=key==='satin'&&!lite?new T.MeshStandardMaterial({roughness:.48,metalness:.33}):new T.MeshLambertMaterial()
+    }else{
+      const map=this.textures.get(key)!
+      if(lite) m=new T.MeshLambertMaterial({map})
+      else {
+        const orm=this.textures.get(key+'-orm')!
+        m=new T.MeshStandardMaterial({
+          map, normalMap:this.textures.get(key+'-n'), normalScale:new T.Vector2(.56,.56),
+          aoMap:orm,aoMapIntensity:.76, roughnessMap:orm, metalnessMap:orm, roughness:1, metalness:1,
+          envMapIntensity:key==='glass'?1.4:.34
+        })
+      }
+      metricUV(m,scales[key as keyof typeof scales])
+    }
+    m.name=id
+    this.materials.set(id,m)
+    return m
+  }
+  dispose() {
+    for(const m of this.materials.values())m.dispose()
+    for(const t of [...this.textures.values(),...this.env.values()])t.dispose()
+    for(const g of Object.values(this.shapes))g.dispose()
+  }
+}
+
+export function batches(parts:Part[],surfaces:Surfaces,cheap=false) {
+  const group=new T.Group()
+  const buckets=new Map<string,Part[]>()
+  for(const p of parts){
+    const key=p[0]+p[9]
+    if(!buckets.has(key))buckets.set(key,[])
+    buckets.get(key)!.push(p)
+  }
+  const m=new T.Matrix4(), v=new T.Vector3()
+  for(const items of buckets.values()){
+    const [surface,,,,,,,,,shape]=items[0]
+    const mesh=new T.InstancedMesh(surfaces.shapes[shape],surfaces.get(surface,cheap),items.length)
+    mesh.name=surface+' '+shape
+    for(let i=0;i<items.length;i++){
+      const [,color,x,y,z,w,h,d,a]=items[i]
+      mesh.setMatrixAt(i,m.makeRotationY(-a).scale(v.set(w,h,d)).setPosition(x,y,z))
+      mesh.setColorAt(i,tint(color))
+    }
+    mesh.castShadow=surface!=='dark'&&surface!=='asphalt'&&surface!=='earth'&&surface!=='trim'
+    mesh.receiveShadow=surface!=='dark'
+    mesh.computeBoundingSphere()
+    group.add(mesh)
+  }
+  return group
+}
+
+export function releaseInstances(g:T.Object3D){
+  g.traverse(obj=>{if(obj instanceof T.InstancedMesh)obj.dispose()})
+  g.removeFromParent()
+}

@@ -1,0 +1,136 @@
+"""Build tileable original surface maps, sky panoramas and linear HDR lighting.
+Run from repository root with Python 3.12, numpy, opencv-python-headless, Pillow.
+No input photographs. The seed is fixed, the apparent scale is a design assumption.
+"""
+from pathlib import Path
+from math import pi
+from PIL import Image
+import cv2 as cv
+import numpy as np
+
+OUT = Path("public/assets/pbr")
+OUT.mkdir(exist_ok=True, parents=True)
+rng = np.random.default_rng(1975)
+cv.setNumThreads(2)
+
+def noise(n, count, stretch=1):
+    # Wrap a lattice before cubic interpolation, retain only whole periods.
+    ny = max(2, int(count / stretch))
+    field = rng.standard_normal((ny, count)).astype('f')
+    grid = np.pad(field, 2, mode="wrap")
+    yy, xx = np.indices((n, n), dtype='f')
+    return cv.remap(grid, (2+xx*count/n).astype('f'), (2+yy*ny/n).astype('f'), cv.INTER_CUBIC)
+
+def image(name, rgb, quality=88):
+    im = Image.fromarray(np.clip(rgb,0,255).astype('uint8'))
+    im.save(OUT / (name+'.webp'), quality=quality, method=5)
+
+def save(name, albedo, h, r, slope=1, ao=None, metal=0):
+    image(name,albedo)
+    du = (np.roll(h,1,axis=1)-np.roll(h,-1,axis=1))*slope
+    dv = (np.roll(h,-1,axis=0)-np.roll(h,1,axis=0))*slope
+    N = np.stack((du,dv,np.ones_like(h)),axis=2)
+    N *= 1 / np.linalg.norm(N,axis=2,keepdims=True)
+    image(name+'-n', (N+1)*127.5, 91)
+    if ao is None:
+        ao = 255 - np.maximum(0, cv.GaussianBlur(h, (9,9),2)-h)*28
+    image(name+'-orm', np.stack((ao, np.clip(r,5,255),np.full_like(r,metal)),axis=-1), 85)
+
+def surface(name, n, base, coarse, fine, roughness, slope):
+    f = noise(n,3)*.5 + noise(n,6)*.38 + noise(n,13)*.21 + noise(n,33)*.21 + noise(n,68)*.2
+    grit = noise(n,140)*.35 + noise(n,260)*.33 + rng.standard_normal((n,n)).astype('f')*.48
+    pores = np.maximum(-grit-.9, 0)**.7
+    tint = noise(n,4)*.48+noise(n,19)*.25
+    h = f*.28 + grit*.38 - pores*.7
+    if name=='cement':
+        f += noise(n,24,4)*.22
+        joint = np.zeros((n,n),'f')
+        joint[0:2,:] = .5
+        joint[:,0:2] = .4
+        h -= joint
+        f -= joint*.9
+    if name=='earth':
+        x = noise(n,8)*.44+noise(n,28)*.42+noise(n,90)*.23+grit*.22
+        f += x*.2
+        tint += x*1.2
+    if name=='brick':
+        row,col = np.indices((n,n))
+        # 200 mm by 67 mm bonds on a 1.6 m tile.
+        row = row/(n/24)
+        col = col/(n/8) + np.floor(row)%2*.5
+        t = np.minimum(row%1,1-row%1)
+        u = np.minimum(col%1,1-col%1)
+        gap = np.clip(np.minimum(t*8,u*24)-.16,0,1)
+        h += gap*.9
+        f += rng.standard_normal((24,8))[row.astype(int),col.astype(int)%8]*.64
+        tint -= (1-gap)*4
+        f += (1-gap)*3
+    if name=='steel':
+        f += noise(n,65,15)*.9
+    alb = np.array(base)+(f*coarse+grit*fine-pores*(fine*2.2))[...,None]+tint[...,None]*[5,2,-4]
+    save(name,alb,h,roughness + f*7 + grit*14,slope,metal=155 if name=='steel' else 0)
+
+surface('plaster',512,[230,226,215],7,8,206,.32)
+surface('cement',512,[202,199,190],10,12,214,.40)
+surface('asphalt',768,[123,119,110],11,25,212,.63)
+surface('earth',768,[182,165,128],15,19,227,.75)
+surface('brick',512,[172,102,68],12,13,204,.54)
+surface('steel',256,[199,201,200],5,3,120,.11)
+surface('glass',128,[212,223,231],1,1,51,.014)
+
+def sky(sunset=False):
+    w,h = 3072,1536
+    y,x = np.indices((h,w),dtype='f')
+    lon = x / w * 2*pi - pi
+    alt = pi*(.5-y/h)
+    dx,dy,dz = np.cos(alt)*np.cos(lon), np.sin(alt), np.cos(alt)*np.sin(lon)
+    sun = np.array([-.52,.71,.48] if not sunset else [-.82,.31,.50])
+    sun = sun/np.linalg.norm(sun)
+    mu = np.maximum(0,dx*sun[0]+dy*sun[1]+dz*sun[2])
+    atmo = np.exp(-(np.maximum(0,dy)*3.5)**.88)
+    zenith = np.array([68,128,175] if not sunset else [72,98,133], 'f')
+    horizon = np.array([243,238,217] if not sunset else [255,194,137], 'f')
+    c = zenith + (horizon-zenith)*atmo[...,None]
+    # Fractal cloud density in a projected horizontal layer.
+    scale = np.maximum(dy,.033)
+    u,v = (dx/scale+8)*55, (dz/scale+8)*55
+    def cloud(a,b):
+        accum = np.zeros_like(a)
+        for k in range(8):
+            seed = seeds[k]
+            s = 2**k*.03
+            accum += cv.remap(seed,(a*s).astype('f'),(b*s).astype('f'),cv.INTER_CUBIC,borderMode=cv.BORDER_WRAP)*(.61**k)
+        return accum
+    seeds = [rng.standard_normal((128,128)).astype('f') for i in range(8)]
+    density = cloud(u,v)
+    clouds = np.clip((density-.35)*1.06,0,1)*np.clip((dy-.055)*5,0,1)
+    light = np.clip((cloud(u+2,v-2)-density)*1.25 + .4,0,1)
+    top = np.array([255,254,245] if not sunset else [255,214,173])
+    cc = top - light[...,None]*[27,28,23]
+    c = c+(cc-c)*(clouds*.80)[...,None]
+    sunbright = np.array([255,231,181] if not sunset else [255,161,83])
+    c += (mu**5*.14 + mu**100*.24 + mu**2800*.8)[...,None]*sunbright
+    c += rng.standard_normal((h,w,1)).astype('f')*1.05
+    rad = (np.clip(c,0,255)/255.)**2.2
+    rad += (mu**1700)[...,None]*np.array([2.2,1.9,1.47])
+    rad[dy<0] = [.24,.205,.154]
+    tag = 'dusk' if sunset else 'day'
+    cv.imwrite(str(OUT/(tag+'.hdr')),cv.resize(rad.astype('f'),(256,128),interpolation=cv.INTER_AREA)[...,::-1])
+    # Original undulating background, purely illustrative. No fixed geographic landmarks.
+    for level, (mean,volume,clr) in enumerate([
+            (.062,.061,[164,178,176]),(.035,.054,[141,158,158]),(.011,.042,[121,144,139]),(-.008,.029,[108,130,120])]):
+        theta = lon[0]
+        ridge = np.zeros(w,'f')
+        for i in range(11):
+            ridge += np.sin(theta*(5+i*3+level*4)+rng.random()*pi*2)*volume*(.56**i)*.48
+        for i in range(18):
+            ridge += np.sin(theta*(43+i*42)+rng.random()*pi*2)*volume*.112*(.81**i)
+        ridge += mean + rng.normal(0,.0013,w)
+        mask = np.clip((ridge-alt)*460,0,1)
+        mist = np.clip((ridge-alt)*6,0,.62)[...,None]
+        col = np.array(clr if not sunset else np.array(clr)*[1,.81,.74])
+        land = col + (horizon-col)*mist + rng.standard_normal((h,w,1)).astype('f')*2.
+        c += (land-c)*mask[...,None]
+    image(tag,c,91)
+sky()
+sky(True)
