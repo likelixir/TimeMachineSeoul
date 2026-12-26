@@ -204,7 +204,7 @@ export class Museum {
     }
     if(this.autoplay&&this.route){
       const len=lengthOf(this.route.geometry.path)
-      this.progress=Math.min(1,this.progress+dt*2.4/len)
+      this.progress=Math.min(1,this.progress+dt*(this.route.speed??2.4)/len)
       const next=along(this.route,this.progress*len)
       this.district.landscape.collision.step(this.pose,next.x-this.pose.x,next.z-this.pose.z)
       this.pose.pitch=next.pitch;this.pose.yaw=next.yaw

@@ -1,7 +1,7 @@
 {
   "id":"regional-overview","era":"1975 / 1996",
   "geometry":{"boundaries":"plan.areas","origin":[-210,-320],"width":1688,"height":1176},
-  "source_ids":["plan75","minutes96","layout15","urban17"],
+  "source_ids":["plan75","minutes96","press77","layout15","urban17"],
   "evidence_status":"inferred","confidence":0.42,
   "notes":"단지 외곽과 도로를 1975년 계획도에 맞춰 단순화했습니다. 1·2·4단지 건물은 생략했습니다. 학교 후보는 용도와 개교 시점이 미확인입니다.",
   "units":{"district-1":5390,"district-2":4450,"district-3":3280,"district-4":2130},

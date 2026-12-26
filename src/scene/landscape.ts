@@ -1,5 +1,6 @@
 import type {Footprint,Plant,XY} from '../types'
-import {blocks,plan,routes} from '../records'
+import {landscaping} from './gardens'
+import {blocks,gardens,plan,routes} from '../records'
 import {random,seedOf,segmentDistance,distanceTo,world} from './math'
 import {planting} from './streets'
 import {powerLines,railing,type Post} from './utilities'
@@ -43,8 +44,23 @@ export function makeLandscape(){
     const head=c.posts[0],tail=c.posts.at(-1)!
     objects.push({x:(head.x+tail.x)/2,z:(head.z+tail.z)/2,r:Math.hypot(head.x-tail.x,head.z-tail.z)/2,parts:c.parts})
   }
+  for(const g of gardens){
+    const {parts,footprints}=landscaping(g)
+    const {x,z,width}=g.geometry
+    rails.push(...footprints)
+    objects.push({x,z,r:width/2+.71,parts})
+    // Irregular tufts at the brick edges break the hard soil/kerb join.
+    const rng=random(seedOf(g.id+'edge'))
+    for(let i=0;i<16;i++){
+      const u=(rng()-.5)*width
+      if(g.geometry.seat&&Math.abs(u)<1.38)continue
+      const [a,c]=world(g.geometry,u,(i%2?1:-1)*(.604+.089*rng()))
+      plants.push({kind:'grass',height:.058+rng()*.087,x:a,z:c,seed:Math.floor(rng()*900004)})
+    }
+  }
   const occupied=new Collision(blocks,posts,rails)
   function tree(item:Plant){
+    if(gardens.some(g=>distanceTo(g.geometry,item.x,item.z)<.54))return
     if(item.height>2 && (occupied.blocked(item.x,item.z)||nearBlock(item.x,item.z,1.64)))return
     plants.push(item)
   }
@@ -55,6 +71,7 @@ export function makeLandscape(){
       if(p.kind==='grass'&&keep()>.13)continue
       if(p.kind==='shrub'&&keep()>.53)continue
       if(!clear(p.x,p.z,p.kind==='tree'?.95:.24))continue
+      if(gardens.some(g=>distanceTo(g.geometry,p.x,p.z)<.24))continue
       if(p.kind==='tree')tree(p)
       else if(!nearBlock(p.x,p.z,.78))plants.push(p)
     }

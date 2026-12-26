@@ -142,6 +142,7 @@ export function regionalInfo(id=''){
     <div class="row"><strong>${region.countYear}년 당시 주택 수</strong>${external(bySource.get(region.countSource)!.url,'송파구의회','source-link',14)}</div>
     <div class="area-cards">${records}</div>
     <p>${a?`<strong>${escape(a.name)}</strong> ${a.kind==='school'?'용도 미확인 · ':''}${escape(a.notes)}`:id==='district-3'?'3단지에만 주거동을 묶음 단위로 표현했습니다. 개별 동 번호는 확인되지 않았습니다.':escape(region.notes)}</p>
+    ${a?.kind==='school'?`<p><strong>1977년 잠실 일대</strong> 당시 기사에는 잠일·신천 국민학교와 중학교 한 곳이 나옵니다. 지도 위 후보 위치와 학교 이름은 아직 연결할 수 없습니다. ${external(bySource.get('press77')!.url,'매일경제 기사','source-link',13)}</p>`:''}
     </div>`
 }
 

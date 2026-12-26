@@ -23,7 +23,7 @@ export function badge(status:Evidence){
 function proof(m:Pick<RecordMeta,'confidence'|'evidence_status'>) {
   return `<div class="proof">${badge(m.evidence_status)}<span>근거 강도 ${Math.round(m.confidence*100)} / 100</span></div>`
 }
-function reading(ids:string[],name='관련 사료'){
+export function reading(ids:string[],name='관련 사료'){
   return `<div class="reading"><h3>${icon('book',17)}${name}</h3>${[...new Set(ids)].map(id=>{
     const s=bySource.get(id)!
     return `<a href="${escape(s.url)}" target="_blank" rel="noreferrer noopener">
@@ -49,9 +49,9 @@ export function basisContent(){
     <p>1975년 11월 6일, 미곡과 연탄 판매점 개점허가에 협조를 요청하는 문서가 작성됐습니다. 서울기록원은 이 문서와 함께 잠실단지배치도를 소개합니다. 도면의 정확한 제도일은 확인되지 않았습니다.</p>
     <p>서울기록원은 1~4단지 5층 건물의 완공 시점을 1976년으로 설명합니다. 이곳에서 걷는 거리는 계획과 후대 사진을 바탕으로 구성했습니다.</p>
     <details class="detail"><summary>3단지는 몇 월에 지어졌을까요?${icon('down',16)}</summary>
-      <p>서울시정개발연구원 보고서의 건축 연월은 1976년 2월, 파이낸셜뉴스 기사의 완공 시점은 1976년 8월입니다. 두 기록이 어떤 공사 단계를 가리키는지 확인할 자료는 아직 없습니다.</p>
+      <p>서울시정개발연구원은 건축 연월을 1976년 2월로 적었습니다. 동아일보는 4월 준공, 파이낸셜뉴스는 8월 완공으로 전합니다. 세 기록이 가리키는 공사 단계와 범위는 확인되지 않았습니다.</p>
       <p>2019년 연구 표의 ‘년도’에는 75가 적혀 있습니다. 이 숫자의 기준이 불분명해 개별 동의 준공일이나 입주일은 표시하지 않았습니다.</p>
-      ${reading(['rebuild08','press00','heating','seoul76'],'연월을 대조한 기록')}
+      ${reading(['rebuild08','press01','press00','heating','seoul76'],'연월을 대조한 기록')}
     </details>
     ${legend()}
     ${quantityTable()}
@@ -64,18 +64,19 @@ export function basisContent(){
     ${rowButton('map','map','도식과 원도 비교하기')}
     <h3>모형의 세부 표현</h3>
     ${interpretations.map((r,i)=>`<details class="detail"><summary>${terms[i]}${badge(r.evidence_status)}${icon('down',16)}</summary><p>${escape(r.notes)}</p>${proof(r)}${r.source_ids.length?reading(r.source_ids):''}</details>`).join('')}
+    <button class="link-row" data-route="garden">${icon('garden',18)}<span>꽃밭과 벤치 산책 · 조경 연출</span>${icon('right',16)}</button>
     ${statusInfo}
-    ${reading(['plan75','seoul','seoul76','press99','case06','heating','rebuild08','press00','minutes96','layout15','urban17'])}
+    ${reading(['plan75','seoul','seoul76','press99','case06','heating','rebuild08','press01','press00','minutes96','layout15','urban17'])}
   </article>`
 }
 export function profileContent(b:Building){
   const home=b.kind==='residential',mall=b.kind==='mall'
   const group=plan.clusters.find(g=>g.group===b.group)
   const role=home?`${label(b)} · ${group?.count}개 모형`:mall?'중앙부 · 상업시설':'분산 점포 · 생활시설'
-  const desc=home?`철근콘크리트 기둥과 보로 뼈대를 이룬 5층 주거동입니다. 1996년 사진을 참고해 난간이 돌출된 창과 반대쪽 계단 출입구를 구분했습니다.`:mall?'아파트와 떨어진 상가를 단지 안쪽에 두었습니다. 1970년대 후반 일부 단지에서는 상가가 길가로 옮겨갑니다.':
+  const desc=home?`철근콘크리트 기둥과 보로 뼈대를 이룬 5층 주거동입니다. 1996년 사진을 참고해 난간이 돌출된 창과 반대쪽 계단 출입구를 구분했습니다.`:mall?'아파트와 떨어진 상가를 단지 안쪽에 두었습니다. 1977년 잠실 취재 기사는 단지 상가 2층의 공중목욕탕을 소개합니다. 3단지의 이 건물에 있었는지는 확인되지 않았습니다.':
   '서울기록원에는 쌀·연탄 판매점 개점허가 협조 요청이 남아 있습니다. 제공된 배치도 판독값은 업종마다 네 곳입니다. 실제 개점 여부는 확인되지 않았습니다.'
   const assumption=b.type===17?'긴 주거동 네 곳에 17평형을 배정한 것은 비교용 연출입니다.':home?'15평형은 주거열을 기준으로 추정했습니다.':'건물 높이와 가림막, 간판 색은 체험용입니다.'
-  const extra=home?['photo96alley','photo96end','press99','heating']:mall?['seoul']:['seoul',b.kind==='rice'?'daily03':'energy02']
+  const extra=home?['photo96alley','photo96end','press99','heating']:mall?['seoul','press77','shops18']:['seoul',b.kind==='rice'?'daily03':'energy02']
   const other=plan.facilities.find(p=>p.id!==b.id&&p.group===b.group)
   return `<article class="story profile">
     <div class="kicker">1975년 계획 · ${role}</div>
@@ -114,9 +115,11 @@ export function lifeContent(){
   <p class="callout">두 가격은 서울의 통계입니다. 이 점포들의 실제 영업과 거래 내역은 확인되지 않았습니다.</p>
   <button data-route="shops" class="primary wide">${icon('walk',18)}가게 앞까지 가기</button>
   ${rowButton('offer','buildings','잠실 AID 15평형 분양 공고')}
+  <h3>시장을 대신하던 상가</h3>
+  <p>1977년 6월, 매일경제 기자는 잠실에서 단지마다 장을 볼 수 있는 상가를 찾았습니다. 상가 2층의 공중목욕탕도 소개했습니다. 기사만으로는 3단지의 점포별 위치를 알 수 없습니다.</p>
   <h3>가게에서 시장까지</h3>
   <p>2004년의 새마을시장 보도는 재건축으로 주민들이 이주한 뒤의 상인과 3단지 입구를 기록했습니다. 1975년의 시장 경계와 상점 위치는 판단을 보류했습니다.</p>
-  ${reading(['daily03','energy02','heating','seoul','rice75','coal74','market04','coalSpec','coalHoles','sackSpec'])}
+  ${reading(['daily03','energy02','heating','seoul','rice75','coal74','press77','market04','coalSpec','coalHoles','sackSpec'])}
   </article>`
 }
 const byLicense='https://creativecommons.org/licenses/by/4.0/deed.ko'
@@ -201,7 +204,7 @@ export function timeContent(era:number,index:number) {
     </article>`
 }
 
-const lifeSourceIds=['offer16','daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
+const lifeSourceIds=['press77','garden','offer16','daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
 export function archiveContent(){
   return `<div class="archive-head">
     <div class="search">${icon('search',18)}<input id="query" type="search" autocomplete="off" placeholder="기록명, 연도, 기관 검색" aria-label="사료 검색"></div>
@@ -215,7 +218,7 @@ function sourceRow(s:Source) {
   return `<details class="source-row"><summary><span class="year">${s.year}</span>
     <span class="ref-name"><b>${escape(s.title)}</b><small>${escape(s.publisher)}</small></span>${icon('down',17)}</summary>
     <div class="source-body"><p>${escape(s.summary)}</p><p class="fineprint">${escape(s.access)}<br>${escape(s.rights)}</p><div class="row">
-    ${photo>=0?`<button class="link-button" data-photo="${photo}">${icon('camera',17)}사진으로 이동</button>`:s.id==='offer16'?`<button class="link-button" data-action="offer">층별 가격 보기</button>`:s.id==='plan75'?`<button class="link-button" data-action="map">도식과 비교</button>`:'<span></span>'}
+    ${photo>=0?`<button class="link-button" data-photo="${photo}">${icon('camera',17)}사진으로 이동</button>`:s.id==='garden'?`<button class="link-button" data-route="garden">꽃밭과 벤치 보기</button>`:s.id==='offer16'?`<button class="link-button" data-action="offer">층별 가격 보기</button>`:s.id==='plan75'?`<button class="link-button" data-action="map">도식과 비교</button>`:'<span></span>'}
     ${external(s.url,'출처 열기','link-button')}</div></div>
   </details>`
 }

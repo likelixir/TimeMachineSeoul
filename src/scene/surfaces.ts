@@ -184,6 +184,23 @@ export class Surfaces {
     if(found)return found
     let m:T.Material
     if(key==='dark') m=new T.MeshBasicMaterial({color:0xffffff})
+    else if(key==='timber'){
+      m=new T.MeshLambertMaterial()
+      m.onBeforeCompile=p=>{
+        p.vertexShader='varying vec2 wood;\n'+p.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          vec3 origin=instanceMatrix[3].xyz;
+          wood=vec2(position.x*3.6,position.y+position.z)+vec2(origin.x,origin.y+origin.z)*41.;
+        `)
+        p.fragmentShader='varying vec2 wood;\n'+p.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          float fibre=wood.y*19.+sin(wood.x*2.56)*.76+sin(wood.x*8.2+wood.y*5.)*.24;
+          float grain=sin(fibre*6.)*.055+sin(fibre+sin(fibre*1.3))*.083;
+          float minified=smoothstep(.008,.057,fwidth(wood.y));
+          diffuseColor.rgb*=1.+(1.-minified)*grain;
+        `)
+      }
+    }
     else if(!(key in scales)) {
       m=key==='satin'&&!lite?new T.MeshStandardMaterial({roughness:.48,metalness:.33}):new T.MeshLambertMaterial()
     }else{

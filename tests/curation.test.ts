@@ -5,10 +5,27 @@ import photos from '../data/photos.json'
 import type {Building} from '../src/types'
 import {StreetVisibility} from '../src/scene/visibility'
 import {local} from '../src/scene/math'
-import {routes} from '../src/records'
+import {cueAt,narration,routeNotes,routes} from '../src/records'
 import {along,lengthOf} from '../src/scene/movement'
 
 describe('사료의 범위와 비교 시점',()=>{
+  it('여섯 코스의 해설이 순서대로 바뀌고 모든 출처를 추적할 수 있다',()=>{
+    expect(routes.flatMap(r=>routeNotes(r.id))).toHaveLength(narration.length)
+    for(const route of routes){
+      const items=routeNotes(route.id)
+      expect(items.length).toBeGreaterThanOrEqual(2)
+      expect(items[0].geometry.at).toBe(0)
+      expect(cueAt(route.id,1)?.id).toEqual(items.at(-1)?.id)
+      for(const [i,c] of items.entries()){
+        expect(c.source_ids.length).toBeGreaterThan(0)
+        for(const id of c.source_ids)expect(bySource.has(id)).toBe(true)
+        if(i)expect(c.geometry.at).toBeGreaterThan(items[i-1].geometry.at)
+        expect(c.geometry.at).toBeLessThan(1)
+        expect(cueAt(route.id,c.geometry.at)).toBe(c)
+        if(i)expect(cueAt(route.id,c.geometry.at-.001)).toBe(items[i-1])
+      }
+    }
+  })
   it('사진의 연대와 원본 출처를 비교 카메라의 연출과 분리한다',()=>{
     expect(viewpoints).toHaveLength(photos.length)
     expect(new Set(photos.map(p=>p.file)).size).toBe(photos.length)

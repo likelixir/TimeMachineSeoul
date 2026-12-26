@@ -26,7 +26,7 @@ for(const s of sources){
   assert(s.rights.trim().length&&s.publisher.trim().length&&s.group.trim().length,s.id)
 }
 const entries=[drawings.site,...drawings.areas,...drawings.buildings,...drawings.facilities,...drawings.roads,
- data('architecture'),...data('interpretations'),...data('routes'),...data('eras'),...photos,...eraPhotos,...data('details'),data('offer'),data('offer').model,data('region')]
+ data('architecture'),...data('interpretations'),...data('routes'),...data('tour'),...data('gardens'),...data('eras'),...photos,...eraPhotos,...data('details'),data('offer'),data('offer').model,data('region')]
 assert.equal(new Set(entries.map(r=>r.id)).size,entries.length,'IDs must be unique across object types')
 for(const e of entries){
   assert(e.id&&e.era&&Object.hasOwn(e,'geometry'),e.id)

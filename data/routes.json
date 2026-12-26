@@ -38,5 +38,13 @@
     "yaw":1.03,"pitch":0.184,"target":"unknown-G2","endYaw":0.18,
     "notes":"17평형 4동의 자리는 미확인입니다. 여기서는 두 규모의 차이를 느낄 수 있도록 긴 동에 17평형을 대응했습니다.",
     "source_ids":["plan75","case06","press99"],"evidence_status":"illustrative","confidence":0.15
+  },
+  {
+    "id":"garden","name":"꽃밭과 벤치","tag":"조경 연출","icon":"garden",
+    "description":"길가의 작은 꽃밭을 따라 나무 벤치까지 천천히 걸어갑니다.",
+    "era":1975,"geometry":{"path":[[-242,-219.19],[-235.5,-219.25],[-228.4,-218.5]]},
+    "speed":1.35,"yaw":1.18,"pitch":-0.183,"target":"unknown-A1","endYaw":0.745,
+    "notes":"손정목은 2~4단지에 꽃밭과 벤치를 조성했다고 회고했습니다. 이 구간의 배치와 꽃의 모양, 의자의 재질은 체험용으로 정했습니다.",
+    "source_ids":["garden"],"evidence_status":"illustrative","confidence":0.08
   }
 ]

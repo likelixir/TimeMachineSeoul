@@ -26,16 +26,25 @@ try{
   const stats=await p.evaluate(()=>({base:window.survey.initial}))
   console.log({...stats.base,breakdown:undefined})
   await p.screenshot({path:dir+'/base.png'})
+  const poses={bench:[-228.4,-218.5,.745,-.225],flower:[-235,-220.14,.72,-.46],seat:[-225,-219,.01,-.25],mallgarden:[-59,-80.3,.56,-.18],grove:[32,-181,.54,-.17],gatebed:[-71.8,-265.5,-2.35,-.135]}
   for(const label of process.argv.slice(4)){
     const moving=label.startsWith('move')
     const number=Number(moving?label.slice(4):label)
     const view=views[label]
-    if(!view&&(!Number.isInteger(number)||number<0||number>4))throw Error('invalid preset')
-    stats[label]=await p.evaluate(({view,number,moving})=>{
+    if(!poses[label]&&!view&&(!Number.isInteger(number)||number<0||number>5))throw Error('invalid preset')
+    stats[label]=await p.evaluate(({view,number,moving,pose})=>{
       const start=performance.now()
+      if(pose){
+        const [x,z,yaw,pitch]=pose
+        const exhibit=window.survey.view
+        exhibit.mode='walk'
+        exhibit.pose={x,z,yaw,pitch}
+        exhibit.draw(false)
+        return {...window.survey.snap('garden'),ms:performance.now()-start}
+      }
       const rs=view?window.survey.camera(...view):window.survey.street(number,moving)
       return {...rs,ms:performance.now()-start}
-    },{view,number,moving})
+    },{view,number,moving,pose:poses[label]})
     await p.screenshot({path:dir+'/'+label+'.png'})
     console.log(label,stats[label].triangles,stats[label].calls,stats[label].ms)
   }

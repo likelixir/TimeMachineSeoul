@@ -258,9 +258,9 @@ test('도보 · WASD, 시점 회전과 벽 충돌, 정지 후 해상도 복귀',
   expect((await settled()).mode).toBe('aerial')
   await checkPage(p)
 })
-test('5개 출발 지점, 자동 걷기 시작과 중지, 생활시설 선택, 조명, 렌더 단계',async({gallery:g})=>{
+test('6개 출발 지점, 자동 걷기 시작과 중지, 생활시설 선택, 조명, 렌더 단계',async({gallery:g})=>{
   const {page:p,click,go,snap,settled}=g
-  for(const id of ['gate','lane','long','center','shops']){
+  for(const id of ['gate','lane','long','center','garden','shops']){
     const r=routes.find(r=>r.id===id)
     const q=await go(id)
     expect(q.blocked).toBe(false)
@@ -313,6 +313,12 @@ test('탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시
   const paused=await settled()
   expect(paused.playing).toBe(false)
   expect(paused.progress).toBeLessThan(1)
+  const guide=p.locator('#guide-caption')
+  await expect(guide).toContainText('쌀값')
+  await guide.click()
+  await expect(p.locator('.tour-notes li')).toHaveCount(2)
+  await expect(p.locator('#modal .reading a')).toHaveCount(4)
+  await click('dialog-close')
   await click('play')
   await p.waitForFunction(()=>window.exhibitQA.snapshot().progress>=1,null,{timeout:40000})
   const end=await settled()
@@ -321,11 +327,13 @@ test('탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시
   expect(end.x).toBeCloseTo(route.geometry.path.at(-1)[0],2)
   expect(end.z).toBeCloseTo(route.geometry.path.at(-1)[1],2)
   await expect(p.locator('.tour-text')).toContainText('도착')
+  await expect(guide).toContainText('35원')
   await click('play')
   await p.waitForFunction(()=>window.exhibitQA.snapshot().playing)
   expect((await snap()).progress).toBeLessThan(.45)
   await click('free')
   await expect(p.locator('.tour')).toBeHidden()
+  await expect(guide).toBeHidden()
   expect((await settled()).route).toBeUndefined()
 })
 test('사진 속 단서 · 초점과 사진 위치, 연출물은 비교 중에만 표시',async({gallery:g})=>{

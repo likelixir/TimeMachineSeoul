@@ -1,8 +1,8 @@
 import {test,expect,describe} from 'vitest'
-import {blocks,routes,plan} from '../src/records'
+import {blocks,routes,plan,gardens} from '../src/records'
 import {Collision,along,lengthOf} from '../src/scene/movement'
 import {makeLandscape} from '../src/scene/landscape'
-import {local,world} from '../src/scene/math'
+import {distanceTo,local,segmentDistance,world} from '../src/scene/math'
 import {housing} from '../src/scene/housing'
 
 const landscape=makeLandscape(), obstacles=landscape.collision
@@ -61,5 +61,29 @@ test('모든 소매점 마당의 좌우 진열대에 들어가지 못한다',()=
       const [x,z]=world(b.geometry,u,b.geometry.depth/2+.57)
       expect(obstacles.blocked(x,z)).toBe(true)
     }
+  }
+})
+
+test('체험용 화단과 의자가 보도·주거동·전봇대·탐방로를 침범하지 않는다',()=>{
+  for(const g of gardens){
+    const f=g.geometry
+    expect(g.evidence_status).toEqual('illustrative')
+    expect(obstacles.blocked(f.x,f.z)).toBe(true)
+    let minimum=Infinity
+    const check=(gap:number)=>{minimum=Math.min(gap,minimum)}
+    // Include the ends and the extra strip of paving at the front of a seat.
+    const n=Math.ceil(f.width/.16)
+    for(let i=0;i<=n;i++)for(const v of [-.64,0,.85]){
+      const [x,z]=world(f,f.width*(i/n-.5),v)
+      for(const b of blocks)check(distanceTo(b.geometry,x,z)-.62)
+      for(const post of landscape.posts)check(Math.hypot(post.x-x,post.z-z)-post.r-.12)
+      for(const {geometry:{path}} of routes)
+        path.slice(1).forEach((p,j)=>check(segmentDistance(x,z,path[j],p)-.77))
+      for(const {geometry:{points,width}} of plan.roads){
+        const pavement=width>12?2.78:width>4.8?1.72:0
+        points.slice(1).forEach((p,j)=>check(segmentDistance(x,z,points[j],p)-width/2-pavement))
+      }
+    }
+    expect(minimum,g.id).toBeGreaterThan(0)
   }
 })

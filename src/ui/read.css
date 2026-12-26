@@ -64,7 +64,7 @@ button.link-row{display:flex;align-items:center;gap:10px;width:100%;justify-cont
 .reading h3{font-size:15px}
 .reading>a,.source-row summary{display:flex;gap:12px;align-items:center;color:var(--ink);padding:13px 0;font-size:14px;border-top:1px solid var(--line)}
 .reading>a:hover,.source-row summary:hover{color:var(--rust);text-decoration:none}
-.reading .icon,.source-row summary .icon{margin-left:auto;color:#74796e}
+.reading>a>.icon,.source-row summary .icon{margin-left:auto;color:#74796e}
 .year{display:inline-block;font:700 16px/1.5 var(--latin);letter-spacing:0;color:var(--rust);font-variant-numeric:tabular-nums;flex:none}
 .ref-name{display:block;line-height:1.45;overflow-wrap:anywhere}
 .ref-name b{font-weight:700}
@@ -219,3 +219,9 @@ button.magnify{position:relative;display:block;width:100%;overflow:hidden;border
 #modal .zoom-mark img{height:auto;min-height:0;max-height:none}
 .zoom-clue{margin:10px 0 0;font-size:14px;line-height:1.55}
 .zoom-clue b{color:var(--rust)}
+
+.tour-notes{list-style:none;padding:0;margin:0 0 20px}
+.tour-notes li{padding:12px 14px;border-left:3px solid #dad5c8}
+.tour-notes li.current{border-color:var(--rust);background:#f5eee4}
+.tour-notes strong{margin-right:9px;font-size:14px}
+.tour-notes li p{font-size:14px;margin:6px 0 0}

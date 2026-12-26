@@ -1,6 +1,8 @@
 import regionData from '../data/region.json'
 import planData from '../data/plan.json'
 import sourceData from '../data/sources.json'
+import gardenData from '../data/gardens.json'
+import tourData from '../data/tour.json'
 import routesData from '../data/routes.json'
 import architecture from '../data/architecture.json'
 import sightlines from '../data/viewpoints.json'
@@ -11,7 +13,7 @@ import type {Building,Plan,RecordMeta,Source,XY,WalkPose} from './types'
 
 interface Route extends RecordMeta {
   name:string;tag:string;icon:string;description:string;geometry:{path:XY[]}
-  pitch:number;yaw:number;endYaw:number;target:string
+  pitch:number;yaw:number;endYaw:number;target:string;speed?:number
 }
 export const plan=planData as unknown as Plan & {
   inventory:typeof planData.inventory
@@ -19,7 +21,16 @@ export const plan=planData as unknown as Plan & {
   areas: (RecordMeta & {name:string;geometry:{points:XY[]};kind:'school'|'district'})[]
 }
 export const region=regionData
+export const gardens=gardenData
 export const routes=routesData as Route[]
+export const narration=tourData as (RecordMeta&{title:string;geometry:{route:string;at:number}})[]
+export const routeNotes=(id:string)=>narration.filter(e=>e.geometry.route===id)
+export function cueAt(id:string,progress:number){
+  for(let i=narration.length-1;i>=0;i--){
+    const cue=narration[i]
+    if(cue.geometry.route===id&&progress>=cue.geometry.at)return cue
+  }
+}
 export const viewpoints=sightlines
 export const details=clueData
 export type Detail=typeof details[number]

@@ -1,14 +1,14 @@
 import './ui/style.css'
 import type {Museum,FrameInfo} from './scene/controller'
 import type {Quality,Building,XY} from './types'
-import {routes,viewpoints,details,offer,byId,plan,label,region,type Route} from './records'
+import {cueAt,routeNotes,routes,viewpoints,details,offer,byId,plan,label,region,type Route} from './records'
 import {lengthOf} from './scene/movement'
-import {el,icon,iconButton} from './ui/icons'
+import {el,escape,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
 import {priceDifference,projectFloor} from './ui/prices'
 import {mapMarkup,mapSelection,PlanViewer,updateMap,regionalInfo} from './ui/plan'
-import {titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
+import {badge,reading,titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
   timeContent,showClue,offerContent,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
 
 const root=el('#museum')
@@ -16,7 +16,7 @@ root.innerHTML=shell()
 const ui={
   viewer:el('#viewer'),canvas:el<HTMLCanvasElement>('#city'),
   aside:el('#panel'),content:el('#panel-body'),back:el('#panel-back'),title:el('#panel-title'),
-  tour:el('.tour'),courses:el('.course-menu'),info:el('#keys'),needle:el('#needle'),
+  guide:el('#guide-caption'),tour:el('.tour'),courses:el('.course-menu'),info:el('#keys'),needle:el('#needle'),
   settings:el('#settings'),modal:el<HTMLDialogElement>('#modal'),toast:el('#toast'),
   mini:el('.miniature'),stick:el('.joystick'),knob:el('.joystick i'),
   floorBand:el('#floor-band'),loading:el('#loading')
@@ -118,6 +118,13 @@ function redraw(info?:FrameInfo){
     if(panel==='map')updateMap(el('.map-content'),f,position)
     ui.needle.setAttribute('transform',`rotate(${-f.yaw*180/Math.PI} 26 26)`)
     if(!ui.tour.hidden){
+      const cue=f.route&&(f.playing||f.progress>0)?cueAt(f.route,f.progress):undefined
+      ui.guide.hidden=!cue
+      if(cue&&ui.guide.dataset.cue!==cue.id){
+        ui.guide.dataset.cue=cue.id
+        el('strong',ui.guide).textContent=cue.era+' · '+cue.title
+        el('span',ui.guide).textContent=cue.notes
+      }
       const current=ui.tour.querySelector<HTMLElement>('.track i')
       if(current)current.style.width=(100*f.progress)+'%'
     }
@@ -126,7 +133,7 @@ function redraw(info?:FrameInfo){
 function setTour(){
   const r=scene?.route
   ui.tour.hidden=!r||!!panel
-  if(!r||panel)return
+  if(!r||panel){ui.guide.hidden=true;return}
   const running=scene!.autoplay,ended=scene!.progress>=1
   ui.tour.innerHTML=`<div class="tour-head">
     ${iconButton('play',running?'pause':ended?'reset':'play',running?'자동 걷기 정지':ended?'처음부터 자동 걷기':'자동 걷기 시작',18,'play')}
@@ -315,6 +322,12 @@ function tourNote(r:Route){
     <p class="fineprint">모형에서 잰 거리 약 ${Math.round(lengthOf(r.geometry.path))}m · 경로는 체험용 연출입니다.</p>
     <button data-bid="${r.target}" class="link-row">${icon(r.icon,18)}<span>${label(byId.get(r.target)!)} 기록</span>${icon('right',16)}</button>`
   if(r.id==='shops')body+=' <button data-action="life" class="link-row">쌀값과 연탄값 살펴보기</button>'
+  const transcript=routeNotes(r.id)
+  const active=cueAt(r.id,scene?.progress??0)
+  body+=`<h3>길 위의 해설</h3><ol class="tour-notes">${transcript.map(c=>`<li class="${c.id===active?.id?'current':''}">
+    <strong>${c.era} · ${escape(c.title)}</strong>${badge(c.evidence_status)}
+    <p>${escape(c.notes)}</p></li>`).join('')}</ol>`
+  body+=reading([...r.source_ids,...transcript.flatMap(c=>c.source_ids)],'이 코스에서 읽은 사료')
   dialog(r.name,body+'</article>')
 }
 function toggleClean(){

@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {Building,Quality,XY} from '../types'
 import {blocks,byId,plan,type Viewpoint} from '../records'
 import {photographicObject} from './photo-objects'
+import {flowerBeds} from './gardens'
 import {makeLandscape} from './landscape'
 import {createVegetation} from './vegetation'
 import {apron,ground,roadParts} from './streets'
@@ -50,6 +51,7 @@ export class District {
   renderer:T.WebGLRenderer
   light!:Daylight
   field!:GroundAtlas
+  blooms=flowerBeds()
   veg:ReturnType<typeof createVegetation>
   housing!:HousingLOD
   stores!:ReturnType<typeof shops>
@@ -94,7 +96,7 @@ export class District {
     }
     this.backdrop.renderOrder=5
     this.backdrop.position.y=-.13
-    scene.add(this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
+    scene.add(this.blooms.mesh,this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
     // Bin long utility circuits locally. A whole road must not force every
     // insulator and every metre of wire into the close geometry pass.
     const sectors=new Map<string,{x:number;z:number;parts:Part[];r:number}>()
@@ -252,6 +254,7 @@ export class District {
     const visibility=motion&&walking?this.visibility.set(x,z):undefined
     this.housing.update(camera,hidden,motion,light.dusk,visibility)
     this.veg.update(camera,motion,light.dusk,q,visibility)
+    this.blooms.update(camera,motion)
     if(this.region)this.veg.group.visible=!regional
     this.stores.update(camera,motion)
     scene.environment=shadows&&!cheap?surfaces.env.get(light.dusk?'dusk':'day')!:null

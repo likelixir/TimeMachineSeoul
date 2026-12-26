@@ -45,6 +45,7 @@ export function shell(){
         <button data-action="dusk" aria-label="해질녘" aria-pressed="false">${icon('dusk',19)}<span>해질녘</span></button>
       </div>
       <div class="tour" hidden></div>
+      <button id="guide-caption" data-action="tour-info" hidden aria-live="polite" aria-atomic="true"><strong></strong><span></span>${icon('book',17)}</button>
       <div id="loading" role="status"><i></i><span>조감도 미리보기 · 3D 준비 중</span></div>
       <div id="offline" hidden></div>
       <button class="miniature" data-action="map" aria-label="배치도 비교 열기">
