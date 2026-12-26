@@ -13,11 +13,14 @@ export function tint(value:string) {
 }
 
 /** Metric, non-normalized UVs for instanced boxes. Texture rotation follows each local face. */
-function metricUV(material:T.Material, scale:number, surface:Surface) {
+function metricUV(material:T.Material, scale:number, surface:Surface, transport:T.Texture) {
   material.customProgramCacheKey=()=>`metric-${scale}-${surface}`
   material.onBeforeCompile=(program)=>{
     program.vertexShader='varying vec3 vSite;\nvarying vec2 vLocal;\n'+program.vertexShader
     program.fragmentShader='varying vec3 vSite;\nvarying vec2 vLocal;\n'+program.fragmentShader
+    program.uniforms.courtyard={value:transport}
+    program.vertexShader='attribute float bakeSlot;\nvarying vec3 vTile;\n'+program.vertexShader
+    program.fragmentShader='uniform sampler2D courtyard;\nvarying vec3 vTile;\n'+program.fragmentShader
     const isGlass=surface==='glass'
     const soil=surface==='earth'||surface==='asphalt'
     const panel=surface==='plaster'||surface==='cement'
@@ -36,9 +39,24 @@ function metricUV(material:T.Material, scale:number, surface:Surface) {
       diffuseColor.rgb*=baseFalloff;
     `:''
     program.fragmentShader=program.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n'+finish)
+    if(panel||isGlass)program.fragmentShader=program.fragmentShader.replace('#include <aomap_fragment>', `
+      #include <aomap_fragment>
+      if(vTile.z>-.5) {
+        // Cycles neutral-sky occlusion and one indirect diffuse pass. They
+        // replace part of the ambient term, never add a second direct light.
+        vec2 baked=texture2D(courtyard,vTile.xy).rg;
+        float sky=.24+.76*smoothstep(.0,1.,baked.r);
+        vec3 bounce=vec3(1.04,.96,.85)*min(.22,baked.g*.72);
+        reflectedLight.indirectDiffuse*=min(vec3(1.02),vec3(sky)+bounce);
+        reflectedLight.indirectSpecular*=.5+.5*sky;
+      }
+    `)
     program.vertexShader=program.vertexShader.replace('#include <uv_vertex>',`
     #include <uv_vertex>
     #ifdef USE_INSTANCING
+    float f=normal.z>.7?0.:(normal.x>.7?1.:(normal.z<-.7?2.:(normal.x<-.7?3.:(normal.y>.7?4.:5.))));
+    float index=max(0.,bakeSlot)*6.+f;
+    vTile=vec3((vec2(mod(index,84.),floor(index/84.))+.138+uv*.724)/84.,bakeSlot);
     vSite=(instanceMatrix*vec4(position,1.)).xyz;vLocal=uv;
     vec3 sizeM=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
     vec2 sizeUV=abs(normal.y)>.55?sizeM.xz:(abs(normal.x)>.55?sizeM.zy:sizeM.xy);
@@ -77,7 +95,7 @@ export class Surfaces {
   async load() {
     const loader=new T.TextureLoader()
     const names=Object.keys(scales).flatMap(k=>[k,k+'-orm',k+'-n'])
-    await Promise.all([...names,'day','dusk'].map(async name=>{
+    await Promise.all([...names,'day','dusk','facade-south','facade-north','facade-west','facade-tiles'].map(async name=>{
       const t=await loader.loadAsync(root+name+'.webp')
       if(!name.endsWith('-n')&&!name.endsWith('-orm')) t.colorSpace=T.SRGBColorSpace
       if(name==='day'||name==='dusk') t.mapping=T.EquirectangularReflectionMapping
@@ -88,6 +106,10 @@ export class Surfaces {
       t.name=name
       this.textures.set(name,t)
     }))
+    const courtyard=await loader.loadAsync(root+'courtyard.webp')
+    courtyard.generateMipmaps=false
+    courtyard.minFilter=T.LinearFilter
+    this.textures.set('courtyard',courtyard)
     await Promise.all(['day','dusk'].map(async name=>{
       const h=await new HDRLoader().loadAsync(root+name+'.hdr')
       h.mapping=T.EquirectangularReflectionMapping
@@ -114,7 +136,7 @@ export class Surfaces {
           envMapIntensity:key==='glass'?2.55:.25
         })
       }
-      metricUV(m,scales[key as keyof typeof scales],key)
+      metricUV(m,scales[key as keyof typeof scales],key,this.textures.get('courtyard')!)
     }
     m.name=id
     this.materials.set(id,m)
@@ -138,11 +160,20 @@ export function batches(parts:Part[],surfaces:Surfaces,cheap=false) {
   const m=new T.Matrix4(), v=new T.Vector3()
   for(const items of buckets.values()){
     const [surface,,,,,,,,,shape]=items[0]
-    const mesh=new T.InstancedMesh(surfaces.shapes[shape],surfaces.get(surface,cheap),items.length)
+    let geo=surfaces.shapes[shape]
+    if(surface in scales) {
+      geo=geo.clone()
+      geo.userData.own=true
+      const slots=Float32Array.from(items,p=>p[10]??-1)
+      geo.setAttribute('bakeSlot',new T.InstancedBufferAttribute(slots,1))
+    }
+    const mesh=new T.InstancedMesh(geo,surfaces.get(surface,cheap),items.length)
     mesh.name=surface+' '+shape
     for(let i=0;i<items.length;i++){
       const [,color,x,y,z,w,h,d,a]=items[i]
-      mesh.setMatrixAt(i,m.makeRotationY(-a).scale(v.set(w,h,d)).setPosition(x,y,z))
+      m.makeRotationY(-a)
+      if(items[i][11])m.multiply(new T.Matrix4().makeRotationZ(items[i][11]!))
+      mesh.setMatrixAt(i,m.scale(v.set(w,h,d)).setPosition(x,y,z))
       mesh.setColorAt(i,tint(color))
     }
     mesh.castShadow=surface!=='dark'&&surface!=='asphalt'&&surface!=='earth'&&surface!=='trim'
@@ -154,6 +185,6 @@ export function batches(parts:Part[],surfaces:Surfaces,cheap=false) {
 }
 
 export function releaseInstances(g:T.Object3D){
-  g.traverse(obj=>{if(obj instanceof T.InstancedMesh)obj.dispose()})
+  g.traverse(obj=>{if(obj instanceof T.InstancedMesh){obj.dispose();if(obj.geometry.userData.own)obj.geometry.dispose()}})
   g.removeFromParent()
 }

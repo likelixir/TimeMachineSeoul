@@ -24,3 +24,9 @@
 - 01·02의 Three.js와 같은 시선 Cycles 렌더 확인. 동선과 식재 개선. `node scripts/slice.mjs 02 agx front rear`, `../ts3d/photo/lts/bin/python scripts/render_reference.py -- 960 10 docs/iterations/02/cycles.png` 성공.
 - 5개 사진과 출처 파일 기록. `node scripts/plan-transform.mjs`의 71개 윤곽, 7개 묶음, 9개 시설과 중심선 검산 성공. 개별 동 번호를 확정하지 않았다.
 - 다음은 건물의 반복 부재용 Cycles 음영 계산과 낮은 단계의 모델, 체험 소품을 검증한다.
+
+## 01:37 골목 원형 03
+
+- `node scripts/export.mjs`, `../ts3d/photo/lts/bin/python scripts/bake.py`, `../ts3d/.venv/bin/python scripts/pack_bake.py` 성공. 샘플을 내보내고 중립광 두 채널을 계산해 앱용 WebP로 압축했다.
+- `node scripts/slice.mjs 03 flat front rear`와 Cycles 기준 렌더, `node scripts/plan-transform.mjs --self-test` 통과. 경로 단절 검사를 추가해 12개 잘못된 입력을 모두 검출한다.
+- 다음은 전체 생성에 앞선 네 번째 골목 검토와 원거리 입면 렌더 비용 비교.

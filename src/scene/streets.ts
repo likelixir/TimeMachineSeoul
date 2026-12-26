@@ -88,11 +88,11 @@ export function planting(b:Building,open:(x:number,z:number,margin:number)=>bool
       }
     }
     for(let j=0;j<Math.round(f.width*.8);j++){
-      const x=(rng()-.5)*f.width,z=z0+rng()*2.6
+      const x=(rng()-.5)*f.width,z=z0+rng()*3.4
       for(let k=0;k<5+rng()*4;k++){
         const u=x+rng()*.94-.47
         if(nearDoor(u))continue
-        plant(u,s*(z+rng()*.92-.46),'grass',.065+rng()**1.4*.212)
+        plant(u,s*(z+rng()*.92-.46),'grass',.121+rng()**1.3*.267)
       }
     }
   }

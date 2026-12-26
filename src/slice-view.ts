@@ -21,11 +21,21 @@ async function run(){
   await Promise.all([surfaces.ready,veg.ready])
   const light=new Daylight(scene,renderer,surfaces)
   light.focus(-211,-216,40,q)
-  scene.add(batches(parts,surfaces),veg.group,softContact(pair))
+  const block=batches(parts,surfaces)
+  const measured=block.children.flatMap(o=>{
+    const uv=(o as T.InstancedMesh).geometry.getAttribute('bakeSlot')
+    return uv?[{uv,saved:uv.array.slice()}]:[]
+  })
+  scene.add(block,veg.group,softContact(pair))
   const gl=renderer.getContext()
   function render(preset='base'){
     if(preset==='agx')renderer.toneMapping=T.AgXToneMapping
-    if(preset==='dusk')light.set(true)
+    if(preset==='dusk'){light.set(true);light.focus(-211,-216,40,q)}
+    for(const {uv,saved} of measured){
+      if(preset==='flat')uv.array.fill(-1)
+      else uv.array.set(saved)
+      uv.needsUpdate=true
+    }
     if(preset==='front'){
       camera.position.set(-221,1.6,-209)
       camera.rotation.set(.25,-.44,0,'YXZ')

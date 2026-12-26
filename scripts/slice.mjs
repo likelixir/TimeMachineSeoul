@@ -15,7 +15,7 @@ try{
   console.log('base',stats)
   await p.screenshot({path:dir+'/street.png',timeout:30000})
   for(const preset of process.argv.slice(3)){
-    if(!['agx','front','rear','dusk'].includes(preset))throw Error('invalid preset')
+    if(!['agx','front','rear','dusk','flat'].includes(preset))throw Error('invalid preset')
     stats[preset]=await p.evaluate(v=>window.slice.render(v),preset)
     await p.screenshot({path:dir+'/'+preset+'.png'})
   }

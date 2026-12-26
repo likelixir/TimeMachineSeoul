@@ -15,6 +15,10 @@ samples=int(ARG[1]) if len(ARG)>1 else 12
 file=HERE/(ARG[2] if len(ARG)>2 else '.work/cycles.png')
 src=HERE/(ARG[3] if len(ARG)>3 else '.work/slice.json')
 data=json.loads(src.read_text())
+facades=len(ARG)>4 and ARG[4]=='facades'
+if facades:
+    data['parts']=json.loads((HERE/'.work/module.json').read_text())+[data['parts'][0]]
+    data['plants']=[]
 assets=HERE/'public'/'assets'/'pbr'
 scales={'plaster':3.6,'cement':3.2,'asphalt':5.5,'earth':5.8,'steel':1.5,'glass':2.2,'brick':1.6}
 start=time.time()
@@ -107,11 +111,13 @@ def material(key):
 def mesh(key,rows):
     verts=[]; faces=[]; uvs=[]; colors=[]
     for item in rows:
-        _,col,x,y,z,w,h,d,a,shape=item
+        _,col,x,y,z,w,h,d,a,shape=item[:10]
         scale=scales.get(key,1.)
         c=math.cos(a);s=math.sin(a)
         offset=len(verts)
         def put(u,v,r):
+            if len(item)>11 and item[11]:
+                t=item[11];u,r=u*math.cos(t)-r*math.sin(t),u*math.sin(t)+r*math.cos(t)
             verts.append((x+c*u+s*v,-z-s*u+c*v,y+r))
         if shape=='tube':
             for k in range(10):
@@ -172,6 +178,28 @@ eye.rotation_euler=Vector((math.sin(a)*math.cos(b),math.cos(a)*math.cos(b),math.
 scene.collection.objects.link(eye)
 scene.camera=eye
 print('Scene setup',time.time()-start,'seconds')
+if facades:
+    # Elevation patches generated from the same relief model as the near tier.
+    # Capture one central pair (2 of 8 bays) for proportional reuse across spans.
+    cam.type='ORTHO'
+    cam.sensor_fit='VERTICAL'
+    scene.render.resolution_y=W
+    for tag,width,height,xyz,look in [
+        ('south',11.9,14.4,(-206,172,7.2),(0,1,0)),
+        ('north',11.9,14.4,(-206,292,7.2),(0,-1,0)),
+        ('west',8.016,14.4,(-257,232.27,7.2),(1,0,0)),
+        ('tiles',11.9,9,(-206,232.27,67),(0,0,-1))]:
+        # Center on a full repeating pair: two mirrored bays straddling one stair.
+        eye.location=xyz
+        if tag!='west':eye.location.x+=5.95
+        eye.rotation_euler=Vector(look).to_track_quat('-Z','Y').to_euler()
+        if tag=='tiles':eye.rotation_euler=(0,0,0)
+        cam.ortho_scale=height
+        scene.render.resolution_x=round(W*width/height)
+        scene.render.filepath=str(HERE/'.work'/('facade-'+tag+'.png'))
+        bpy.ops.render.render(write_still=True)
+    print('Rendered LOD faces',time.time()-start)
+    sys.exit(0)
 bpy.ops.render.render(write_still=True)
 stats=dict(engine='Blender '+bpy.app.version_string+' Cycles CPU',width=W,height=scene.render.resolution_y,samples=samples,elapsedSeconds=round(time.time()-start,3),pose=pose,fov=data['fov'],eye=data['eye'],parts=len(data['parts']),plants=len(data['plants']))
 file.with_suffix('.json').write_text(json.dumps(stats,indent=2)+'\n')

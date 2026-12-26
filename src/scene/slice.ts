@@ -1,6 +1,7 @@
 import type {Building,Plant,WalkPose} from '../types'
 import {apron,planting,roadParts,pilotLane,ground} from './streets'
 import type {Part} from './parts'
+import {powerLines,railing} from './utilities'
 import {housing} from './housing'
 
 /** Two unnumbered silhouettes for the pilot. No allocation of residents per unit. */
@@ -11,7 +12,8 @@ export const pair:Building[]=[-232,-200].map((z,i)=>({
 }))
 export const pose:WalkPose={x:-237,z:-215,yaw:1.22,pitch:.19}
 export function sample(){
-  const parts:Part[]=[...ground(),...roadParts(pilotLane([-269,-216],[-130,-216]))]
+  const lane=pilotLane([-270,-216],[-70,-216])
+  const parts:Part[]=[...ground(),...roadParts(lane),...powerLines(lane).parts,...railing(pair[0].geometry).parts]
   const plants:Plant[]=[]
   for(const b of pair){
     parts.push(...housing(b),...apron(b))

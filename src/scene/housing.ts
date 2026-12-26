@@ -10,7 +10,17 @@ const paints=['#fff5e1','#f9f4e7','#f5eede','#f0e8d8','#fff9e9','#f8efde']
 const panes=['#384753','#516061','#41515b','#283844','#5a635f','#47545d','#506269','#4b555c']
 export const modules=(b:Building)=>clamp(Math.round(b.geometry.width/(b.type===17?design.bay17:design.bay15)/2)*2,4,18)
 export function housing(b:Building,detail=true) {
-  const rng=random(seedOf(b.id)), parts:Part[]=[], add=builder(parts,b.geometry)
+  const rng=random(seedOf(b.id)), parts:Part[]=[], write=builder(parts,b.geometry)
+  // Baked surfaces have stable tile offsets in the eight-bay pilot. Longer blocks
+  // reuse interior pairs, keeping the two end treatments at the outside.
+  let cell=0
+  const add:Add=(...args)=>{
+    const initial=parts.length
+    write(...args)
+    const [key,,,,,,,,shape]=args
+    if(detail && parts.length>initial && (!shape||shape==='box') &&
+      (key==='plaster'||key==='glass'||key==='cement')) parts[initial][10]=cell++
+  }
   const {width:w,depth:d}=b.geometry
   const {storey:h,base,floors,parapet,balcony:bal}=design
   const color=paints[Math.floor(rng()*paints.length)]
@@ -48,12 +58,15 @@ export function housing(b:Building,detail=true) {
 
   for(let j=0;j<floors;j++){
     const fy=base+j*h
+    cell=32+176*j
     // Continuous lintels and spandrels outside the recessed rear window panels.
     if(detail){
       add('plaster',color,0,fy+.415,back+.1,w-.34,.83,.23)
       add('plaster',color,0,fy+(h+2.03)/2,back+.1,w-.34,h-2.03,.23)
     }
     for(let i=0;i<n;i++){
+      const bay=i===0?0:i===n-1?7:1+(i-1)%6
+      cell=36+j*176+bay*21
       const dir=i%2===0?1:-1, center=(i-(n-1)/2)*span
       const large=span*.565, narrow=span-large
       const gx=center-dir*narrow*.5, sx=center+dir*large*.5
@@ -95,6 +108,7 @@ export function housing(b:Building,detail=true) {
   }
 
   for(let k=0;k<n;k+=2) {
+    cell=912+40*(k===0?0:k===n-2?3:1+(k/2-1)%2)
     const x=(k+1-n/2)*span
     add('plaster',color,x,roof/2,back-.136,1.83,roof,.57)
     for(const side of [-1,1]){
@@ -120,6 +134,7 @@ export function housing(b:Building,detail=true) {
       stack(add,u,roof,back+.81,.65,detail)
     }
   }
+  cell=1072
   add('cement','#efe8d7',0,roof-.047,faceCenter,w+.19,.205,depth+1.34)
   add('cement','#b4b1aa',0,roof+.064,faceCenter,w-.16,.08,depth+1.02)
   for(const s of [-1,1]){
