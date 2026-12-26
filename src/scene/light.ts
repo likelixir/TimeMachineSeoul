@@ -23,10 +23,24 @@ export class Daylight {
   dir=new T.Vector3()
   constructor(scene:T.Scene,renderer:T.WebGLRenderer,surfaces:Surfaces){
     this.scene=scene;this.renderer=renderer;this.surfaces=surfaces
+    // Fade the bottom of the panorama into the same aerial perspective as the site.
+    // The panorama itself has no survey coordinates.
+    const haze={value:new T.Color()}
+    this.sky.material.onBeforeCompile=shader=>{
+      shader.uniforms.haze=haze
+      shader.vertexShader='varying float elevation;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nelevation=position.y/1450.0;')
+      shader.fragmentShader='varying float elevation;\nuniform vec3 haze;\n'+shader.fragmentShader.replace('#include <map_fragment>',
+        `#include <map_fragment>
+        float aerial=smoothstep(1.7,52.0,cameraPosition.y);
+        float mist=1.-smoothstep(-.016, .081, elevation);
+        diffuseColor.rgb=mix(diffuseColor.rgb,haze,mist*(.22+.78*aerial));`)
+    }
     this.sky.renderOrder=100
     this.sky.frustumCulled=false
     this.sky.onBeforeRender=(_r,_s,camera)=>{
-      this.sky.matrixWorld.copy(new T.Matrix4().setPosition(camera.position))
+      this.sky.matrixWorld.identity().setPosition(camera.position)
+      if(scene.fog)haze.value.copy(scene.fog.color)
     }
     scene.add(this.hemi,this.sun,this.sun.target,this.sky)
     this.sun.castShadow=true
@@ -43,7 +57,7 @@ export class Daylight {
     this.scene.environment=this.surfaces.env.get(name)!
     this.scene.environmentIntensity=dusk?.58:.62
     this.scene.backgroundIntensity=1.0
-    this.scene.fog=new T.FogExp2(dusk?0xeac0a4:0xdddcd1,.00235)
+    this.scene.fog=new T.Fog(dusk?0xeac0a4:0xc7d0cb,18,635)
     this.sun.color.set(dusk?'#ffb574':'#fff0d6')
     this.sun.intensity=dusk?3.2:4.05
     this.hemi.color.set(dusk?'#e6e7ff':'#c2d5ee')

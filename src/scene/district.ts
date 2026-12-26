@@ -63,7 +63,7 @@ export class District {
     this.quality=quality;this.software=software
     this.renderer=renderer
     this.surfaces=new Surfaces(quality)
-    this.veg=createVegetation(this.landscape.plants,quality)
+    this.veg=createVegetation(this.landscape.plants,quality,blocks)
   }
   async init(){
     await Promise.all([this.surfaces.ready,this.veg.ready])
@@ -154,7 +154,7 @@ export class District {
         scene.add(this.roadGroup)
         changed=true
       }
-      if(!this.ground){this.ground=batches(ground(),surfaces,cheap);scene.add(this.ground)}
+      if(!this.ground){this.ground=batches(ground(true),surfaces,cheap);scene.add(this.ground)}
       if(changed||!this.prevShadows){
         light.focus(cx,cz,ultra?56:48,q)
       }
@@ -167,10 +167,15 @@ export class District {
     this.highlight.visible=!!this.selected&&y>9
     for(const it of this.fixtures)it.mesh.visible=y<70&&Math.hypot(it.x-x,it.z-z)<it.r+(motion?58:113)
     this.housing.update(camera,hidden,motion,light.dusk)
-    this.veg.update(camera,motion||y>85,light.dusk)
+    this.veg.update(camera,motion,light.dusk,q)
     this.stores.update(camera,motion)
     scene.environment=shadows&&!cheap?surfaces.env.get(light.dusk?'dusk':'day')!:null
-    if(scene.fog instanceof T.FogExp2)scene.fog.density=walking?.00225:.00265
+    if(scene.fog instanceof T.Fog){
+      // A slant distance includes the flight height. Avoid fogging out the
+      // entire estate when looking vertically down from a high survey view.
+      scene.fog.near=walking?10:Math.max(28,y*.82)
+      scene.fog.far=walking?515:Math.max(869,y*.86+760)
+    }
     renderer.render(scene,camera)
   }
 }

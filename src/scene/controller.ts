@@ -7,7 +7,7 @@ import {along,eyeHeight,lengthOf} from './movement'
 import {clamp} from './math'
 
 interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number}
-const reset=(small=false):Orbit=>({x:-27,z:-85,yaw:.61,tilt:small?.32:.244,distance:small?342:312})
+const reset=(small=false):Orbit=>({x:small?-36:-69,z:small?-80:-90,yaw:.645,tilt:small?.296:.285,distance:small?280:187})
 export interface FrameInfo {
   x:number;z:number;y:number;yaw:number;pitch:number
   mode:Mode;quality:Quality;dusk:boolean;moving:boolean;calls:number;triangles:number

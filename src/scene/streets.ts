@@ -3,9 +3,13 @@ import {builder,type Part} from './parts'
 import {modules} from './housing'
 import {deg,random,seedOf,world} from './math'
 
-export function ground(){
+export function ground(tiled=false){
   const parts:Part[]=[]
-  builder(parts)('earth','#dedac5',0,-.105,0,2800,.21,2800)
+  const add=builder(parts)
+  if(tiled){
+    for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++)
+      add('earth','#dedac5',x*122,-.105,z*122,122.001,.21,122.001)
+  }else add('earth','#dedac5',0,-.105,0,2800,.21,2800)
   return parts
 }
 

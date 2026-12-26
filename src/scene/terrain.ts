@@ -71,6 +71,16 @@ export class GroundAtlas {
       grad.addColorStop(1,'rgba(152,130,84,0)')
       ctx.fillStyle=grad;ctx.fillRect(x-r,z-r,2*r,2*r)
     }
+    // Peripheral tone fields mark the edge of this reconstruction. They are
+    // neither surveyed lots nor an assertion of a particular land use.
+    for(let i=0;i<750;i++){
+      const x=(rng()-.5)*span+offset[0],z=(rng()-.5)*span+offset[1]
+      if(Math.abs(x)<312&&Math.abs(z)<330)continue
+      const w=9+rng()*75,h=9+rng()*45
+      ctx.fillStyle=['#50704232','#78744340','#9482574d','#6c7c4840','#d2bc9744'][Math.floor(5*rng())]
+      ctx.save();ctx.translate(x,z);ctx.rotate(x>110?-.21:-.027)
+      ctx.fillRect(-w*.5,-h*.5,w,h);ctx.restore()
+    }
     for(const b of blocks){
       const f=b.geometry
       ctx.save();ctx.translate(f.x,f.z);ctx.rotate(f.angle*deg)
@@ -141,7 +151,7 @@ export class GroundAtlas {
     for(const b of this.blocks){
       if(skip.has(b.id))continue
       path(ctx,shadowOf(b,dir),true)
-      ctx.fillStyle=dusk?'rgba(33,37,57,.44)':'rgba(32,43,54,.51)'
+      ctx.fillStyle=dusk?'rgba(33,37,57,.52)':'rgba(32,43,54,.57)'
       ctx.fill()
       path(ctx,corners(b.geometry),true)
       ctx.shadowColor='rgba(36,29,13,.63)'

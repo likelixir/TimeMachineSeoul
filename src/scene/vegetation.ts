@@ -1,11 +1,44 @@
 import * as THREE from 'three'
 import templates from '../../scripts/vegetation-templates.json'
-import type { Plant as GroundPlant, Quality } from '../types'
+import { design, roofY } from './housing'
+import type { Building, Plant as GroundPlant, Quality } from '../types'
 
 export type Plant = GroundPlant & { y?: number }
 const Y = new THREE.Vector3(0, 1, 0)
 const Z = new THREE.Vector3(0, 0, 1)
 const TAU = Math.PI * 2
+const DAY = new THREE.Vector3(.65, .67, .48).normalize()
+const DUSK = new THREE.Vector3(-.82, .31, .50).normalize()
+
+/** Approximate the fraction of a crown below a building's sun silhouette.
+ * Both sun directions are sampled only at construction, never during movement.
+ * Near specimens with real shadow maps do not apply these values. */
+function skyline(blocks: readonly Building[], sun: THREE.Vector3) {
+  const bounds = blocks.map(({ geometry: g, kind }) => {
+    const yaw = g.angle * Math.PI / 180
+    const c = Math.cos(yaw), s = Math.sin(yaw)
+    const height = kind === 'residential' ? roofY + design.parapet : kind === 'mall' ? 7.5 : 3.66
+    const invX = 1 / ((sun.x * c + sun.z * s) || 1e-7)
+    const invZ = 1 / ((sun.z * c - sun.x * s) || 1e-7)
+    const radius = (g.width + g.depth) * .5 + height / sun.y
+    return { x: g.x, z: g.z, w: g.width / 2, d: g.depth / 2, radius, c, s, height, invX, invZ }
+  })
+  return (x: number, y: number, z: number, h: number) => {
+    let obstruction = 0
+    for (const b of bounds) {
+      const dx = x - b.x, dz = z - b.z
+      if (Math.abs(dx) > b.radius || Math.abs(dz) > b.radius) continue
+      const u = dx * b.c + dz * b.s, v = dz * b.c - dx * b.s
+      const t1 = (-b.w - u) * b.invX, t2 = (b.w - u) * b.invX
+      const t3 = (-b.d - v) * b.invZ, t4 = (b.d - v) * b.invZ
+      const start = Math.max(0, Math.min(t1, t2), Math.min(t3, t4))
+      if (Math.min(Math.max(t1, t2), Math.max(t3, t4)) <= start) continue
+      obstruction = Math.max(obstruction, b.height - y - start * sun.y)
+      if (obstruction >= h) return 1
+    }
+    return THREE.MathUtils.smoothstep(obstruction, h * .33, h)
+  }
+}
 
 /** A small shared, indexed mesh for one plant species, reused by every instance. */
 class BotanicalMesh {
@@ -127,21 +160,38 @@ function impostors(canopy: THREE.Texture, shadow: boolean) {
   })
   material.customProgramCacheKey = () => shadow ? 'crown-shadow' : 'crown-far'
   material.onBeforeCompile = shader => {
-    shader.vertexShader = 'attribute vec4 botanicalView;\n' + shader.vertexShader
+    shader.vertexShader = 'attribute vec4 botanicalView;\nvarying vec4 vPlant;\n' + shader.vertexShader
     shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', `
       #include <uv_vertex>
-      vMapUv = (botanicalView.xy + uv * 0.98 + 0.01) * 0.25;
+      // Negative tile IDs mirror a stable subset of the trees on both passes.
+      float orientation = botanicalView.x < 0.0 ? -1.0 : 1.0;
+      vec2 tile = vec2(abs(botanicalView.x) - 1.0, botanicalView.y);
+      vec2 localUV = vec2((uv.x - 0.5) * orientation + 0.5, uv.y);
+      vMapUv = (tile + localUV * 0.98 + 0.01) * 0.25;
+      vPlant = vec4(uv, botanicalView.zw);
     `)
     if (shadow) {
-      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
-        'diffuseColor.a *= texture2D(map, vMapUv, 1.35).a;')
+      shader.fragmentShader = 'varying vec4 vPlant;\n' + shader.fragmentShader
+      // Narrow shadows project onto a few pixels at oblique angles. Recover
+      // silhouette coverage lost to filtering and add a soft contact at the foot.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+        float silhouette = smoothstep(0.025, 0.64, texture2D(map, vMapUv, 0.72).a);
+        vec2 foot = (vPlant.xy - vec2(0.5, vPlant.w)) * vec2(5.6, 8.9);
+        float contact = max(0.0, 1.0 - dot(foot, foot));
+        vec2 crown = (vPlant.xy - vec2(0.5, 0.635)) * vec2(3.25, 3.25);
+        float penumbra = max(0.0, 1.0 - dot(crown, crown));
+        float castWeight = (0.67 * silhouette + 0.33 * penumbra) * vPlant.z;
+        diffuseColor.a *= max(castWeight, contact * contact * 0.81);
+      `)
     } else {
-      // The source was generated with light on the left. Adjust lateral and
-      // back-lighting as the viewpoint changes, without flipping silhouettes.
+      // Counteract the simulated left-side light of the atlas. A directional
+      // gradient and instance tint keep pitch changes close to near-tree values.
       shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>', `
         #include <color_vertex>
         #ifdef USE_INSTANCING_COLOR
-          vColor.rgb *= max(0.47, 0.91 + (uv.x - 0.5) * (0.94 + 1.47 * botanicalView.z) + 0.25 * botanicalView.w);
+          float lateral = 0.65 * orientation + 0.93 * botanicalView.z;
+          float value = 0.83 + (uv.x - 0.5) * lateral + botanicalView.w * 0.14;
+          vColor.rgb *= clamp(value, 0.24, 1.47);
         #endif
       `)
     }
@@ -180,7 +230,7 @@ function random(seed: number) {
  * The world generator supplies coordinates and one stable seed per plant.
  * All camera-dependent work is confined to update(), with no animation loop.
  */
-export function createVegetation(items: Plant[], quality: Quality) {
+export function createVegetation(items: Plant[], quality: Quality, blocks: readonly Building[] = []) {
   const group = new THREE.Group()
   group.name = '식재 · 체험용 연출'
   group.userData = {
@@ -241,6 +291,7 @@ export function createVegetation(items: Plant[], quality: Quality) {
     return mesh
   }
 
+  const dayShade = skyline(blocks, DAY), duskShade = skyline(blocks, DUSK)
   const counts = templates.map(() => 0)
   let shrubs = 0, grasses = 0
   const plants = items.map(item => {
@@ -258,8 +309,20 @@ export function createVegetation(items: Plant[], quality: Quality) {
     const size = kind === 'tree' ? .48 * width : 1.92 * width
     const contact = new THREE.Matrix4().makeScale(size, 1, size).setPosition(x, y + .015, z)
     const sphere = new THREE.Sphere(new THREE.Vector3(x, y + h * .5, z), h * .98)
-    return { kind, species, color, matrix, contact, sphere, h, width, close: false }
+    const coverDay = kind === 'grass' ? 0 : dayShade(x, y, z, h)
+    const coverDusk = kind === 'grass' ? 0 : duskShade(x, y, z, h)
+    const tile = (species + 1) * (rand() < .5 ? -1 : 1)
+    const roll = rand() * TAU, axisX = Math.cos(roll), axisZ = Math.sin(roll)
+    const tone = rand(), lightness = .78 + .35 * rand()
+    const farColor = kind === 'tree' ? new THREE.Color(
+      color.r * (.69 + .41 * tone) * lightness,
+      color.g * (.94 + .10 * tone) * lightness,
+      color.b * (1.07 - .21 * tone) * lightness,
+    ) : color
+    return { kind, species, tile, axisX, axisZ, color, farColor, coverDay, coverDusk,
+      matrix, contact, sphere, h, width, close: false }
   })
+  const treesOnly = plants.filter(p => p.kind === 'tree')
   const speciesBatches = templates.map((template, i) => {
     const [trunk, crown] = trees(template)
     return {
@@ -277,7 +340,7 @@ export function createVegetation(items: Plant[], quality: Quality) {
   }
   const far = atlasBatch(distant, '원경 가로수')
   const shadow = atlasBatch(projected, '수관 투영 그림자')
-  const hedge = batch(groundCover(false), leaves, shrubs, '관목', quality !== 'low')
+  const hedge = batch(groundCover(false), leaves, shrubs, '관목', true)
   const smallHedge = batch(groundCover(false, true), leaves, shrubs, '원경 관목', false)
   const grass = batch(groundCover(true), leaves, grasses, '풀', false)
   const smallGrass = batch(groundCover(true, true), leaves, grasses, '원경 풀', false)
@@ -287,56 +350,81 @@ export function createVegetation(items: Plant[], quality: Quality) {
   const right = new THREE.Vector3(), up = new THREE.Vector3(), face = new THREE.Vector3()
   const scale = new THREE.Vector3(), viewer = new THREE.Vector3(), anchored = new THREE.Vector3()
   const viewCos = [1, Math.cos(37 * Math.PI / 180), Math.cos(74 * Math.PI / 180)]
-  const qualityScale = quality === 'high' ? 1.35 : quality === 'balanced' ? 1 : .62
+  const color = new THREE.Color()
   const push = (mesh: THREE.InstancedMesh, pose: THREE.Matrix4, c?: THREE.Color) => {
     const index = mesh.count++
     mesh.setMatrixAt(index, pose)
     if (c) mesh.setColorAt(index, c)
   }
 
-  const sun = new THREE.Vector3(), shadowRight = new THREE.Vector3(), shadowAxis = new THREE.Vector3()
-  /** moving trades near detail for simpler direct-lit cards and projected shadows. */
-  function update(camera: THREE.Camera, moving = false, dusk = false) {
-    if (dusk) sun.set(-.82, .31, .50)
-    else sun.set(.65, .67, .48)
-    sun.normalize()
+  const shadowRight = new THREE.Vector3(), shadowAxis = new THREE.Vector3()
+  let previousQuality = quality
+  /** Quality switches change the live cutoffs and material settings only. */
+  function update(camera: THREE.Camera, moving = false, dusk = false, currentQuality: Quality = quality) {
+    const high = currentQuality === 'high', low = currentQuality === 'low'
+    const qualityScale = high ? 1.35 : low ? .62 : 1
+    const qualityChange = previousQuality !== currentQuality
+    previousQuality = currentQuality
+    if (qualityChange && canopy.anisotropy !== (high ? 4 : 1)) {
+      canopy.anisotropy = high ? 4 : 1
+      canopy.needsUpdate = true
+    }
+    const sun = dusk ? DUSK : DAY
     shadowRight.set(sun.z, 0, -sun.x).normalize()
     shadowAxis.set(shadowRight.z, 0, -shadowRight.x)
-    distant.color.setRGB(dusk ? .78 : .90, dusk ? .46 : .89, dusk ? .34 : .82)
-    projected.opacity = dusk ? .22 : .34
     camera.updateWorldMatrix(true, false)
     viewer.setFromMatrixPosition(camera.matrixWorld)
+    const raised = viewer.y >= 32
+    const realShadows = !moving && !low && !raised
+    const shrubsEnd = moving ? (low ? 30 : 48) : 174 * qualityScale
+    const grassEnd = moving ? (low ? 4 : 8) : 30 * qualityScale
+    const radius = raised ? (moving ? 515 : 860) : (moving ? 235 : low ? 355 : 530)
+    const farLimit = radius ** 2 + viewer.y ** 2
+    const shadeLimit = (moving ? (low ? 115 : 215) : low ? 285 : high ? 610 : 445) ** 2
+    // Exposed leaves already carry sunlit highlights in the generated texture.
+    // Cooler mids keep the many tiny crown samples from turning yellow at distance.
+    distant.color.setRGB(dusk ? .49 : .51, dusk ? .33 : .62, dusk ? .31 : .90)
+    leaves.color.setRGB(.83, .94, 1.12)
+    projected.opacity = dusk ? .32 : .44
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
     for (const mesh of batches) {
       mesh.count = 0
-      mesh.castShadow = !moving && casters.has(mesh)
-      mesh.receiveShadow = !moving && (mesh.material === wood || mesh.material === leaves)
+      mesh.castShadow = realShadows && casters.has(mesh)
+      mesh.receiveShadow = realShadows && mesh !== smallHedge && (mesh.material === wood || mesh.material === leaves)
     }
-    for (const p of plants) {
+    const candidates = viewer.y > shrubsEnd + 3 ? treesOnly : plants
+    const shrubsEnd2 = shrubsEnd ** 2, grassEnd2 = grassEnd ** 2
+    for (const p of candidates) {
       const center = p.sphere.center
       const distance2 = viewer.distanceToSquared(center)
-      // Keep close, off-screen casters around the visitor.
-      if ((moving || distance2 > 18 * 18) && !frustum.intersectsSphere(p.sphere)) continue
-      const distance = Math.sqrt(distance2)
-      const d = distance / qualityScale
+      if (distance2 > (p.kind === 'grass' ? grassEnd2 : p.kind === 'shrub' ? shrubsEnd2 : farLimit)) continue
+      if ((!realShadows || distance2 > 18 * 18) && !frustum.intersectsSphere(p.sphere)) continue
+      const cover = dusk ? p.coverDusk : p.coverDay
+      const d2 = distance2 / (qualityScale * qualityScale)
       if (p.kind === 'grass') {
-        if (moving ? distance > 9 : d > 30) continue
-        push(moving ? smallGrass : grass, p.matrix, p.color)
+        push(moving || low ? smallGrass : grass, p.matrix, p.color)
       } else if (p.kind === 'shrub') {
-        if (moving ? distance > 53 : d > 210) continue
-        push(!moving && d < 23 ? hedge : smallHedge, p.matrix, p.color)
+        const hedgeMesh = !moving && d2 < 23 ** 2 ? hedge : smallHedge
+        const c = hedgeMesh.receiveShadow ? p.color : color.copy(p.color).multiplyScalar(1 - .5 * cover)
+        push(hedgeMesh, p.matrix, c)
       } else {
         const species = speciesBatches[p.species]
         const lod = THREE.MathUtils.clamp(p.h * 6.2, 20, 45)
-        const close = moving ? distance < 3.25 : d < lod * (p.close ? 1.12 : 1)
+        const close = moving ? distance2 < 3.25 ** 2 : d2 < (lod * (p.close && !qualityChange ? 1.12 : 1)) ** 2
         if (!moving) p.close = close
         if (close) {
           push(species.wood, p.matrix)
-          push(species.canopy, p.matrix, p.color)
+          push(species.canopy, p.matrix, realShadows ? p.color : color.copy(p.color).multiplyScalar(1 - .58 * cover))
         } else {
           face.subVectors(viewer, center).normalize()
           const pitch = face.y < .317 ? 0 : face.y < .824 ? 1 : 2
-          right.set(face.z, 0, -face.x)
+          if (pitch === 2) {
+            // Use a stable world-space roll for the top-down template.
+            right.set(p.axisX, 0, p.axisZ)
+            right.addScaledVector(face, -right.dot(face))
+          } else {
+            right.set(face.z, 0, -face.x)
+          }
           if (right.lengthSq() < .00001) right.set(1, 0, 0)
           right.normalize()
           up.crossVectors(face, right)
@@ -345,26 +433,36 @@ export function createVegetation(items: Plant[], quality: Quality) {
           const stretch = pitch === 2 ? 1 : .5 + .5 * up.y / viewCos[pitch]
           const height = p.h * stretch
           anchored.copy(center)
-          if (pitch < 2) anchored.addScaledVector(up, (height * viewCos[pitch] - p.h * up.y) * .5)
+          if (pitch < 2) {
+            anchored.y -= .5 * p.h
+            anchored.addScaledVector(up, height * viewCos[pitch] * .5)
+          }
           scale.set(p.width, height, height)
           matrix.makeBasis(right, up, face).scale(scale).setPosition(anchored)
-          far.view.setXYZW(far.mesh.count, p.species, 3 - pitch, right.dot(sun), face.dot(sun))
-          push(far.mesh, matrix, p.color)
+          far.view.setXYZW(far.mesh.count, p.tile, 3 - pitch, right.dot(sun), face.dot(sun))
+          color.copy(p.farColor)
+          color.r *= 1 - .50 * cover
+          color.g *= 1 - .46 * cover
+          color.b *= 1 - .36 * cover
+          push(far.mesh, matrix, color)
         }
-        if (moving || !close) {
+        if ((!realShadows || !close) && distance2 < shadeLimit) {
           // Project the silhouette in sun space along the light ray down to
           // ground level. Use its own trunk base as the fixed registration point.
           const angle = dusk ? 0 : 1
           const length = p.h / sun.y
-          anchored.set(center.x, center.y - p.h * .5 + .142, center.z)
+          anchored.set(center.x, center.y - p.h * .5 + (raised || moving ? .012 : .142), center.z)
             .addScaledVector(shadowAxis, .5 * length * viewCos[angle])
           scale.set(p.width, length, 1)
           matrix.makeBasis(shadowRight, shadowAxis, Y).scale(scale).setPosition(anchored)
-          shadow.view.setXYZW(shadow.mesh.count, p.species, 3 - angle, 0, 0)
+          const strength = (1 - cover * .8) * Math.min(1, (1 - distance2 / shadeLimit) * 3)
+          shadow.view.setXYZW(shadow.mesh.count, p.tile, 3 - angle, strength, .5 - viewCos[angle] / 2.2)
           push(shadow.mesh, matrix)
         }
       }
-      if (moving ? p.kind !== 'grass' && distance < 22 : d < 85 || (p.kind === 'tree' && d < 280)) {
+      // Projected silhouettes already include a contact term at the trunk.
+      const separateContact = p.kind !== 'tree' || (p.close && realShadows)
+      if (moving ? p.kind === 'shrub' && distance2 < 22 ** 2 : separateContact && d2 < 75 ** 2) {
         push(contact, p.contact)
       }
     }
