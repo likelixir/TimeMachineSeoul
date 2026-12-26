@@ -1,0 +1,5766 @@
+{
+  "transform": {
+    "imageSize": [
+      1550,
+      1060
+    ],
+    "imageSpace": "전체 도판을 1,550 × 1,060으로 정규화한 판독 격자. 원본 JPEG의 화소 수는 미확인.",
+    "origin": [
+      960,
+      700
+    ],
+    "metersPerPixel": 2,
+    "axes": "오른쪽 +x, 아래쪽 +z. 장축 각도는 도판 오른쪽에서 시계 방향으로 잰 도수.",
+    "anchors": [
+      {
+        "name": "1·2단지 사이 도로와 동서대로 교차부",
+        "uv": [
+          825,
+          553
+        ],
+        "world": [
+          -270,
+          -294
+        ]
+      },
+      {
+        "name": "3단지 오른쪽 도로와 동서대로 교차부",
+        "uv": [
+          1024,
+          548
+        ],
+        "world": [
+          128,
+          -304
+        ]
+      },
+      {
+        "name": "3단지 오른쪽 도로와 하단 도로 교차부",
+        "uv": [
+          1091,
+          828
+        ],
+        "world": [
+          262,
+          256
+        ]
+      },
+      {
+        "name": "3단지 북서쪽 외곽선 꺾임",
+        "uv": [
+          842,
+          571
+        ],
+        "world": [
+          -236,
+          -258
+        ]
+      }
+    ],
+    "source_ids": [
+      "plan75"
+    ],
+    "evidence_status": "inferred",
+    "confidence": 0.39,
+    "notes": "도상 30칸 안팎의 대로와 계획 범위 53,054평을 참고해 한 칸을 약 2 m로 놓았다. 외곽선과 표의 포함 범위가 다를 수 있다. 위경도, 진북, 실측거리를 나타내지 않는다."
+  },
+  "inventory": {
+    "groups": [
+      {
+        "type": 15,
+        "min": 301,
+        "max": 367,
+        "buildings": 67,
+        "households": 3000
+      },
+      {
+        "type": 17,
+        "min": 368,
+        "max": 371,
+        "buildings": 4,
+        "households": 280
+      }
+    ],
+    "totalBuildings": 71,
+    "totalHouseholds": 3280,
+    "areaPyeong": 53054,
+    "facilities": {
+      "mall": 1,
+      "rice": 4,
+      "coal": 4
+    },
+    "source_ids": [
+      "plan75",
+      "seoul",
+      "case06",
+      "press99"
+    ],
+    "notes": "주거동 합계와 두 평형의 가구 수는 후대 자료로도 대조했다. 평형별 동 범위, 면적, 점포 세부 수는 제공된 표 판독값을 사용해 원도 재판독이 필요하다. 개별 동 가구 수는 배분하지 않았다."
+  },
+  "site": {
+    "id": "district-3",
+    "kind": "district",
+    "era": 1975,
+    "name": "3단지",
+    "pixels": {
+      "points": [
+        [
+          842,
+          571
+        ],
+        [
+          1009,
+          566
+        ],
+        [
+          1016,
+          573
+        ],
+        [
+          1018,
+          611
+        ],
+        [
+          1022,
+          635
+        ],
+        [
+          1079,
+          814
+        ],
+        [
+          1075,
+          820
+        ],
+        [
+          953,
+          824
+        ],
+        [
+          941,
+          817
+        ],
+        [
+          862,
+          694
+        ],
+        [
+          843,
+          654
+        ],
+        [
+          838,
+          618
+        ],
+        [
+          836,
+          578
+        ]
+      ]
+    },
+    "source_ids": [
+      "plan75"
+    ],
+    "evidence_status": "inferred",
+    "confidence": 0.54,
+    "notes": "도로를 따라 개략적으로 표시한 도판상 복원 구역이다. 토지대장 경계와 일치한다고 볼 수 없다.",
+    "geometry": {
+      "points": [
+        [
+          -236,
+          -258
+        ],
+        [
+          98,
+          -268
+        ],
+        [
+          112,
+          -254
+        ],
+        [
+          116,
+          -178
+        ],
+        [
+          124,
+          -130
+        ],
+        [
+          238,
+          228
+        ],
+        [
+          230,
+          240
+        ],
+        [
+          -14,
+          248
+        ],
+        [
+          -38,
+          234
+        ],
+        [
+          -196,
+          -12
+        ],
+        [
+          -234,
+          -92
+        ],
+        [
+          -244,
+          -164
+        ],
+        [
+          -248,
+          -244
+        ]
+      ]
+    }
+  },
+  "boundary": [
+    [
+      -236,
+      -258
+    ],
+    [
+      98,
+      -268
+    ],
+    [
+      112,
+      -254
+    ],
+    [
+      116,
+      -178
+    ],
+    [
+      124,
+      -130
+    ],
+    [
+      238,
+      228
+    ],
+    [
+      230,
+      240
+    ],
+    [
+      -14,
+      248
+    ],
+    [
+      -38,
+      234
+    ],
+    [
+      -196,
+      -12
+    ],
+    [
+      -234,
+      -92
+    ],
+    [
+      -244,
+      -164
+    ],
+    [
+      -248,
+      -244
+    ]
+  ],
+  "clusters": [
+    {
+      "group": "A",
+      "name": "북서 평행열",
+      "count": 20,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다."
+    },
+    {
+      "group": "B",
+      "name": "상가 위쪽 평행열",
+      "count": 4,
+      "notes": "상가 위의 짧은 가로열이다. 건물 길이와 개별 동 경계는 불확실하다."
+    },
+    {
+      "group": "C",
+      "name": "동쪽 외곽 사선열",
+      "count": 11,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다."
+    },
+    {
+      "group": "D",
+      "name": "동쪽 안쪽 사선열",
+      "count": 10,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다."
+    },
+    {
+      "group": "E",
+      "name": "남서 계단식 배열",
+      "count": 12,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다."
+    },
+    {
+      "group": "F",
+      "name": "남쪽 중앙 평행열",
+      "count": 10,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다."
+    },
+    {
+      "group": "G",
+      "name": "북동 긴 사선열",
+      "count": 4,
+      "notes": "긴 윤곽을 17평형 묶음으로 표현한 비교용 가설이다. 368~371동의 실제 자리는 확인되지 않았다."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "unknown-A1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "candidateNumber": 301,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 857,
+        "v": 584,
+        "width": 24,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76",
+        "photo96",
+        "photo96alley"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다. 1996년 사진의 301동 쪽에 대응하는 후보로, 1975년 번호는 미확인이다.",
+      "geometry": {
+        "x": -206,
+        "z": -232,
+        "width": 48,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 884,
+        "v": 584,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -152,
+        "z": -232,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 909,
+        "v": 584,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -102,
+        "z": -232,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "candidateNumber": 304,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 857,
+        "v": 600,
+        "width": 24,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76",
+        "photo96",
+        "photo96alley"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다. 1996년 사진의 304동 쪽에 대응하는 후보로, 1975년 번호는 미확인이다.",
+      "geometry": {
+        "x": -206,
+        "z": -200,
+        "width": 48,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A5",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 884,
+        "v": 600,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -152,
+        "z": -200,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A6",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 909,
+        "v": 600,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -102,
+        "z": -200,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A7",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 857,
+        "v": 616,
+        "width": 24,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -206,
+        "z": -168,
+        "width": 48,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A8",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 884,
+        "v": 616,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -152,
+        "z": -168,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A9",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 909,
+        "v": 616,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -102,
+        "z": -168,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A10",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 858,
+        "v": 632,
+        "width": 23,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -204,
+        "z": -136,
+        "width": 46,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A11",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 884,
+        "v": 632,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -152,
+        "z": -136,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A12",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 909,
+        "v": 632,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -102,
+        "z": -136,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A13",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 862,
+        "v": 648,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -196,
+        "z": -104,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A14",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 886,
+        "v": 648,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -148,
+        "z": -104,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A15",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 910,
+        "v": 648,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -100,
+        "z": -104,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A16",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 863,
+        "v": 663,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -194,
+        "z": -74,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A17",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 886.5,
+        "v": 663,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -147,
+        "z": -74,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A18",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 910,
+        "v": 663,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -100,
+        "z": -74,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A19",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 877,
+        "v": 678,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -166,
+        "z": -44,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-A20",
+      "era": 1975,
+      "kind": "residential",
+      "group": "A",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 904,
+        "v": 678,
+        "width": 23,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.54,
+      "notes": "도판 왼쪽 위의 평행한 가로열을 묶어 읽었다. 한 줄 안의 동 경계와 평형은 추정이다.",
+      "geometry": {
+        "x": -112,
+        "z": -44,
+        "width": 46,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-B1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "B",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 950,
+        "v": 581,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.45,
+      "notes": "상가 위의 짧은 가로열이다. 건물 길이와 개별 동 경계는 불확실하다.",
+      "geometry": {
+        "x": -20,
+        "z": -238,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-B2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "B",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 949,
+        "v": 597,
+        "width": 27,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.45,
+      "notes": "상가 위의 짧은 가로열이다. 건물 길이와 개별 동 경계는 불확실하다.",
+      "geometry": {
+        "x": -22,
+        "z": -206,
+        "width": 54,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-B3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "B",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 949,
+        "v": 613,
+        "width": 28,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.45,
+      "notes": "상가 위의 짧은 가로열이다. 건물 길이와 개별 동 경계는 불확실하다.",
+      "geometry": {
+        "x": -22,
+        "z": -174,
+        "width": 56,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-B4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "B",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 949,
+        "v": 629,
+        "width": 28,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.45,
+      "notes": "상가 위의 짧은 가로열이다. 건물 길이와 개별 동 경계는 불확실하다.",
+      "geometry": {
+        "x": -22,
+        "z": -142,
+        "width": 56,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-C1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1004,
+        "v": 645,
+        "width": 29,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 88,
+        "z": -110,
+        "width": 58,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1009,
+        "v": 661,
+        "width": 29,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 98,
+        "z": -78,
+        "width": 58,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1014,
+        "v": 677,
+        "width": 29,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 108,
+        "z": -46,
+        "width": 58,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1019,
+        "v": 693,
+        "width": 29,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 118,
+        "z": -14,
+        "width": 58,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C5",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1024,
+        "v": 709,
+        "width": 29,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 128,
+        "z": 18,
+        "width": 58,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C6",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1029,
+        "v": 725,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 138,
+        "z": 50,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C7",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1034,
+        "v": 741,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 148,
+        "z": 82,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C8",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1039,
+        "v": 757,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 158,
+        "z": 114,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C9",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1044,
+        "v": 773,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 168,
+        "z": 146,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C10",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1049,
+        "v": 789,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 178,
+        "z": 178,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-C11",
+      "era": 1975,
+      "kind": "residential",
+      "group": "C",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1055,
+        "v": 805,
+        "width": 30,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.43,
+      "notes": "오른쪽 바깥길을 따라 기울어진 열이다. 각 동의 양끝과 사선 각도는 개략값이다.",
+      "geometry": {
+        "x": 190,
+        "z": 210,
+        "width": 60,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 972,
+        "v": 653,
+        "width": 18,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 24,
+        "z": -94,
+        "width": 36,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 977,
+        "v": 669,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 34,
+        "z": -62,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 979,
+        "v": 684.5,
+        "width": 22,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 38,
+        "z": -31,
+        "width": 44,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 979,
+        "v": 701,
+        "width": 19,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 38,
+        "z": 2,
+        "width": 38,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D5",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 987,
+        "v": 718,
+        "width": 23,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 54,
+        "z": 36,
+        "width": 46,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D6",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 993,
+        "v": 734,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 66,
+        "z": 68,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D7",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1000,
+        "v": 750,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 80,
+        "z": 100,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D8",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1007,
+        "v": 765,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 94,
+        "z": 130,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D9",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1015,
+        "v": 788,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 110,
+        "z": 176,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-D10",
+      "era": 1975,
+      "kind": "residential",
+      "group": "D",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 1018,
+        "v": 805,
+        "width": 21,
+        "depth": 4.5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.31,
+      "notes": "두 방향의 주거동이 만나는 구역이다. 점포 후보와 가까워 열의 분절이 불확실하다.",
+      "geometry": {
+        "x": 116,
+        "z": 210,
+        "width": 42,
+        "depth": 9,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-E1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 909,
+        "v": 694,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -102,
+        "z": -12,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 894,
+        "v": 710,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -132,
+        "z": 20,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 918,
+        "v": 710,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -84,
+        "z": 20,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 903,
+        "v": 726,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -114,
+        "z": 52,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E5",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 926,
+        "v": 726,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -68,
+        "z": 52,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E6",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 913,
+        "v": 742,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -94,
+        "z": 84,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E7",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 935.5,
+        "v": 742,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -49,
+        "z": 84,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E8",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 923,
+        "v": 758,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -74,
+        "z": 116,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E9",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 945,
+        "v": 758,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -30,
+        "z": 116,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E10",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 935,
+        "v": 774,
+        "width": 28,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -50,
+        "z": 148,
+        "width": 56,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E11",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 944,
+        "v": 790,
+        "width": 28,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -32,
+        "z": 180,
+        "width": 56,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-E12",
+      "era": 1975,
+      "kind": "residential",
+      "group": "E",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 951,
+        "v": 806,
+        "width": 23,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.33,
+      "notes": "왼쪽 아래로 좁아지는 대지에 가로열 끝이 어긋난다. 붙어 보이는 동의 경계는 미판독이다.",
+      "geometry": {
+        "x": -18,
+        "z": 212,
+        "width": 46,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 944,
+        "v": 669,
+        "width": 26,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": -32,
+        "z": -62,
+        "width": 52,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 944,
+        "v": 685,
+        "width": 26,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": -32,
+        "z": -30,
+        "width": 52,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 946,
+        "v": 701,
+        "width": 25,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": -28,
+        "z": 2,
+        "width": 50,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 953,
+        "v": 717,
+        "width": 22,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": -14,
+        "z": 34,
+        "width": 44,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F5",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 962,
+        "v": 733,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 4,
+        "z": 66,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F6",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 970.5,
+        "v": 749,
+        "width": 20,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 21,
+        "z": 98,
+        "width": 40,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F7",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 976.5,
+        "v": 765,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 33,
+        "z": 130,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F8",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 981,
+        "v": 781,
+        "width": 21,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 42,
+        "z": 162,
+        "width": 42,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F9",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 983,
+        "v": 797,
+        "width": 24,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 46,
+        "z": 194,
+        "width": 48,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-F10",
+      "era": 1975,
+      "kind": "residential",
+      "group": "F",
+      "number": null,
+      "type": 15,
+      "numberStatus": "unknown",
+      "typeStatus": "inferred",
+      "pixels": {
+        "u": 984,
+        "v": 812,
+        "width": 27,
+        "depth": 4.5,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.32,
+      "notes": "중앙부 아래쪽의 가로열이다. 동쪽 사선열과의 경계, 열별 분할은 불확실하다.",
+      "geometry": {
+        "x": 48,
+        "z": 224,
+        "width": 54,
+        "depth": 9,
+        "angle": 0
+      }
+    },
+    {
+      "id": "unknown-G1",
+      "era": 1975,
+      "kind": "residential",
+      "group": "G",
+      "number": null,
+      "type": 17,
+      "numberStatus": "unknown",
+      "typeStatus": "illustrative",
+      "pixels": {
+        "u": 987.5,
+        "v": 582,
+        "width": 39,
+        "depth": 5,
+        "angle": -14
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.23,
+      "notes": "긴 윤곽을 17평형 묶음으로 표현한 비교용 가설이다. 368~371동의 실제 자리는 확인되지 않았다.",
+      "geometry": {
+        "x": 55,
+        "z": -236,
+        "width": 78,
+        "depth": 10,
+        "angle": -14
+      }
+    },
+    {
+      "id": "unknown-G2",
+      "era": 1975,
+      "kind": "residential",
+      "group": "G",
+      "number": null,
+      "type": 17,
+      "numberStatus": "unknown",
+      "typeStatus": "illustrative",
+      "pixels": {
+        "u": 991,
+        "v": 598,
+        "width": 39,
+        "depth": 5,
+        "angle": -15
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.23,
+      "notes": "긴 윤곽을 17평형 묶음으로 표현한 비교용 가설이다. 368~371동의 실제 자리는 확인되지 않았다.",
+      "geometry": {
+        "x": 62,
+        "z": -204,
+        "width": 78,
+        "depth": 10,
+        "angle": -15
+      }
+    },
+    {
+      "id": "unknown-G3",
+      "era": 1975,
+      "kind": "residential",
+      "group": "G",
+      "number": null,
+      "type": 17,
+      "numberStatus": "unknown",
+      "typeStatus": "illustrative",
+      "pixels": {
+        "u": 995,
+        "v": 614,
+        "width": 39,
+        "depth": 5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.23,
+      "notes": "긴 윤곽을 17평형 묶음으로 표현한 비교용 가설이다. 368~371동의 실제 자리는 확인되지 않았다.",
+      "geometry": {
+        "x": 70,
+        "z": -172,
+        "width": 78,
+        "depth": 10,
+        "angle": -16
+      }
+    },
+    {
+      "id": "unknown-G4",
+      "era": 1975,
+      "kind": "residential",
+      "group": "G",
+      "number": null,
+      "type": 17,
+      "numberStatus": "unknown",
+      "typeStatus": "illustrative",
+      "pixels": {
+        "u": 998,
+        "v": 630,
+        "width": 39,
+        "depth": 5,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul76"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.23,
+      "notes": "긴 윤곽을 17평형 묶음으로 표현한 비교용 가설이다. 368~371동의 실제 자리는 확인되지 않았다.",
+      "geometry": {
+        "x": 76,
+        "z": -140,
+        "width": 78,
+        "depth": 10,
+        "angle": -16
+      }
+    }
+  ],
+  "facilities": [
+    {
+      "id": "mall",
+      "era": 1975,
+      "kind": "mall",
+      "number": null,
+      "type": null,
+      "group": "M",
+      "pixels": {
+        "u": 943,
+        "v": 652,
+        "width": 17,
+        "depth": 9,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "shops18"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.49,
+      "notes": "단지 안쪽에 별동 상가를 둔 배치와 중앙 시설 기호를 참고했다. 상가의 정확한 외곽, 층수, 간판은 확인되지 않았다.",
+      "geometry": {
+        "x": -34,
+        "z": -96,
+        "width": 34,
+        "depth": 18,
+        "angle": 0
+      }
+    },
+    {
+      "id": "rice-1",
+      "era": 1975,
+      "kind": "rice",
+      "number": null,
+      "type": null,
+      "group": "S1",
+      "pixels": {
+        "u": 929.5,
+        "v": 581,
+        "width": 3,
+        "depth": 4,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": -61,
+        "z": -238,
+        "width": 6,
+        "depth": 8,
+        "angle": 0
+      }
+    },
+    {
+      "id": "coal-1",
+      "era": 1975,
+      "kind": "coal",
+      "number": null,
+      "type": null,
+      "group": "S1",
+      "pixels": {
+        "u": 932.5,
+        "v": 581,
+        "width": 3,
+        "depth": 4,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": -55,
+        "z": -238,
+        "width": 6,
+        "depth": 8,
+        "angle": 0
+      }
+    },
+    {
+      "id": "rice-2",
+      "era": 1975,
+      "kind": "rice",
+      "number": null,
+      "type": null,
+      "group": "S2",
+      "pixels": {
+        "u": 885.5,
+        "v": 692,
+        "width": 3,
+        "depth": 4,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": -149,
+        "z": -16,
+        "width": 6,
+        "depth": 8,
+        "angle": 0
+      }
+    },
+    {
+      "id": "coal-2",
+      "era": 1975,
+      "kind": "coal",
+      "number": null,
+      "type": null,
+      "group": "S2",
+      "pixels": {
+        "u": 888.5,
+        "v": 692,
+        "width": 3,
+        "depth": 4,
+        "angle": 0
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": -143,
+        "z": -16,
+        "width": 6,
+        "depth": 8,
+        "angle": 0
+      }
+    },
+    {
+      "id": "rice-3",
+      "era": 1975,
+      "kind": "rice",
+      "number": null,
+      "type": null,
+      "group": "S3",
+      "pixels": {
+        "u": 993.55811,
+        "v": 703.41346,
+        "width": 3,
+        "depth": 4,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": 67.11622,
+        "z": 6.82692,
+        "width": 6,
+        "depth": 8,
+        "angle": -16
+      }
+    },
+    {
+      "id": "coal-3",
+      "era": 1975,
+      "kind": "coal",
+      "number": null,
+      "type": null,
+      "group": "S3",
+      "pixels": {
+        "u": 996.44189,
+        "v": 702.58654,
+        "width": 3,
+        "depth": 4,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": 72.88378,
+        "z": 5.17308,
+        "width": 6,
+        "depth": 8,
+        "angle": -16
+      }
+    },
+    {
+      "id": "rice-4",
+      "era": 1975,
+      "kind": "rice",
+      "number": null,
+      "type": null,
+      "group": "S4",
+      "pixels": {
+        "u": 1002.55811,
+        "v": 779.41346,
+        "width": 3,
+        "depth": 4,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": 85.11622,
+        "z": 158.82692,
+        "width": 6,
+        "depth": 8,
+        "angle": -16
+      }
+    },
+    {
+      "id": "coal-4",
+      "era": 1975,
+      "kind": "coal",
+      "number": null,
+      "type": null,
+      "group": "S4",
+      "pixels": {
+        "u": 1005.44189,
+        "v": 778.58654,
+        "width": 3,
+        "depth": 4,
+        "angle": -16
+      },
+      "source_ids": [
+        "plan75",
+        "seoul"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.21,
+      "notes": "미곡·연탄 판매를 위한 점포 허가 협조 요청이 남아 있다. 도면의 표식 후보에 두 업종을 나란히 둔 모습은 연출이다. 점포별 위치와 실제 개점 여부는 미확인이다.",
+      "geometry": {
+        "x": 90.88378,
+        "z": 157.17308,
+        "width": 6,
+        "depth": 8,
+        "angle": -16
+      }
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-north",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "동서 간선도로",
+      "pixels": {
+        "points": [
+          [
+            410,
+            564
+          ],
+          [
+            567,
+            559
+          ],
+          [
+            825,
+            553
+          ],
+          [
+            1024,
+            548
+          ],
+          [
+            1287,
+            541
+          ]
+        ],
+        "width": 30
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -1100,
+            -272
+          ],
+          [
+            -786,
+            -282
+          ],
+          [
+            -270,
+            -294
+          ],
+          [
+            128,
+            -304
+          ],
+          [
+            654,
+            -318
+          ]
+        ],
+        "width": 60
+      }
+    },
+    {
+      "id": "road-west",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "3단지 서쪽 굽은 길",
+      "pixels": {
+        "points": [
+          [
+            798,
+            241
+          ],
+          [
+            806,
+            383
+          ],
+          [
+            814,
+            484
+          ],
+          [
+            825,
+            553
+          ],
+          [
+            826,
+            609
+          ],
+          [
+            830,
+            641
+          ],
+          [
+            843,
+            682
+          ],
+          [
+            880,
+            740
+          ],
+          [
+            935,
+            828
+          ],
+          [
+            981,
+            902
+          ]
+        ],
+        "width": 18
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -324,
+            -918
+          ],
+          [
+            -308,
+            -634
+          ],
+          [
+            -292,
+            -432
+          ],
+          [
+            -270,
+            -294
+          ],
+          [
+            -268,
+            -182
+          ],
+          [
+            -260,
+            -118
+          ],
+          [
+            -234,
+            -36
+          ],
+          [
+            -160,
+            80
+          ],
+          [
+            -50,
+            256
+          ],
+          [
+            42,
+            404
+          ]
+        ],
+        "width": 36
+      }
+    },
+    {
+      "id": "road-east",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "3단지 동쪽 경계 도로",
+      "pixels": {
+        "points": [
+          [
+            1000,
+            222
+          ],
+          [
+            1008,
+            401
+          ],
+          [
+            1024,
+            548
+          ],
+          [
+            1029,
+            616
+          ],
+          [
+            1036,
+            644
+          ],
+          [
+            1091,
+            828
+          ],
+          [
+            1108,
+            886
+          ]
+        ],
+        "width": 12
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            80,
+            -956
+          ],
+          [
+            96,
+            -598
+          ],
+          [
+            128,
+            -304
+          ],
+          [
+            138,
+            -168
+          ],
+          [
+            152,
+            -112
+          ],
+          [
+            262,
+            256
+          ],
+          [
+            296,
+            372
+          ]
+        ],
+        "width": 24
+      }
+    },
+    {
+      "id": "road-south",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "남쪽 경계 도로",
+      "pixels": {
+        "points": [
+          [
+            861,
+            837
+          ],
+          [
+            935,
+            834
+          ],
+          [
+            1091,
+            828
+          ],
+          [
+            1300,
+            823
+          ]
+        ],
+        "width": 12
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -198,
+            274
+          ],
+          [
+            -50,
+            268
+          ],
+          [
+            262,
+            256
+          ],
+          [
+            680,
+            246
+          ]
+        ],
+        "width": 24
+      }
+    },
+    {
+      "id": "lane-nw",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "북서쪽 주거동 사이",
+      "pixels": {
+        "points": [
+          [
+            825,
+            592
+          ],
+          [
+            925,
+            592
+          ]
+        ],
+        "width": 2.85
+      },
+      "source_ids": [
+        "plan75",
+        "photo96alley"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.36,
+      "notes": "주거동 사이의 틈과 1996년 사진을 비교해 놓은 길이다. 폭과 포장 재료, 당시의 출입 방식은 미확인이다.",
+      "geometry": {
+        "points": [
+          [
+            -270,
+            -216
+          ],
+          [
+            -70,
+            -216
+          ]
+        ],
+        "width": 5.7
+      }
+    },
+    {
+      "id": "street-mall",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "상가 진입로",
+      "pixels": {
+        "points": [
+          [
+            925,
+            551
+          ],
+          [
+            925,
+            660
+          ],
+          [
+            924,
+            687
+          ]
+        ],
+        "width": 4
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.36,
+      "notes": "도면의 굵은 길과 열 사이의 빈 곳을 따라 중심선을 추정했다. 세부 폭과 포장은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -70,
+            -298
+          ],
+          [
+            -70,
+            -80
+          ],
+          [
+            -72,
+            -26
+          ]
+        ],
+        "width": 8
+      }
+    },
+    {
+      "id": "street-north",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "상가 위 가로축",
+      "pixels": {
+        "points": [
+          [
+            832,
+            640
+          ],
+          [
+            925,
+            640
+          ],
+          [
+            957,
+            640
+          ],
+          [
+            977,
+            643
+          ],
+          [
+            1028,
+            633
+          ]
+        ],
+        "width": 3.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.36,
+      "notes": "도면의 굵은 길과 열 사이의 빈 곳을 따라 중심선을 추정했다. 세부 폭과 포장은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -256,
+            -120
+          ],
+          [
+            -70,
+            -120
+          ],
+          [
+            -6,
+            -120
+          ],
+          [
+            34,
+            -114
+          ],
+          [
+            136,
+            -134
+          ]
+        ],
+        "width": 7.2
+      }
+    },
+    {
+      "id": "lane-mall",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "상가 앞길",
+      "pixels": {
+        "points": [
+          [
+            845,
+            656
+          ],
+          [
+            925,
+            656
+          ],
+          [
+            929,
+            661
+          ],
+          [
+            953,
+            661
+          ],
+          [
+            960,
+            659
+          ]
+        ],
+        "width": 3.5
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -230,
+            -88
+          ],
+          [
+            -70,
+            -88
+          ],
+          [
+            -62,
+            -78
+          ],
+          [
+            -14,
+            -78
+          ],
+          [
+            0,
+            -82
+          ]
+        ],
+        "width": 7
+      }
+    },
+    {
+      "id": "lane-sw",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "남서쪽 안길",
+      "pixels": {
+        "points": [
+          [
+            924,
+            687
+          ],
+          [
+            927,
+            698
+          ],
+          [
+            932,
+            707
+          ],
+          [
+            937,
+            717
+          ],
+          [
+            943,
+            726
+          ],
+          [
+            949,
+            736
+          ],
+          [
+            950.5,
+            742
+          ],
+          [
+            961,
+            757
+          ],
+          [
+            964,
+            778
+          ],
+          [
+            967,
+            803
+          ],
+          [
+            969,
+            833
+          ]
+        ],
+        "width": 2.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -72,
+            -26
+          ],
+          [
+            -66,
+            -4
+          ],
+          [
+            -56,
+            14
+          ],
+          [
+            -46,
+            34
+          ],
+          [
+            -34,
+            52
+          ],
+          [
+            -22,
+            72
+          ],
+          [
+            -19,
+            84
+          ],
+          [
+            2,
+            114
+          ],
+          [
+            8,
+            156
+          ],
+          [
+            14,
+            206
+          ],
+          [
+            18,
+            266
+          ]
+        ],
+        "width": 5.6
+      }
+    },
+    {
+      "id": "lane-east",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "동쪽 사선 안길",
+      "pixels": {
+        "points": [
+          [
+            964,
+            568
+          ],
+          [
+            965,
+            586
+          ],
+          [
+            974,
+            629
+          ],
+          [
+            978,
+            640
+          ],
+          [
+            985,
+            651
+          ],
+          [
+            997,
+            686
+          ],
+          [
+            1005,
+            713
+          ],
+          [
+            1029.5,
+            785
+          ],
+          [
+            1036.5,
+            812
+          ],
+          [
+            1040,
+            830
+          ]
+        ],
+        "width": 2.9
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.36,
+      "notes": "도면의 굵은 길과 열 사이의 빈 곳을 따라 중심선을 추정했다. 세부 폭과 포장은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            8,
+            -264
+          ],
+          [
+            10,
+            -228
+          ],
+          [
+            28,
+            -142
+          ],
+          [
+            36,
+            -120
+          ],
+          [
+            50,
+            -98
+          ],
+          [
+            74,
+            -28
+          ],
+          [
+            90,
+            26
+          ],
+          [
+            139,
+            170
+          ],
+          [
+            153,
+            224
+          ],
+          [
+            160,
+            260
+          ]
+        ],
+        "width": 5.8
+      }
+    },
+    {
+      "id": "path-spine",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "두 주거열 사이 보행축",
+      "pixels": {
+        "points": [
+          [
+            960,
+            640
+          ],
+          [
+            960,
+            679
+          ],
+          [
+            965,
+            696
+          ],
+          [
+            971,
+            720
+          ],
+          [
+            980,
+            738
+          ],
+          [
+            987,
+            755
+          ],
+          [
+            994,
+            777
+          ],
+          [
+            1000,
+            796
+          ],
+          [
+            1001,
+            821
+          ],
+          [
+            1003,
+            831
+          ]
+        ],
+        "width": 2
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            0,
+            -120
+          ],
+          [
+            0,
+            -42
+          ],
+          [
+            10,
+            -8
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            40,
+            76
+          ],
+          [
+            54,
+            110
+          ],
+          [
+            68,
+            154
+          ],
+          [
+            80,
+            192
+          ],
+          [
+            82,
+            242
+          ],
+          [
+            86,
+            262
+          ]
+        ],
+        "width": 4
+      }
+    },
+    {
+      "id": "street-middle",
+      "era": 1975,
+      "kind": "road",
+      "role": "street",
+      "name": "중앙 가로축",
+      "pixels": {
+        "points": [
+          [
+            853,
+            687
+          ],
+          [
+            924,
+            687
+          ],
+          [
+            934,
+            694
+          ],
+          [
+            962,
+            694
+          ],
+          [
+            989,
+            689
+          ],
+          [
+            1044,
+            680
+          ]
+        ],
+        "width": 3
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.36,
+      "notes": "도면의 굵은 길과 열 사이의 빈 곳을 따라 중심선을 추정했다. 세부 폭과 포장은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -214,
+            -26
+          ],
+          [
+            -72,
+            -26
+          ],
+          [
+            -52,
+            -12
+          ],
+          [
+            4,
+            -12
+          ],
+          [
+            58,
+            -22
+          ],
+          [
+            168,
+            -40
+          ]
+        ],
+        "width": 6
+      }
+    },
+    {
+      "id": "footway-1",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 1",
+      "pixels": {
+        "points": [
+          [
+            842,
+            608
+          ],
+          [
+            925,
+            608
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -236,
+            -184
+          ],
+          [
+            -70,
+            -184
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-2",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 2",
+      "pixels": {
+        "points": [
+          [
+            845,
+            624
+          ],
+          [
+            925,
+            624
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -230,
+            -152
+          ],
+          [
+            -70,
+            -152
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-3",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 3",
+      "pixels": {
+        "points": [
+          [
+            858,
+            671
+          ],
+          [
+            925,
+            671
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -204,
+            -58
+          ],
+          [
+            -70,
+            -58
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-4",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 4",
+      "pixels": {
+        "points": [
+          [
+            925,
+            590
+          ],
+          [
+            965,
+            590
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -70,
+            -220
+          ],
+          [
+            10,
+            -220
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-5",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 5",
+      "pixels": {
+        "points": [
+          [
+            925,
+            606
+          ],
+          [
+            969,
+            606
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -70,
+            -188
+          ],
+          [
+            18,
+            -188
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-6",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 6",
+      "pixels": {
+        "points": [
+          [
+            925,
+            621
+          ],
+          [
+            972,
+            621
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -70,
+            -158
+          ],
+          [
+            24,
+            -158
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-7",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 7",
+      "pixels": {
+        "points": [
+          [
+            966,
+            596
+          ],
+          [
+            1016,
+            583
+          ]
+        ],
+        "width": 1.5
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            12,
+            -208
+          ],
+          [
+            112,
+            -234
+          ]
+        ],
+        "width": 3
+      }
+    },
+    {
+      "id": "footway-8",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 8",
+      "pixels": {
+        "points": [
+          [
+            972,
+            612
+          ],
+          [
+            1017,
+            599
+          ]
+        ],
+        "width": 1.5
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            24,
+            -176
+          ],
+          [
+            114,
+            -202
+          ]
+        ],
+        "width": 3
+      }
+    },
+    {
+      "id": "footway-9",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 9",
+      "pixels": {
+        "points": [
+          [
+            976,
+            628
+          ],
+          [
+            1017,
+            616
+          ]
+        ],
+        "width": 1.5
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            32,
+            -144
+          ],
+          [
+            114,
+            -168
+          ]
+        ],
+        "width": 3
+      }
+    },
+    {
+      "id": "footway-10",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 10",
+      "pixels": {
+        "points": [
+          [
+            960,
+            666
+          ],
+          [
+            988,
+            658
+          ],
+          [
+            1022,
+            649
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            0,
+            -68
+          ],
+          [
+            56,
+            -84
+          ],
+          [
+            124,
+            -102
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-11",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 11",
+      "pixels": {
+        "points": [
+          [
+            960,
+            682
+          ],
+          [
+            992,
+            674
+          ],
+          [
+            1027,
+            664
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            0,
+            -36
+          ],
+          [
+            64,
+            -52
+          ],
+          [
+            134,
+            -72
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-12",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 12",
+      "pixels": {
+        "points": [
+          [
+            871,
+            702
+          ],
+          [
+            930,
+            702
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -178,
+            4
+          ],
+          [
+            -60,
+            4
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-13",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 13",
+      "pixels": {
+        "points": [
+          [
+            880,
+            718
+          ],
+          [
+            937,
+            718
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -160,
+            36
+          ],
+          [
+            -46,
+            36
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-14",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 14",
+      "pixels": {
+        "points": [
+          [
+            890,
+            734
+          ],
+          [
+            948,
+            734
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -140,
+            68
+          ],
+          [
+            -24,
+            68
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-15",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 15",
+      "pixels": {
+        "points": [
+          [
+            900,
+            750
+          ],
+          [
+            956,
+            750
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -120,
+            100
+          ],
+          [
+            -8,
+            100
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-16",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 16",
+      "pixels": {
+        "points": [
+          [
+            911,
+            766
+          ],
+          [
+            962,
+            766
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -98,
+            132
+          ],
+          [
+            4,
+            132
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-17",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 17",
+      "pixels": {
+        "points": [
+          [
+            921,
+            782
+          ],
+          [
+            965,
+            782
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -78,
+            164
+          ],
+          [
+            10,
+            164
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-18",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 18",
+      "pixels": {
+        "points": [
+          [
+            932,
+            798
+          ],
+          [
+            966,
+            798
+          ]
+        ],
+        "width": 1.8
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -56,
+            196
+          ],
+          [
+            12,
+            196
+          ]
+        ],
+        "width": 3.6
+      }
+    },
+    {
+      "id": "footway-19",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 19",
+      "pixels": {
+        "points": [
+          [
+            925,
+            677
+          ],
+          [
+            960,
+            677
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -70,
+            -46
+          ],
+          [
+            0,
+            -46
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-20",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 20",
+      "pixels": {
+        "points": [
+          [
+            933,
+            709
+          ],
+          [
+            969,
+            709
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -54,
+            18
+          ],
+          [
+            18,
+            18
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-21",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 21",
+      "pixels": {
+        "points": [
+          [
+            942,
+            725
+          ],
+          [
+            973,
+            725
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -36,
+            50
+          ],
+          [
+            26,
+            50
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-22",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 22",
+      "pixels": {
+        "points": [
+          [
+            950,
+            741
+          ],
+          [
+            981,
+            741
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -20,
+            82
+          ],
+          [
+            42,
+            82
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-23",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 23",
+      "pixels": {
+        "points": [
+          [
+            961,
+            757
+          ],
+          [
+            988,
+            757
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            2,
+            114
+          ],
+          [
+            56,
+            114
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-24",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 24",
+      "pixels": {
+        "points": [
+          [
+            963,
+            773
+          ],
+          [
+            993,
+            773
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            6,
+            146
+          ],
+          [
+            66,
+            146
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-25",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 25",
+      "pixels": {
+        "points": [
+          [
+            965,
+            789
+          ],
+          [
+            998,
+            789
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            10,
+            178
+          ],
+          [
+            76,
+            178
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-26",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 26",
+      "pixels": {
+        "points": [
+          [
+            967,
+            805
+          ],
+          [
+            1001,
+            805
+          ]
+        ],
+        "width": 1.7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            14,
+            210
+          ],
+          [
+            82,
+            210
+          ]
+        ],
+        "width": 3.4
+      }
+    },
+    {
+      "id": "footway-27",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 27",
+      "pixels": {
+        "points": [
+          [
+            969,
+            713
+          ],
+          [
+            997,
+            707.5
+          ],
+          [
+            1042,
+            696
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            18,
+            26
+          ],
+          [
+            74,
+            15
+          ],
+          [
+            164,
+            -8
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-28",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 28",
+      "pixels": {
+        "points": [
+          [
+            976,
+            728
+          ],
+          [
+            1006,
+            721
+          ],
+          [
+            1046,
+            712
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            32,
+            56
+          ],
+          [
+            92,
+            42
+          ],
+          [
+            172,
+            24
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-29",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 29",
+      "pixels": {
+        "points": [
+          [
+            984,
+            744
+          ],
+          [
+            1013,
+            737
+          ],
+          [
+            1050,
+            727
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            48,
+            88
+          ],
+          [
+            106,
+            74
+          ],
+          [
+            180,
+            54
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-30",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 30",
+      "pixels": {
+        "points": [
+          [
+            989,
+            760
+          ],
+          [
+            1019,
+            753
+          ],
+          [
+            1056,
+            743
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            58,
+            120
+          ],
+          [
+            118,
+            106
+          ],
+          [
+            192,
+            86
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-31",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 31",
+      "pixels": {
+        "points": [
+          [
+            994,
+            776
+          ],
+          [
+            1021,
+            769
+          ],
+          [
+            1061,
+            759
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            68,
+            152
+          ],
+          [
+            122,
+            138
+          ],
+          [
+            202,
+            118
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-32",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 32",
+      "pixels": {
+        "points": [
+          [
+            1029,
+            784
+          ],
+          [
+            1065,
+            775
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            138,
+            168
+          ],
+          [
+            210,
+            150
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "footway-33",
+      "era": 1975,
+      "kind": "road",
+      "role": "footway",
+      "name": "주거동 사이 보행로 33",
+      "pixels": {
+        "points": [
+          [
+            1000,
+            800
+          ],
+          [
+            1028,
+            794
+          ],
+          [
+            1033,
+            799
+          ],
+          [
+            1070,
+            790
+          ]
+        ],
+        "width": 1.6
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0.16,
+      "notes": "주거열 사이를 걸어 볼 수 있도록 연결했다. 길의 정확한 위치, 폭과 포장은 확인되지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            80,
+            200
+          ],
+          [
+            136,
+            188
+          ],
+          [
+            146,
+            198
+          ],
+          [
+            220,
+            180
+          ]
+        ],
+        "width": 3.2
+      }
+    },
+    {
+      "id": "road-context-1",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "1·2단지 위쪽 도로",
+      "pixels": {
+        "points": [
+          [
+            400,
+            275
+          ],
+          [
+            495,
+            246
+          ],
+          [
+            579,
+            237
+          ],
+          [
+            651,
+            237
+          ],
+          [
+            730,
+            238
+          ],
+          [
+            796,
+            242
+          ],
+          [
+            883,
+            239
+          ],
+          [
+            946,
+            233
+          ],
+          [
+            1002,
+            227
+          ],
+          [
+            1090,
+            218
+          ]
+        ],
+        "width": 15
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -1120,
+            -850
+          ],
+          [
+            -930,
+            -908
+          ],
+          [
+            -762,
+            -926
+          ],
+          [
+            -618,
+            -926
+          ],
+          [
+            -460,
+            -924
+          ],
+          [
+            -328,
+            -916
+          ],
+          [
+            -154,
+            -922
+          ],
+          [
+            -28,
+            -934
+          ],
+          [
+            84,
+            -946
+          ],
+          [
+            260,
+            -964
+          ]
+        ],
+        "width": 30
+      }
+    },
+    {
+      "id": "road-context-2",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "1단지 왼쪽 도로",
+      "pixels": {
+        "points": [
+          [
+            420,
+            269
+          ],
+          [
+            435,
+            563
+          ]
+        ],
+        "width": 10
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            -1080,
+            -862
+          ],
+          [
+            -1050,
+            -274
+          ]
+        ],
+        "width": 20
+      }
+    },
+    {
+      "id": "road-context-3",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "4단지 위쪽 도로",
+      "pixels": {
+        "points": [
+          [
+            1032,
+            630
+          ],
+          [
+            1280,
+            621
+          ]
+        ],
+        "width": 7
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            144,
+            -140
+          ],
+          [
+            640,
+            -158
+          ]
+        ],
+        "width": 14
+      }
+    },
+    {
+      "id": "road-context-4",
+      "era": 1975,
+      "kind": "road",
+      "role": "arterial",
+      "name": "4단지 오른쪽 도로",
+      "pixels": {
+        "points": [
+          [
+            1279,
+            622
+          ],
+          [
+            1286,
+            821
+          ]
+        ],
+        "width": 9
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.6,
+      "notes": "도면의 도로 가장자리를 단순화한 중심선이다. 폭은 구간별 근삿값이며 노면과 연석은 연출이다.",
+      "geometry": {
+        "points": [
+          [
+            638,
+            -156
+          ],
+          [
+            652,
+            242
+          ]
+        ],
+        "width": 18
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "district-1",
+      "era": 1975,
+      "kind": "district",
+      "name": "1단지",
+      "pixels": {
+        "points": [
+          [
+            438,
+            279
+          ],
+          [
+            496,
+            256
+          ],
+          [
+            578,
+            248
+          ],
+          [
+            651,
+            247
+          ],
+          [
+            729,
+            249
+          ],
+          [
+            780,
+            254
+          ],
+          [
+            788,
+            263
+          ],
+          [
+            795,
+            382
+          ],
+          [
+            802,
+            482
+          ],
+          [
+            808,
+            530
+          ],
+          [
+            800,
+            537
+          ],
+          [
+            454,
+            546
+          ],
+          [
+            442,
+            539
+          ],
+          [
+            430,
+            298
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.53,
+      "notes": "간선도로와 단지 경계의 개략적인 위치만 판독했다. 건물별 배치와 지적 경계는 미반영이다.",
+      "geometry": {
+        "points": [
+          [
+            -1044,
+            -842
+          ],
+          [
+            -928,
+            -888
+          ],
+          [
+            -764,
+            -904
+          ],
+          [
+            -618,
+            -906
+          ],
+          [
+            -462,
+            -902
+          ],
+          [
+            -360,
+            -892
+          ],
+          [
+            -344,
+            -874
+          ],
+          [
+            -330,
+            -636
+          ],
+          [
+            -316,
+            -436
+          ],
+          [
+            -304,
+            -340
+          ],
+          [
+            -320,
+            -326
+          ],
+          [
+            -1012,
+            -308
+          ],
+          [
+            -1036,
+            -322
+          ],
+          [
+            -1060,
+            -804
+          ]
+        ]
+      }
+    },
+    {
+      "id": "district-2",
+      "era": 1975,
+      "kind": "district",
+      "name": "2단지",
+      "pixels": {
+        "points": [
+          [
+            816,
+            253
+          ],
+          [
+            875,
+            251
+          ],
+          [
+            947,
+            243
+          ],
+          [
+            986,
+            240
+          ],
+          [
+            992,
+            247
+          ],
+          [
+            1002,
+            404
+          ],
+          [
+            1011,
+            525
+          ],
+          [
+            1006,
+            532
+          ],
+          [
+            840,
+            536
+          ],
+          [
+            834,
+            530
+          ],
+          [
+            825,
+            480
+          ],
+          [
+            810,
+            266
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.53,
+      "notes": "간선도로와 단지 경계의 개략적인 위치만 판독했다. 건물별 배치와 지적 경계는 미반영이다.",
+      "geometry": {
+        "points": [
+          [
+            -288,
+            -894
+          ],
+          [
+            -170,
+            -898
+          ],
+          [
+            -26,
+            -914
+          ],
+          [
+            52,
+            -920
+          ],
+          [
+            64,
+            -906
+          ],
+          [
+            84,
+            -592
+          ],
+          [
+            102,
+            -350
+          ],
+          [
+            92,
+            -336
+          ],
+          [
+            -240,
+            -328
+          ],
+          [
+            -252,
+            -340
+          ],
+          [
+            -270,
+            -440
+          ],
+          [
+            -300,
+            -868
+          ]
+        ]
+      }
+    },
+    {
+      "id": "district-4",
+      "era": 1975,
+      "kind": "district",
+      "name": "4단지",
+      "pixels": {
+        "points": [
+          [
+            1043,
+            639
+          ],
+          [
+            1051,
+            635
+          ],
+          [
+            1267,
+            627
+          ],
+          [
+            1274,
+            632
+          ],
+          [
+            1279,
+            808
+          ],
+          [
+            1273,
+            816
+          ],
+          [
+            1103,
+            821
+          ],
+          [
+            1097,
+            816
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "inferred",
+      "confidence": 0.53,
+      "notes": "간선도로와 단지 경계의 개략적인 위치만 판독했다. 건물별 배치와 지적 경계는 미반영이다.",
+      "geometry": {
+        "points": [
+          [
+            166,
+            -122
+          ],
+          [
+            182,
+            -130
+          ],
+          [
+            614,
+            -146
+          ],
+          [
+            628,
+            -136
+          ],
+          [
+            638,
+            216
+          ],
+          [
+            626,
+            232
+          ],
+          [
+            286,
+            242
+          ],
+          [
+            274,
+            232
+          ]
+        ]
+      }
+    },
+    {
+      "id": "school-1",
+      "era": 1975,
+      "kind": "school",
+      "name": "1단지 학교 용지 후보",
+      "pixels": {
+        "points": [
+          [
+            461,
+            287
+          ],
+          [
+            521,
+            285
+          ],
+          [
+            524,
+            384
+          ],
+          [
+            466,
+            387
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.27,
+      "notes": "단지 안에서 구획된 넓은 공지를 학교 용지 후보로 표시했다. 학교명, 학교 건물이나 개교 시점은 확정하지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -998,
+            -826
+          ],
+          [
+            -878,
+            -830
+          ],
+          [
+            -872,
+            -632
+          ],
+          [
+            -988,
+            -626
+          ]
+        ]
+      }
+    },
+    {
+      "id": "school-2",
+      "era": 1975,
+      "kind": "school",
+      "name": "2단지 학교 용지 후보",
+      "pixels": {
+        "points": [
+          [
+            831,
+            349
+          ],
+          [
+            900,
+            347
+          ],
+          [
+            902,
+            411
+          ],
+          [
+            835,
+            413
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.27,
+      "notes": "단지 안에서 구획된 넓은 공지를 학교 용지 후보로 표시했다. 학교명, 학교 건물이나 개교 시점은 확정하지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            -258,
+            -702
+          ],
+          [
+            -120,
+            -706
+          ],
+          [
+            -116,
+            -578
+          ],
+          [
+            -250,
+            -574
+          ]
+        ]
+      }
+    },
+    {
+      "id": "school-4",
+      "era": 1975,
+      "kind": "school",
+      "name": "4단지 쪽 학교 용지 후보",
+      "pixels": {
+        "points": [
+          [
+            1047,
+            639
+          ],
+          [
+            1095,
+            636
+          ],
+          [
+            1112,
+            692
+          ],
+          [
+            1062,
+            694
+          ]
+        ]
+      },
+      "source_ids": [
+        "plan75"
+      ],
+      "evidence_status": "unknown",
+      "confidence": 0.27,
+      "notes": "단지 안에서 구획된 넓은 공지를 학교 용지 후보로 표시했다. 학교명, 학교 건물이나 개교 시점은 확정하지 않았다.",
+      "geometry": {
+        "points": [
+          [
+            174,
+            -122
+          ],
+          [
+            270,
+            -128
+          ],
+          [
+            304,
+            -16
+          ],
+          [
+            204,
+            -12
+          ]
+        ]
+      }
+    }
+  ]
+}
