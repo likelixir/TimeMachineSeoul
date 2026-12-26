@@ -4,7 +4,7 @@ import {builder,type Add,type Part} from './parts'
 import {deg,random,seedOf,world} from './math'
 import {batches,releaseInstances,Surfaces} from './surfaces'
 const paint=['#ba6543','#497164','#aa603e','#536963','#5d7165','#a36541']
-const font='"Noto Serif CJK KR","Batang","AppleMyungjo",serif'
+const font='"Seoul Exhibit Serif","Noto Serif CJK KR","Batang","AppleMyungjo",serif'
 const stock='#bfa271'
 
 function inscription(text:string, ink:string, board:string, ratio:number){

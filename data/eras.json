@@ -1,0 +1,26 @@
+[
+  {
+    "id":"plan","label":"1975","name":"계획도","era":1975,"geometry":"plan.json",
+    "source_ids":["plan75","seoul","seoul76","press99","case06"],
+    "evidence_status":"inferred","confidence":0.43,
+    "notes":"배치도와 여러 문헌에서 주거 규모를 확인했습니다. 제도일, 개별 동 번호, 준공 당시의 외관은 확인되지 않았습니다."
+  },
+  {
+    "id":"photo","label":"1996","name":"사진 기록","era":1996,"geometry":null,
+    "source_ids":["photo96alley","photo96","photo96end","photo96yard"],
+    "evidence_status":"verified","confidence":0.95,
+    "notes":"서울경관기록화 사업의 1996년 사진입니다. 촬영 위치와 방향을 정확히 측량할 수 없어, 모델에서는 비슷한 공간으로 이동합니다."
+  },
+  {
+    "id":"change","label":"2005","name":"재건축","era":2005,"geometry":null,
+    "source_ids":["photo05","market04","case06"],
+    "evidence_status":"verified","confidence":0.91,
+    "notes":"2004년 3단지 시장 쪽 출입구에서는 이미 터파기가 진행 중이었습니다. 2005년 사진에는 그보다 넓은 잠실 재건축지구가 담겼습니다."
+  },
+  {
+    "id":"now","label":"현재","name":"트리지움","era":"2007~현재","geometry":{"buildings":46,"households":3696,"minFloors":19,"maxFloors":32},
+    "source_ids":["current","rebuild08","seoul76"],
+    "evidence_status":"verified","confidence":0.92,
+    "notes":"옛 3단지 자리에는 2007년 8월 트리지움이 들어섰습니다. 현재 단지 이름은 송파구 자료에서, 준공 당시 규모는 2008년 연구 보고서에서 확인했습니다."
+  }
+]
