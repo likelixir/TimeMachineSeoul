@@ -1,4 +1,6 @@
-import {viewpoints,details,bySource,interpretations,label,plan,routes,sources,typeName} from '../records'
+import {badge,evidence} from './evidence'
+export {badge} from './evidence'
+import {viewpoints,details,bySource,interpretations,label,numbered,plan,routes,sources,typeName} from '../records'
 import type {Evidence,Building,RecordMeta,Source} from '../types'
 import photos from '../../data/photos.json'
 import eras from '../../data/eras.json'
@@ -10,15 +12,6 @@ import {offeredPrices} from './prices'
 export type Panel='map'|'time'|'archive'|'profile'|'basis'|'life'|'offer'
 export const titles:Record<Panel,string>={
   map:'배치도 비교',time:'시간 여행',archive:'사료실',profile:'장소 기록',basis:'복원 근거와 한계',life:'1975년의 장바구니',offer:'층별 분양 공고'
-}
-const evidence:Record<Evidence,[string,string]>={
-  verified:['확인','기록에서 직접 읽거나 여러 자료로 대조했습니다.'],
-  inferred:['추정','위치나 형태 등 일부를 기록에서 유추했습니다.'],
-  illustrative:['체험용 연출','보행과 이해를 위해 보완한 모습입니다.'],
-  unknown:['미확인','현재 자료만으로는 판단할 수 없습니다.']
-}
-export function badge(status:Evidence){
-  return `<span class="badge ${status}"><i></i>${evidence[status][0]}</span>`
 }
 function proof(m:Pick<RecordMeta,'confidence'|'evidence_status'>) {
   return `<div class="proof">${badge(m.evidence_status)}<span>근거 강도 ${Math.round(m.confidence*100)} / 100</span></div>`
@@ -58,7 +51,7 @@ export function basisContent(){
     <p>1999년 기사와 2006년 판결에서 전체 71동과 두 평형의 가구 수를 대조했습니다. 판결문에서는 단지 번호를 가렸습니다.</p>
     <p class="callout">동 번호 범위와 평형별 동수, 면적, 상가 1동과 점포 수는 제공받은 판독값입니다. 원도 표의 작은 글씨는 독립 확인이 필요합니다.</p>
     <h3>일곱 묶음으로 읽은 자리</h3>
-    <p>가로로 놓인 주거동과 비스듬한 주거열을 나누어 일곱 묶음으로 표시했습니다. 개별 윤곽에 확정한 동 번호는 0개입니다. 길이와 간격은 묶음 안에서 단순화했습니다.</p>
+    <p>가로로 놓인 주거동과 비스듬한 주거열을 나누어 일곱 묶음으로 표시했습니다. 동 번호를 확인한 윤곽은 ${plan.buildings.length}개 중 ${numbered.length}개입니다. 길이와 간격은 묶음 안에서 단순화했습니다.</p>
     <p class="callout">1976년 자료를 인용한 연구에는 여러 동이 마당을 둘러싼 배치도 나옵니다. 모형은 평행한 줄로 단순화해 마당 모양과 동 사이 간격이 실제와 다를 수 있습니다.</p>
     <div class="cluster-list">${plan.clusters.map(g=>`<button data-group="${g.group}"><span>${g.group}</span>${g.name} <small>모형 ${g.count}개</small>${icon('right',16)}</button>`).join('')}</div>
     ${rowButton('map','map','도식과 원도 비교하기')}

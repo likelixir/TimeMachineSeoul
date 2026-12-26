@@ -101,6 +101,8 @@ export function validatePlan(p, sources) {
         const row=p.inventory.groups.find(g=>g.type===a.type)
         assert(a.numberStatus==='verified', 'Number needs independent confirmation '+a.id)
         assert(Number.isInteger(a.number) && a.number>=row.min && a.number<=row.max && !numbers.has(a.number), a.id)
+        assert(!a.candidateNumber && Array.isArray(a.numberSourceIds) && a.numberSourceIds.length &&
+          a.numberSourceIds.every(id=>a.source_ids.includes(id)), 'Cite a source for the individual number '+a.id)
         numbers.add(a.number)
       }
     }
@@ -159,6 +161,8 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
       ['type count',p=>{p.buildings[0].type=17}],
       ['unknown source',p=>p.buildings[0].source_ids.push('absent')],
       ['unverified number',p=>{p.buildings[0].number=301}],
+      ['number without evidence',p=>{Object.assign(p.buildings[0],{number:301,numberStatus:'verified',candidateNumber:null})}],
+      ['number with uncited evidence',p=>{Object.assign(p.buildings[0],{number:301,numberStatus:'verified',candidateNumber:null,numberSourceIds:['absent']})}],
       ['number out of range',p=>{p.buildings[0].number=399;p.buildings[0].numberStatus='verified'}],
       ['duplicate id',p=>{p.buildings[0].id=p.buildings[1].id}],
       ['ledger sum',p=>p.inventory.groups[0].households++],

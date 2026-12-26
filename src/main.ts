@@ -194,9 +194,12 @@ function updateSelection(){
     if(planViewer.neighbors&&selected)planViewer.action('map-fit')
     el('.map-content').classList.toggle('show-neighbors',planViewer.neighbors)
     for(const n of ui.content.querySelectorAll('.selected-area'))n.classList.remove('selected-area')
-    el('#map-selected').innerHTML=mapSelection(selected)
+    const inspect=ui.content.querySelector<HTMLDetailsElement>('#footprint')
+    const restoreFocus=inspect?.contains(document.activeElement)&&document.activeElement?.id==='compare-block'
+    el('#map-selected').innerHTML=mapSelection(selected,!!inspect?.open)
+    if(restoreFocus)ui.content.querySelector<HTMLSelectElement>('#compare-block')?.focus({preventScroll:true})
     const selection=el<HTMLSelectElement>('#place-list')
-    selection.value=(selected?.kind==='residential'?plan.buildings.find(b=>b.group===selected?.group):selected)?.id??''
+    selection.value=selected?.kind==='residential'&&selected.number===null?'row-'+selected.group:selected?.id??''
   }
   redraw()
 }
@@ -558,6 +561,7 @@ async function init(){
       const first=read()
       Object.assign(window,{exhibitQA:{
         snapshot:()=>({...view.info,frame:view.frame,name:view.hardwareName,software:view.software,
+          memory:{...view.renderer.info.memory,programs:view.renderer.info.programs?.length},
           lens:view.camera.fov,orbit:{...view.orbit},pose:{...view.pose},
           surface:panel,first,photoObject:view.district.activePhotoObject,closeShells:view.district.nearId,blocked:view.district.landscape.collision.blocked(view.pose.x,view.pose.z)}),
         read,projection:(x:number,y:number,z:number)=>view.project(x,y,z)

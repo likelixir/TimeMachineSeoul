@@ -87,3 +87,9 @@
 
 - [x] 연석, 포장 이음새, 중경 난간, 먼 산과 지면 연결을 보완했다. 이동 경량화 후 `npm run validate` 42건과 `node scripts/capture.mjs check09 desktop`을 통과했다. 5173 개발 서버를 계속 사용한다.
 - 다음은 지도 좌표 판독과 관리 절차, 대표 구간의 동일 시점 비교, 전체 브라우저 검사, 최종 캡처와 문서화다.
+
+## 04:04 묶음 안의 위치와 동일 화각 대조
+
+- [x] 모형별 도식과 3D 좌표, 같은 묶음 선택, 사료 번호 확인 절차를 추가했다. `npm run plan:apply`, `npm run validate`, 6개 코스, 배치도 키보드 재검사, `node scripts/learning.mjs ledger01`을 통과했다.
+- [x] `node scripts/stills.mjs pilot`으로 1920×1080 같은 시점 WebGL 캡처를 추가했다. `node scripts/visual-check.mjs dev`로 검증한 비교 페이지는 5173의 `/docs/visual.html`이다.
+- 다음은 거리에서 생활 소품과 해설을 바로 연결한 뒤, 문서·사용성·성능·전체 검증으로 이어간다.

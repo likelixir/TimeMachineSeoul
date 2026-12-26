@@ -19,6 +19,7 @@ export interface Building extends RecordMeta {
   group?: string
   candidateNumber?: number
   numberStatus?: Evidence
+  numberSourceIds?: string[]
   typeStatus?: Evidence
   geometry: Footprint
   pixels?: { u: number; v: number; angle: number; width: number; depth: number }

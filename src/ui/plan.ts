@@ -1,4 +1,5 @@
-import {blocks,bySource,label,plan,routes,typeName,region} from '../records'
+import {badge} from './evidence'
+import {blocks,bySource,label,numbered,plan,routes,typeName,region} from '../records'
 import {readSize,validSize,fileLimit} from './image-size'
 import {fitAlignment,type Alignment} from '../alignment'
 import type {Building,XY} from '../types'
@@ -45,6 +46,7 @@ export function mapFigure(format:'mini'|'figure'|'large'='large'){
       <polygon class="boundary" points="${area(plan.boundary)}"/>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round" class="roads"><g class="edge">${road(2.7)}</g><g class="axis">${road(0)}</g></g>
       <g class="all-blocks">${buildings}</g>
+      ${full?numbered.map(b=>`<text x="${b.geometry.x}" y="${b.geometry.z-10}" class="map-text" text-anchor="middle">${b.number}</text>`).join(''):''}
       <g class="map-stops">${stops}</g>
       <text class="map-text" x="-34" y="-124" text-anchor="middle">종합상가</text>
       <text class="map-text edge-text" transform="translate(319,134)">4단지</text>
@@ -101,7 +103,8 @@ export function mapMarkup(){
     </div>
     <div class="swatches"><span>15평형</span><span>17평형</span><span>생활시설</span><span>${icon('direction',15)}<b class="view-label">조감도 중심</b></span></div>
     <label class="find-place"><span>장소 찾기</span><select id="place-list" aria-label="주거열 또는 생활시설 선택"><option value="">주거열 · 생활시설</option>
-      <optgroup label="주거동 묶음">${plan.clusters.map(c=>`<option value="${plan.buildings.find(b=>b.group===c.group)!.id}">${c.group} · ${c.name}</option>`).join('')}</optgroup>
+      <optgroup label="주거동 묶음">${plan.clusters.map(c=>`<option value="row-${c.group}">${c.group} · ${c.name}</option>`).join('')}</optgroup>
+      ${numbered.length?`<optgroup label="동 번호 확인">${numbered.map(b=>`<option value="${b.id}">${label(b)}</option>`).join('')}</optgroup>`:''}
       <optgroup label="생활시설">${plan.facilities.map(f=>`<option value="${f.id}">${label(f)}${f.group==='M'?'':' · 후보 '+f.group?.slice(1)}</option>`).join('')}</optgroup>
     </select></label>
     <div id="map-selected"></div>
@@ -121,17 +124,41 @@ export function mapMarkup(){
       <div role="status" id="map-result"></div>
     </details>
     <details class="inset" id="datum"><summary>기준점과 축척의 한계${icon('down',17)}</summary>
-      <p>여백을 포함한 전체 도판을 1,550 × 1,060칸으로 맞추고 중앙의 (960, 700)을 원점으로 잡았습니다. 원도 화소나 진북 기준 좌표와는 다릅니다.</p>
-      <p class="formula">x = 2 × (u − 960)　 z = 2 × (v − 700)</p>
-      <p>계획 범위 53,054평과 외곽선을 같은 영역으로 가정해 한 칸을 약 2m로 잡았습니다. 현대 등기 면적과 직접 비교할 수 없습니다.</p>
+      <p>여백을 포함한 전체 도판을 ${t.imageSize.map(n=>n.toLocaleString('ko')).join(' × ')}칸으로 맞추고 (${t.origin.join(', ')})을 원점으로 잡았습니다. 원도 화소나 진북 기준 좌표와는 다릅니다.</p>
+      <p class="formula">x = ${t.metersPerPixel} × (u − ${t.origin[0]})　 z = ${t.metersPerPixel} × (v − ${t.origin[1]})</p>
+      <p>계획 범위 ${plan.inventory.areaPyeong.toLocaleString('ko')}평과 외곽선을 같은 영역으로 가정해 한 칸을 약 ${t.metersPerPixel}m로 잡았습니다. 현대 등기 면적과 직접 비교할 수 없습니다.</p>
       <ol>${t.anchors.map(a=>`<li>${a.name} <b>(${a.uv.join(', ')})</b></li>`).join('')}</ol>
-      <p>도면 안의 기준점입니다. 오차 범위를 측량하지 못했습니다. 판독이 3칸만 달라도 모형에서는 약 6m가 달라집니다.</p>
+      <p>도면 안의 기준점입니다. 오차 범위를 측량하지 못했습니다. 판독이 3칸만 달라도 모형에서는 약 ${Number((3*t.metersPerPixel).toFixed(2))}m가 달라집니다.</p>
     </details>
   </div>`
 }
-export function mapSelection(b?:Building) {
-  return b?`<div class="row map-choice"><strong>${label(b)} · ${b.kind==='residential'?b.type+'평형 가정':'위치 추정'}</strong><button class="link-button" data-action="profile">기록 보기${icon('right',15)}</button></div>`:
-  `<p class="map-help">도식에서 건물을 고르면 3D로 이동합니다. 동 번호는 미판독이며 윤곽과 평형은 묶음별 추정입니다.</p>`
+export function mapSelection(b?:Building,open=false) {
+  if(!b)return `<p class="map-help">도식에서 건물을 고르면 3D로 이동합니다. 동 번호는 ${plan.buildings.length}개 중 ${numbered.length}개를 확인했습니다. 평형과 자리는 묶음별 추정입니다.</p>`
+  const residential=b.kind==='residential'
+  const members=residential?plan.buildings.filter(o=>o.group===b.group):[]
+  const name=(item:Building)=>item.id.replace(/^unknown-/,'')
+  const p=b.pixels,g=b.geometry
+  const num=(x:number)=>Number(x.toFixed(2))
+  const status=residential?(b.type+'평형'+(b.typeStatus==='verified'?'':' 추정')):'생활시설'
+  const tag=residential?'모형 '+escape(name(b))+' · '+(b.number===null?'동 번호 미확인':label(b)):'모형 위치와 크기'
+  return `<section class="pick-card">
+    <div class="row map-choice"><strong>${label(b)} · ${status}</strong><button class="link-button" data-action="profile">기록 보기${icon('right',15)}</button></div>
+    <details id="footprint" class="inset" ${open?'open':''}>
+      <summary>${badge(b.evidence_status)} ${tag}${icon('down',17)}</summary>
+      ${members.length?`<label class="find-place"><span>같은 묶음</span>
+        <select id="compare-block">${members.map(m=>`<option value="${m.id}" ${b.id===m.id?'selected':''}>모형 ${escape(name(m))} · ${m.number===null?'번호 미확인':label(m)}</option>`).join('')}</select>
+      </label>`:''}
+      <dl class="position-ledger">
+        ${p?`<dt>도식 중심 (u, v)</dt><dd>(${p.u}, ${p.v})칸</dd>`:''}
+        <dt>3D 중심 (x, z)</dt><dd>(${num(g.x)}, ${num(g.z)}) m</dd>
+        <dt>가로 × 깊이</dt><dd>${num(g.width)} × ${num(g.depth)} m</dd>
+        <dt>도판 오른쪽 기준</dt><dd>${num(g.angle)}° · 시계 방향이 +</dd>
+      </dl>
+      <p>${escape(b.notes)}</p>
+      <p class="map-caution">${residential?'영문과 숫자는 모형 식별자입니다. ':''}수치는 보행용 모형에서 잰 값이며 실제 위치와 치수는 다를 수 있습니다.</p>
+      ${b.candidateNumber?`<button class="link-button" data-action="photo-96">${icon('camera',16)}1996년 ${b.candidateNumber}동 사진과 비교${icon('right',15)}</button>`:''}
+    </details>
+  </section>`
 }
 
 export function regionalInfo(id=''){
@@ -197,7 +224,17 @@ export class PlanViewer {
     this.observer=new ResizeObserver(()=>this.refresh())
     this.observer.observe(svg)
     const choice=el<HTMLSelectElement>('#place-list',root)
-    choice.onchange=()=>{if(choice.value)this.choose(choice.value)}
+    choice.onchange=()=>{
+      const value=choice.value
+      if(value.startsWith('row-')){
+        const block=plan.buildings.find(b=>b.group===value.slice(4))
+        if(block)this.choose(block.id)
+      }else if(value)this.choose(value)
+    }
+    el('#map-selected',root).onchange=e=>{
+      const item=e.target
+      if(item instanceof HTMLSelectElement&&item.id==='compare-block')this.choose(item.value)
+    }
     const field=el<HTMLInputElement>('#map-file')
     field.onchange=()=>{
       if(field.files?.length)this.load(field.files[0])

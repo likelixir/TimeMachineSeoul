@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "check": "tsc --noEmit",
+    "plan:apply": "node scripts/plan-transform.mjs --write",
     "data:check": "node scripts/plan-transform.mjs && node scripts/check-assets.mjs",
     "validate": "npm run check && node scripts/plan-transform.mjs --self-test && node scripts/check-assets.mjs && npm test",
     "build": "npm run data:check && npm run check && vite build",

@@ -54,7 +54,21 @@
 .swatches span:nth-child(3)::before{background:#b74b2c}
 .swatches svg{color:var(--rust)}
 #map-selected .map-help,#map-selected .map-choice{padding:12px 15px;background:#ecece3;border-radius:10px;line-height:1.63;font-size:13px;min-height:59px;margin:10px 0 19px}
-#map-selected .map-choice{font-size:14px}
+#map-selected .map-choice{font-size:14px;padding:12px 0 9px;margin:0;min-height:0}
+.pick-card{margin:10px 0 16px;background:#ecece3;border-radius:10px;padding:0 15px}
+.pick-card .inset{padding-bottom:0}
+.pick-card .inset summary{font-size:13px;padding:11px 0;gap:7px}
+.pick-card .inset[open]{padding-bottom:12px}
+.pick-card .inset .map-caution{font-size:12px;color:#575a4f;margin:7px 0 0}
+.pick-card .inset .link-button{margin-top:12px}
+.position-ledger{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:6px;margin:11px 0;background:#faf9f2;border-radius:8px;padding:11px 13px}
+.position-ledger dt{color:var(--secondary)}
+.position-ledger dd{text-align:right;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:380px){
+  .pick-card{padding:0 10px}
+  #map-selected .map-choice{font-size:13px}
+  .position-ledger{padding:9px;font-size:12px}
+}
 #map-selected .map-help b{display:block}
 .inset{border-top:1px solid var(--line);padding:0 0 7px}
 .inset p,.inset li{font-size:13px;line-height:1.75;color:var(--secondary);margin:0 0 12px}

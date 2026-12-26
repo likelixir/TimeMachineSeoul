@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>같은 골목, 두 가지 빛 · TimeMachineSeoul</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Exhibit;src:url(../public/fonts/text.woff);font-weight:400;font-display:swap}
+@font-face{font-family:Exhibit;src:url(../public/fonts/bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:ExhibitSerif;src:url(../public/fonts/serif.woff);font-weight:700;font-display:swap}
+:root{--rust:#a53b1f;--dark:#24312c;--line:#d7d8cd;--pale:#f9f8f2;--serif:ExhibitSerif,'Noto Serif CJK KR',Batang,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--dark);font:15px/1.7 Exhibit,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.03em;word-break:keep-all}
+h1,h2,p,figure,dl,dd,main{margin:0}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+a{color:var(--rust);text-underline-offset:4px}
+:focus-visible{outline:3px solid #dd8750;outline-offset:3px}
+.wrap{width:min(1450px,93vw);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,figcaption,.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .wrap{height:76px}
+.logo{display:flex;align-items:center;font:bold 24px Georgia,serif;letter-spacing:-.055em}
+.logo span,.tag{color:var(--rust)}
+.logo svg{width:34px;margin-right:11px}
+small,.tag{font-size:13px;font-weight:700}
+.tag{display:flex;align-items:center;gap:10px}
+.tag:before{content:"";width:28px;height:2px;background:var(--rust)}
+h1{font:700 clamp(27px,2.6vw,46px)/1.5 var(--serif);letter-spacing:-.08em;margin-top:6px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:13px;margin:28px 0 24px}
+nav{justify-content:normal;align-self:flex-end;gap:2px;background:#eae9df;padding:4px;border-radius:12px}
+nav button{min-height:40px;padding:0 20px;font-weight:700;border-radius:9px;font-size:14px}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #292e2329;color:var(--rust)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 266px;gap:clamp(18px,2.6vw,40px)}
+.images{position:relative;isolation:isolate;aspect-ratio:16 / 9;border-radius:14px;background:#393935;overflow:hidden;--pct:50%}
+.images img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+.images input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:ew-resize;touch-action:pan-y}
+.images:focus-within{outline:3px solid #d88750;outline-offset:4px}
+#seam{position:absolute;left:var(--pct);width:2px;top:0;bottom:0;background:white;box-shadow:0 0 6px #0004;transform:translateX(-50%)}
+#seam svg{position:absolute;left:50%;top:50%;width:46px;transform:translate(-50%,-50%);filter:drop-shadow(0px 2px 8px #21140355)}
+.images b{position:absolute;top:18px;left:18px;color:white;background:#1a241fdb;border:1px solid #ffffff55;font-size:13px;padding:6px 13px;border-radius:7px;pointer-events:none}
+.images b:last-of-type{left:auto;right:18px}
+figcaption{font-size:13px;margin-top:10px;color:#525c53}
+figcaption a{font-weight:700;white-space:nowrap}
+figcaption button{text-decoration:underline;text-underline-offset:3px}
+.index{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.index button{text-align:left;padding:11px 0 10px;border-top:2px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:700}
+.index span{font:italic 18px Georgia,serif;color:#66716a}
+.index button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
+.index button[aria-pressed=true] span{color:var(--rust)}
+aside{display:flex;flex-direction:column;gap:15px}
+aside p,footer{font-size:14px;color:#566058;line-height:1.85}
+aside h2{font:700 24px/1.5 var(--serif);letter-spacing:-.06em}
+dl{border-block:1px solid var(--line);display:grid;grid-template-columns:auto auto;padding-block:14px;font-size:14px;gap:4px;text-align:left}
+dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+#count{color:var(--rust);font-weight:700;font-variant-numeric:tabular-nums}
+.tip{padding:16px 18px;background:#eeeee5;border-radius:12px;font-size:13px}
+.tip b{display:block;margin-bottom:5px;color:var(--dark)}
+footer{margin:32px 0 28px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:24px}
+footer a{white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:1020px){
+ .grid{grid-template-columns:1fr}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;align-items:center}
+ aside .split,aside h2,aside>p{grid-column:1}
+ aside dl{grid-column:2;grid-row:1/4}
+ aside .tip{grid-column:1/-1}
+}
+@media (max-width:700px){
+ body{font-size:14px}
+ .wrap{width:92vw}
+ header .wrap{height:60px}
+ .logo{font-size:19px}.logo svg{width:28px;margin-right:7px}
+ header small{font-size:11px}
+ .heading,footer{flex-direction:column;align-items:flex-start;margin:18px 0 14px}
+ nav{width:100%}
+ nav button{width:50%;padding:0;min-height:36px;font-size:13px}
+ .images{border-radius:9px}
+ .images b{left:9px;top:9px;font-size:11px;padding:4px 8px}
+ .images b:last-of-type{right:9px}
+ #seam svg{width:35px}
+ figcaption{font-size:12px;gap:5px}
+ .index{margin-top:14px;gap:6px}
+ .index button{display:grid;font-size:12px;gap:4px;text-align:center;padding:8px 0 5px;white-space:nowrap}
+ .index span{font-size:16px}
+ aside{display:flex;align-items:stretch;gap:10px}
+ aside h2{font-size:21px}
+ aside p,footer{font-size:13px}
+ footer{gap:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="7" fill="#ac4123"/><path stroke="#fff" fill="none" stroke-width="1.25" d="M6 29V11l9-4 7 4v7l6 2v9H6ZM15 7v22m0-9 7-2m0 0v11M9 14v2m3-3v2m-3 4v2m3-3v2m6 3v2m7-2v2"/></svg>TimeMachine<span>Seoul</span></div><small>잠실주공 3단지　/　시각 검증</small></div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="tag">1975년의 골목을 만드는 과정</div><h1>같은 골목, 두 가지 빛</h1></div>
+    <nav aria-label="비교 방식"><button data-mode="render" aria-pressed="true">웹과 기준 렌더</button><button data-mode="history" aria-pressed="false">처음과 개선 후</button></nav>
+  </div>
+  <div class="grid">
+    <figure>
+      <div class="images">
+        <img id="right" alt="오른쪽 이미지"><img id="left" alt="왼쪽 이미지">
+        <div id="seam"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fefdf7"/><path d="m17 16-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="#384139" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <b id="label-a">Three.js</b><b id="label-b">Blender Cycles</b>
+        <input id="slide" type="range" min="0" max="100" value="50" aria-label="왼쪽 이미지 표시 비율">
+      </div>
+      <figcaption><a id="source-a" href="#" target="_blank" rel="noopener">왼쪽 원본 ↗</a><button id="reset">경계선을 가운데로</button><a id="source-b" href="#" target="_blank" rel="noopener">오른쪽 원본 ↗</a></figcaption>
+      <div class="index" role="group" aria-label="시각 개선 단계">
+        <button data-id="01"><span>01</span>형태</button>
+        <button data-id="02"><span>02</span>햇빛</button>
+        <button data-id="03"><span>03</span>간접광</button>
+        <button data-id="04"><span>04</span>원경</button>
+        <button data-id="05" aria-pressed="true"><span>05</span>유리</button>
+      </div>
+    </figure>
+    <aside aria-live="polite">
+      <div class="split"><small id="count"></small><small>두 동의 시험 모형</small></div>
+      <h2 id="headline"></h2><p id="story"></p>
+      <dl>
+        <dt>눈높이</dt><dd>1.60 m</dd>
+        <dt>수직 화각</dt><dd>57°</dd>
+        <dt>부품 수</dt><dd id="parts"></dd>
+        <dt>식재 수</dt><dd id="plants"></dd>
+        <dt id="stat-label"></dt><dd id="stat"></dd>
+      </dl>
+      <p class="tip"><b>비교하는 법</b><span id="note"></span> 경계선을 끌거나 Tab으로 선택해 방향키로 움직이세요.</p>
+    </aside>
+  </div>
+  <footer><p>두 이미지 모두 컴퓨터로 그린 장면입니다. 1975년의 실제 사진이나 준공 상태를 보여주지 않습니다. 식재와 색, 외관의 세부 형태는 추정과 연출을 포함합니다.</p><a href="../QA.md">검증 기록 읽기 ↗</a></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s)
+const stages={
+  '01':['창과 난간의 깊이','벽체와 창틀을 분리하고 난간을 앞으로 내밀었습니다. 발코니와 출입구의 깊이가 보이는지, 그늘이 땅에 닿는지 살펴보세요. 첫 비교는 두 렌더의 식재 재질 갱신 시점이 다릅니다.',5874,550,8,153418],
+  '02':['햇빛을 길 건너에서','햇빛의 방향을 바꾸고 주변광을 낮춰 창틀에 그늘을 만들었습니다. 창마다 커튼을 달리하고 나무 사이 간격과 흙빛도 조정했습니다.',6388,1268,10,154412],
+  '03':['그늘에 남은 빛','창틀과 발코니에 닿는 간접광과 가려진 정도를 부품 885개의 각 면에 미리 계산해 넣었습니다. 전봇대 사이의 늘어진 전선도 보입니다.',7315,1268,10,166370],
+  '04':['멀리 보이는 풍경','먼 하늘과 땅의 경계를 다듬고 길 끝에 나무를 더했습니다. 기준 렌더의 식재와 지평선은 웹의 거리별 표현과 차이가 있습니다.',7315,1393,42,172160],
+  '05':['창에 비친 맞은편','창마다 달라지는 커튼의 경계를 정리하고 유리에는 맞은편 건물을 단순화해 비췄습니다. 지붕 위 구조물과 창 아래의 접촉 그림자도 비교해 보세요.',7713,1393,64,175566]
+}
+let id='05',mode='render'
+const street=n=>n==='05'?'screenshots/pilot-1920.png':'iterations/'+n+'/street.png'
+const cycles=n=>n==='04'?'screenshots/cycles-1920.png':'iterations/'+n+'/cycles.png'
+const slide=q('#slide')
+function split(){
+  q('.images').style.setProperty('--pct',slide.value+'%')
+  slide.setAttribute('aria-valuetext','왼쪽 '+slide.value+'%, 오른쪽 '+(100-slide.value)+'%')
+  q('#label-a').hidden=Number(slide.value)<22
+  q('#label-b').hidden=Number(slide.value)>75
+}
+function draw(){
+  const [title,description,parts,plants,samples,triangles]=stages[id]
+  const render=mode==='render'
+  const text=(s,v)=>q(s).textContent=v
+  text('#headline',title)
+  text('#story',description)
+  text('#count',id+' / 05')
+  text('#parts',parts.toLocaleString('ko'))
+  text('#plants',plants.toLocaleString('ko'))
+  text('#stat-label',render?'Cycles 샘플':'웹 삼각형')
+  text('#stat',render?samples:triangles.toLocaleString('ko'))
+  text('#note',render?'같은 위치에서 본 웹 화면과 CPU 경로 추적 결과입니다. 두 렌더는 유리 반사, 하늘, 나뭇잎의 표현 방식이 다릅니다.':'왼쪽은 01 단계, 오른쪽은 선택한 단계입니다. 두 화면 모두 Three.js에서 그렸습니다.')
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+  for(const b of document.querySelectorAll('[data-id]')){
+    b.setAttribute('aria-pressed',String(b.dataset.id===id))
+    b.disabled=!render&&b.dataset.id==='01'
+    b.style.opacity=b.disabled?'.5':'1'
+  }
+  function place(side,key,file,caption){
+    text('#label-'+key,caption)
+    const image=q('#'+side)
+    image.src=file
+    image.alt=caption+' · 두 주거동 사이를 바라본 골목'
+    q('#source-'+key).href=file
+  }
+  place('left','a',render?street(id):street('01'),render?'Three.js':'처음 · 01')
+  place('right','b',render?cycles(id):street(id),render?'Blender Cycles':'개선 · '+id)
+  split()
+}
+slide.oninput=split
+q('#reset').onclick=()=>{slide.value='50';split()}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+  mode=b.dataset.mode
+  if(id==='01'&&mode==='history')id='05'
+  draw()
+}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{id=b.dataset.id;draw()}
+draw()
+</script>
+</body>
+</html>

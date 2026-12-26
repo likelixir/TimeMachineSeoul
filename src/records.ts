@@ -36,6 +36,7 @@ export const details=clueData
 export type Detail=typeof details[number]
 export const offer=offerData
 export type Viewpoint=typeof sightlines[number]|Detail|typeof offer.model
+export const numbered=plan.buildings.filter(b=>b.number!==null&&b.numberStatus==='verified')
 export const blocks=[...plan.buildings,...plan.facilities]
 export const byId=new Map(blocks.map(b=>[b.id,b]))
 export const sources=sourceData as Source[]
