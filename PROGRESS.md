@@ -126,3 +126,9 @@
 - [x] 그래픽 컨텍스트를 잃은 뒤 미리보기와 다시 열기 버튼이 나타나고 조작이 복구되었다. `npm run test:e2e -- --grep "WebGL|3D 로딩"` 2/2와 `node scripts/player-check.mjs` 성공. 새 폴더에서 설치·검사·빌드한 `5583554`의 결과가 최종 실행용 ZIP의 49개 정적 파일과 같았다.
 - [x] 세 차례 프로덕션 계측, `node scripts/bench-summary.mjs`, `python3 scripts/check-delivery.py`, 실행본·로컬 응답·사진첩 대조를 통과했다. 최종 캡처 99장과 두 동 시험 구간부터 전체 단지까지의 반복 결과를 보존했다.
 - `node scripts/reel.mjs render 1280 20` 실행 중. 26초 분량, 520프레임 목표다. 개발 서버 5173의 `scripts/views.html`을 사용한다. `.work/reel-1280-20`에 각 프레임과 카메라 기록을 보존한다. 다음은 동영상과 전체 소스 압축 파일 검사다.
+
+## 05:04 사료 대장과 압축본에서의 재검사
+
+- [x] `node scripts/evidence-index.mjs --write` 후 검산과 양방향 자료 탐색을 확인했다. 210개 행의 상태는 확인 23, 추정 57, 연출 94, 미확인 36이다. 사진이나 시대별 자료의 확인 표시는 개별 동을 검증했다는 뜻과 구별한다. 신규 사료 수정 절차는 RECONSTRUCTION.md와 대장에 남겼다.
+- [x] `95dd704`를 임시 압축해 ZIP 439개 파일의 일치를 확인했다. 문서 변경 뒤 이전 ZIP을 대조했을 때 수정된 RECONSTRUCTION.md를 검출했다. 최종 대조에는 `scripts/check-source.py`를 사용한다.
+- `npm run test:e2e -- --config scripts/playwright-player.config.mjs`로 별도 폴더에 푼 최종 실행용 ZIP에서 전체 검사를 진행 중이다. 재생 성능은 이 검사와 보행 영상 렌더를 동시에 돌리기 전에 별도로 계측했다.

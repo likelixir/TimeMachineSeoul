@@ -4,7 +4,7 @@
 
 눈높이 1.6m에서 주거동 사이를 걷고, 가게 앞 쌀가마니를 눌러 당시의 장보기 기록을 읽는 한국어 웹 박물관입니다. 첫 장면은 1975년 계획에 근거한 모형입니다. 서울기록원은 잠실 1~4단지의 완공을 1976년으로 설명합니다. [서울기록원 전시](https://archives.seoul.go.kr/contents/jamsiljugong)
 
-[빠른 시작](#빠른-시작) · [조작법](#조작법) · [배치도 대조](#배치도와-원도-대조) · [자료와 권리](SOURCES.md) · [복원 근거](RECONSTRUCTION.md) · [검증 결과](QA.md) · [작업 기록](PROGRESS.md)
+[빠른 시작](#빠른-시작) · [조작법](#조작법) · [배치도 대조](#배치도와-원도-대조) · [자료와 권리](SOURCES.md) · [사료와 모형 연결 대장](docs/EVIDENCE.md) · [복원 근거](RECONSTRUCTION.md) · [검증 결과](QA.md) · [작업 기록](PROGRESS.md)
 
 ![3단지 조감도와 탐험 인터페이스](docs/screenshots/aerial.png)
 
@@ -104,7 +104,8 @@ npm run test:e2e
 ```
 
 - `validate`는 TypeScript, 자료와 출처 대조, 좌표 재계산, 인위적 오류 검출, 사진 무결성, Vitest를 실행합니다. 원도의 작은 글씨 판독은 자동 검사 대상에 포함되지 않습니다.
-- E2E는 4173 포트가 비어 있을 때 실행하세요. 프로덕션 빌드와 서버 시작·종료를 자동 처리합니다. 로컬 Chromium이 `/usr/bin/chromium`에 있으면 사용합니다. 다른 경로에서는 `CHROMIUM_PATH=/path/to/chromium npm run test:e2e`로 지정하거나 Playwright가 지원하는 Chromium을 설치합니다. 브라우저 자체 샌드박스를 유지합니다.
+- 기본 E2E는 4173 포트가 비어 있을 때 실행하세요. 프로덕션 빌드와 서버 시작·종료를 자동 처리합니다. 로컬 Chromium이 `/usr/bin/chromium`에 있으면 사용합니다. 다른 경로에서는 `CHROMIUM_PATH=/path/to/chromium npm run test:e2e`로 지정하거나 Playwright가 지원하는 Chromium을 설치합니다. 브라우저 자체 샌드박스를 유지합니다.
+- 별도 실행본을 검사하려면 ZIP에서 `node scripts/serve.mjs`로 4173을 연 상태로 소스 폴더에서 `npm run test:e2e -- --config scripts/playwright-player.config.mjs`를 사용합니다. 이 검사는 열려 있는 로컬 전시를 사용합니다.
 - `npm run dev`가 실행 중이면 별도 터미널에서 `node scripts/capture.mjs review both`, `node scripts/performance.mjs review`를 실행할 수 있습니다. 결과는 `.work/review/`에 저장됩니다. `?qa`는 로컬 계측용입니다. `final` 라벨은 보관용 캡처를 갱신합니다.
 - [검증 기록과 실제 속도](QA.md) · [독립 검수 메모](docs/INDEPENDENT_REVIEW.md) · [원본 크기 캡처](docs/screenshots) · [Blender Cycles 1920×1080](docs/iterations/05/cycles.png) · [동일 카메라의 Three.js](docs/screenshots/pilot-1920.png)
 
@@ -121,5 +122,7 @@ npm run test:e2e
 | [tests/](tests) | 사료·공간 단위 검사, 입력·장면·패널 통합 검사 |
 | [public/](public) | 자체 제작 재질과 글꼴 부분집합, 허가된 사진 공개본, [이용 고지](public/THIRD_PARTY.txt) |
 | [docs/](docs) | 반복 기록과 측정치, 독립 검토, 비교 페이지, 캡처 |
+
+[사료와 모형 연결 대장](docs/EVIDENCE.md)에서 210개 항목의 근거와 판독 메모를 볼 수 있습니다. `node scripts/evidence-index.mjs --source photo96alley`는 사진에서 해당 사진을 참고한 항목으로, `node scripts/evidence-index.mjs --object unknown-A4`는 모형에서 원자료로 찾아갑니다.
 
 새 자료의 반영 절차는 [RECONSTRUCTION.md](RECONSTRUCTION.md), 출전과 조건은 [SOURCES.md](SOURCES.md)에 있습니다. 원도·광고·기사의 이미지 파일을 이 저장소에 추가하려면 개별 이용 조건을 먼저 확인하세요.

@@ -99,7 +99,8 @@
 2. 근거가 바뀐 모형만 수정한다. 도판 좌표는 [plan.json](data/plan.json)의 `pixels`에서 고친다. 직사각형은 `u,v,width,depth,angle`, 도로는 `points,width`, 외곽은 `points`를 쓴다. 원점과 계수는 `transform`에 둔다. 위치 근거와 달리 형태가 불분명하면 `notes`에 남긴다. `geometry`는 직접 입력하는 대신 아래 변환 명령으로 다시 만든다.
 3. 실제 동 번호를 확인했을 때만 `number`에 정수를 넣고 `numberStatus`를 `verified`로 바꾼다. 기존 `candidateNumber`를 제거하고, 판독 자료 ID를 `source_ids`와 `numberSourceIds` 양쪽에 넣는다. 연구 기록에 판독한 도면의 시기·판본·영역을 남긴다. 내부 ID를 유지해야 다른 파일의 연결이 살아 있다. 번호가 확인된 동은 지도와 목록에 자동 반영된다.
 4. 공통 치수 변경은 [architecture.json](data/architecture.json)을 사용한다. 동선·사진 시점·주석·화단은 목표가 다르므로 모형 미터로 분리했다. 기준점·축척이나 동 위치를 바꾸면 해당 동선과 시점도 점검한다. 모형 폭과 유형이 달라지면 창과 계단 개수, 가림 판정, 충돌체가 함께 달라진다.
-5. 자료와 전시를 검증하고 변경 전후를 남긴다.
+5. `node scripts/evidence-index.mjs --write`로 [사료와 모형 연결 대장](docs/EVIDENCE.md)을 다시 만든다. `node scripts/evidence-index.mjs`는 JSON과 대장이 일치하는지 확인한다. 대장은 데이터에서 생성하므로 Markdown을 직접 편집해도 모형에는 반영되지 않는다.
+6. 변경된 항목을 검증하고 전후 화면을 보존한다.
 
 ```sh
 npm run plan:apply
@@ -151,6 +152,31 @@ node scripts/visual-check.mjs dev
 `slice.mjs`는 웹의 두 동 시험 화면과 같은 부품·시점·태양 방향을 `.work/slice.json`에 내보낸다. Blender에서 별도 CPU 장면을 재구성해 렌더링한다. 비교 스크립트의 RGB 평균 절대차는 밝기·재질 차이의 추적용이다. [보관한 05 기준](docs/iterations/05/cycles.json)은 1920×1080, 64샘플, 372.611초였다. `node scripts/stills.mjs pilot`은 이 설정의 시점·부품 수와 현재 시험 모형이 일치하는지 확인하고 고해상도 웹 캡처를 갱신한다. 모형이 달라지면 기존 비교 쌍을 보존하고 새 시험 단계를 만든다.
 
 글꼴은 `python scripts/fonts.py`로 소스와 데이터에 쓰이는 글자만 남기고 글꼴명을 바꿨다. 설치 위치가 다르면 Noto의 네이티브 TTC 파일이 있는 폴더를 첫 인수로 지정한다. 원본 약관은 [OFL.txt](public/fonts/OFL.txt)에 보존한다. `node scripts/poster.mjs`는 전시의 기본 조감도에서 가로와 세로 시작 이미지를 다시 만든다. 두 명령 뒤에는 `npm run validate`와 프로덕션 빌드를 다시 실행한다.
+
+## 3D 카메라로 관람 영상 만들기
+
+실행 중인 전시와 같은 컨트롤러, 건물 모듈, 재질, 도보 경로를 사용한다. `scripts/views.html`이 개발 서버의 모델을 초기화하고 [reel.mjs](scripts/reel.mjs)가 프레임별로 카메라를 이동한다. 균형 품질에서 각 장면을 정지 해상도로 다시 그린 뒤에 자막을 넣는다. 역사 사진이나 한 장의 렌더를 움직이는 방식은 사용하지 않는다. 스피커가 없는 환경에서도 볼 수 있도록 소리 없이 제작한다.
+
+| 재생 구간 | 위치 | 카메라와 해석 |
+|---|---|---|
+| 0~4초 | 단지 위 | 전체 주거열의 방향을 비교할 수 있도록 궤도를 따라 이동 |
+| 4~9초 | 주거동 사이 | `lane` 출발점에서 약 6.8m 걸으며 판상동의 창과 난간을 관찰 |
+| 9~13초 | 종합상가 앞 | `center` 동선에서 5.4m 이동. 실제 당시의 입점 목록은 미확인 |
+| 13~18초 | 쌀·연탄 판매점 | `shops` 동선에서 6m 이동. 사용한 소품과 간판은 예시 |
+| 18~22초 | 꽃밭과 벤치 | `garden`의 끝 4.5m에서 시선을 벤치 방향으로 이동 |
+| 22~26초 | 해질녘 | 같은 주거열에서 약 5.1m 이동. 방위와 날짜에 따른 일조량 재현은 유보 |
+
+첫 조감도 이후 카메라 높이는 1.6m, 수직 화각은 57도다. 각 구간은 장면 전환으로 이어지며 단일 보행 동선으로 연출하지 않았다. 전시의 자동 안내보다 걸음을 천천히 옮기고 시선을 조절했다. 인물 재연과 자료 영상은 사용하지 않았다. 이 영상의 재생 속도는 웹 브라우저의 실시간 처리 성능과 관련이 없다.
+
+재현하려면 `npm run dev -- --strictPort`로 개발 서버를 켜 두고 다음을 별도 터미널에서 실행한다. 시스템 Chromium과 FFmpeg의 libx264, ffprobe가 필요하다. 이 환경에서는 FFmpeg 7.1.5를 사용했다.
+
+```sh
+node scripts/reel.mjs sample 1280 20
+node scripts/reel.mjs render 1280 20
+python3 scripts/check-reel.py .work/TimeMachineSeoul-walk.mp4
+```
+
+`sample`은 각 구간에서 세 프레임씩 뽑는다. `render`는 전체 520개를 `.work/reel-1280-20`에 순서대로 보존하고 당시 실제 촬영 영상과 혼동하지 않도록 장면에 계획·추정·연출에 관한 설명을 붙인다. 같은 명령을 다시 실행하면 저장한 PNG와 카메라 기록이 모두 있는 프레임은 건너뛴다. 소스나 모형을 변경한 경우 이전 작업 폴더를 다른 이름으로 보존하고 다시 실행해야 한다. `node scripts/reel.mjs encode 1280 20`으로 완성된 프레임 묶음을 다시 인코딩할 수 있다.
 
 ## 다음 조사 순서
 
