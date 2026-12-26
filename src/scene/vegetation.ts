@@ -39,6 +39,7 @@ class BotanicalMesh {
       const normal = side.clone().multiplyScalar(Math.cos(a)).addScaledVector(front, Math.sin(a))
       for (let j = 0; j < 2; j++) {
         const p = (j ? end : start).clone().addScaledVector(normal, row[6 + j])
+        p.addScaledVector(axis, (j ? 1 : -1) * row[6 + j] * .62)
         this.vertex(p, normal, i / segments, p.y * 8, .82 + .16 * Math.cos(a))
       }
       const k = first + 2 * i
@@ -47,14 +48,14 @@ class BotanicalMesh {
   }
 
   /** Leaf clusters use a curved surface and radiating normals instead of a planar normal. */
-  spray(root: THREE.Vector3, up: THREE.Vector3, right: THREE.Vector3, value: number, tile: number) {
+  spray(root: THREE.Vector3, up: THREE.Vector3, right: THREE.Vector3, value: number, tile: number, simple = false) {
     const first = this.positions.length / 3
     const outward = root.clone().addScaledVector(up, .5)
     outward.y = 0
     outward.normalize()
     const grass = tile === 3
-    const along = grass ? 1 : 2
-    const across = grass ? 1 : 2
+    const along = grass || simple ? 1 : 2
+    const across = grass || simple ? 1 : 2
     for (let j = 0; j <= along; j++) {
       for (let i = 0; i <= across; i++) {
         const u = i / across, v = j / along
@@ -99,33 +100,53 @@ function trees(template: typeof templates[number]) {
 
 function groundCover(grass: boolean, simple = false) {
   const g = new BotanicalMesh()
-  const count = simple ? 3 : grass ? 4 : 10
+  const count = simple ? 2 : grass ? 4 : 10
   for (let i = 0; i < count; i++) {
-    const a = i * 2.39996
+    const a = i * (simple ? Math.PI / 2 : 2.39996)
     const side = new THREE.Vector3(Math.cos(a), 0, Math.sin(a))
     const out = new THREE.Vector3(-side.z, 0, side.x)
-    const width = grass ? 1.58 : simple ? 1.42 : 1.12
-    const height = grass ? 1.36 : 1.08
-    const root = out.clone().multiplyScalar(simple ? .01 : .12)
-    const up = Y.clone().multiplyScalar(height * (.9 + .11 * Math.cos(17 * a)))
-    up.addScaledVector(out, grass ? .085 : .36 * Math.sin(a) + .23)
-    g.spray(root, up, side.multiplyScalar(width), .98 + .12 * Math.sin(a * 5), grass ? 3 : 2)
+    const width = grass ? 2.7 : simple ? 1.42 : 1.26
+    const height = grass ? 1.09 : 1.22
+    const root = out.clone().multiplyScalar(grass ? .49 : simple ? .01 : .15)
+    root.y = grass ? -.08 : -.22
+    const up = Y.clone().multiplyScalar(height * (.83 + .22 * Math.cos(17 * a)))
+    up.addScaledVector(out, grass ? .12 : .51 * Math.sin(a) + .19)
+    g.spray(root, up, side.multiplyScalar(width), .98 + .12 * Math.sin(a * 5), grass ? 3 : 2, simple)
   }
   return g.finish()
 }
 
-function distantCrown(species: number, elevation: number) {
-  const g = new THREE.PlaneGeometry(1.1, 1.1)
-  const uv = g.getAttribute('uv')
-  for (let i = 0; i < uv.count; i++) {
-    uv.setXY(i, (species + .01 + uv.getX(i) * .98) / 4, (3 - elevation + .01 + uv.getY(i) * .98) / 4)
+
+/** All species and view angles share one draw per pass. The silhouette captured
+ * from the direction of the sun can also be projected onto a flat road. */
+function impostors(canopy: THREE.Texture, shadow: boolean) {
+  const material = new THREE.MeshBasicMaterial({
+    map: canopy, alphaTest: shadow ? 0 : .285, color: shadow ? 0x131d24 : 0xffffff,
+    transparent: shadow, depthWrite: !shadow, opacity: shadow ? .34 : 1,
+    polygonOffset: shadow, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  })
+  material.customProgramCacheKey = () => shadow ? 'crown-shadow' : 'crown-far'
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = 'attribute vec4 botanicalView;\n' + shader.vertexShader
+    shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', `
+      #include <uv_vertex>
+      vMapUv = (botanicalView.xy + uv * 0.98 + 0.01) * 0.25;
+    `)
+    if (shadow) {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
+        'diffuseColor.a *= texture2D(map, vMapUv, 1.35).a;')
+    } else {
+      // The source was generated with light on the left. Adjust lateral and
+      // back-lighting as the viewpoint changes, without flipping silhouettes.
+      shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>', `
+        #include <color_vertex>
+        #ifdef USE_INSTANCING_COLOR
+          vColor.rgb *= max(0.47, 0.91 + (uv.x - 0.5) * (0.94 + 1.47 * botanicalView.z) + 0.25 * botanicalView.w);
+        #endif
+      `)
+    }
   }
-  // Convert the world-up normal to this impostor's local frame, independently
-  // of the viewing azimuth, so that sun and dusk lighting remain consistent.
-  const normal = g.getAttribute('normal')
-  const pitch = [0, 37, 74][elevation] * Math.PI / 180
-  for (let i = 0; i < normal.count; i++) normal.setXYZ(i, 0, Math.cos(pitch), Math.sin(pitch))
-  return g
+  return material
 }
 
 function contactTexture() {
@@ -182,6 +203,7 @@ export function createVegetation(items: Plant[], quality: Quality) {
     return map
   }
   const canopy = asset('canopy')
+  canopy.anisotropy = quality === 'high' ? 4 : 1
   const bark = asset('bark')
   bark.wrapS = bark.wrapT = THREE.RepeatWrapping
   const shade = contactTexture()
@@ -195,17 +217,18 @@ export function createVegetation(items: Plant[], quality: Quality) {
     shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
       THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', ''))
   }
-  const distant = new THREE.MeshLambertMaterial({
-    map: canopy, side: THREE.FrontSide, alphaTest: .28,
-  })
+  const distant = impostors(canopy, false)
+  const projected = impostors(canopy, true)
   const ao = new THREE.MeshBasicMaterial({
-    color: 0x241e12, map: shade, transparent: true, opacity: .54, depthWrite: false,
+    color: 0x241e12, map: shade, transparent: true, opacity: .42, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
   })
   const batches: THREE.InstancedMesh[] = []
+  const casters = new Set<THREE.InstancedMesh>()
   function batch(g: THREE.BufferGeometry, m: THREE.Material, capacity: number, label: string, cast: boolean) {
     const mesh = new THREE.InstancedMesh(g, m, Math.max(1, capacity))
     mesh.name = label
+    if (cast) casters.add(mesh)
     mesh.castShadow = cast
     mesh.receiveShadow = m !== ao
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
@@ -230,7 +253,7 @@ export function createVegetation(items: Plant[], quality: Quality) {
     const width = h * (.81 + .38 * rand())
     const matrix = new THREE.Matrix4().makeRotationY(TAU * rand())
       .scale(new THREE.Vector3(width, h, width)).setPosition(x, y, z)
-    const color = new THREE.Color().setRGB(.78 + rand() * .37, .82 + rand() * .24, .8 + rand() * .24)
+    const color = new THREE.Color().setRGB(.84 + rand() * .28, .76 + rand() * .19, .97 + rand() * .26)
       .multiplyScalar(.78 + rand() * .38)
     const size = kind === 'tree' ? .48 * width : 1.92 * width
     const contact = new THREE.Matrix4().makeScale(size, 1, size).setPosition(x, y + .015, z)
@@ -242,13 +265,22 @@ export function createVegetation(items: Plant[], quality: Quality) {
     return {
       wood: batch(trunk, wood, counts[i], '나무 줄기', true),
       canopy: batch(crown, leaves, counts[i], '수관', true),
-      far: [0, 1, 2].map(pitch =>
-        batch(distantCrown(i, pitch), distant, counts[i], '원경 가로수', false)),
     }
   })
+  const count = Math.max(1, counts.reduce((n, x) => n + x, 0))
+  function atlasBatch(material: THREE.Material, name: string) {
+    const g = new THREE.PlaneGeometry(1.1, 1.1)
+    const view = new THREE.InstancedBufferAttribute(new Float32Array(4 * count), 4)
+    view.setUsage(THREE.DynamicDrawUsage)
+    g.setAttribute('botanicalView', view)
+    return { mesh: batch(g, material, count, name, false), view }
+  }
+  const far = atlasBatch(distant, '원경 가로수')
+  const shadow = atlasBatch(projected, '수관 투영 그림자')
   const hedge = batch(groundCover(false), leaves, shrubs, '관목', quality !== 'low')
   const smallHedge = batch(groundCover(false, true), leaves, shrubs, '원경 관목', false)
   const grass = batch(groundCover(true), leaves, grasses, '풀', false)
+  const smallGrass = batch(groundCover(true, true), leaves, grasses, '원경 풀', false)
   const contact = batch(new THREE.PlaneGeometry().rotateX(-Math.PI / 2), ao, plants.length, '식재 접지 그림자', false)
 
   const frustum = new THREE.Frustum(), matrix = new THREE.Matrix4()
@@ -262,29 +294,43 @@ export function createVegetation(items: Plant[], quality: Quality) {
     if (c) mesh.setColorAt(index, c)
   }
 
-  function update(camera: THREE.Camera) {
+  const sun = new THREE.Vector3(), shadowRight = new THREE.Vector3(), shadowAxis = new THREE.Vector3()
+  /** moving trades near detail for simpler direct-lit cards and projected shadows. */
+  function update(camera: THREE.Camera, moving = false, dusk = false) {
+    if (dusk) sun.set(-.82, .31, .50)
+    else sun.set(.65, .67, .48)
+    sun.normalize()
+    shadowRight.set(sun.z, 0, -sun.x).normalize()
+    shadowAxis.set(shadowRight.z, 0, -shadowRight.x)
+    distant.color.setRGB(dusk ? .78 : .90, dusk ? .46 : .89, dusk ? .34 : .82)
+    projected.opacity = dusk ? .22 : .34
     camera.updateWorldMatrix(true, false)
     viewer.setFromMatrixPosition(camera.matrixWorld)
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
-    for (const mesh of batches) mesh.count = 0
+    for (const mesh of batches) {
+      mesh.count = 0
+      mesh.castShadow = !moving && casters.has(mesh)
+      mesh.receiveShadow = !moving && (mesh.material === wood || mesh.material === leaves)
+    }
     for (const p of plants) {
       const center = p.sphere.center
       const distance2 = viewer.distanceToSquared(center)
       // Keep close, off-screen casters around the visitor.
-      if (distance2 > 18 * 18 && !frustum.intersectsSphere(p.sphere)) continue
+      if ((moving || distance2 > 18 * 18) && !frustum.intersectsSphere(p.sphere)) continue
       const distance = Math.sqrt(distance2)
       const d = distance / qualityScale
       if (p.kind === 'grass') {
-        if (d > 30) continue
-        push(grass, p.matrix, p.color)
+        if (moving ? distance > 9 : d > 30) continue
+        push(moving ? smallGrass : grass, p.matrix, p.color)
       } else if (p.kind === 'shrub') {
-        if (d > 210) continue
-        push(d < 23 ? hedge : smallHedge, p.matrix, p.color)
+        if (moving ? distance > 53 : d > 210) continue
+        push(!moving && d < 23 ? hedge : smallHedge, p.matrix, p.color)
       } else {
         const species = speciesBatches[p.species]
         const lod = THREE.MathUtils.clamp(p.h * 6.2, 20, 45)
-        p.close = d < lod * (p.close ? 1.12 : 1)
-        if (p.close) {
+        const close = moving ? distance < 3.25 : d < lod * (p.close ? 1.12 : 1)
+        if (!moving) p.close = close
+        if (close) {
           push(species.wood, p.matrix)
           push(species.canopy, p.matrix, p.color)
         } else {
@@ -302,16 +348,31 @@ export function createVegetation(items: Plant[], quality: Quality) {
           if (pitch < 2) anchored.addScaledVector(up, (height * viewCos[pitch] - p.h * up.y) * .5)
           scale.set(p.width, height, height)
           matrix.makeBasis(right, up, face).scale(scale).setPosition(anchored)
-          push(species.far[pitch], matrix, p.color)
+          far.view.setXYZW(far.mesh.count, p.species, 3 - pitch, right.dot(sun), face.dot(sun))
+          push(far.mesh, matrix, p.color)
+        }
+        if (moving || !close) {
+          // Project the silhouette in sun space along the light ray down to
+          // ground level. Use its own trunk base as the fixed registration point.
+          const angle = dusk ? 0 : 1
+          const length = p.h / sun.y
+          anchored.set(center.x, center.y - p.h * .5 + .142, center.z)
+            .addScaledVector(shadowAxis, .5 * length * viewCos[angle])
+          scale.set(p.width, length, 1)
+          matrix.makeBasis(shadowRight, shadowAxis, Y).scale(scale).setPosition(anchored)
+          shadow.view.setXYZW(shadow.mesh.count, p.species, 3 - angle, 0, 0)
+          push(shadow.mesh, matrix)
         }
       }
-      if (d < 85 || (p.kind === 'tree' && d < 280)) push(contact, p.contact)
+      if (moving ? p.kind !== 'grass' && distance < 22 : d < 85 || (p.kind === 'tree' && d < 280)) {
+        push(contact, p.contact)
+      }
     }
     for (const mesh of batches) {
       mesh.visible = mesh.count !== 0
       if (!mesh.visible) continue
-      for (const attr of [mesh.instanceMatrix, mesh.instanceColor]) {
-        if (!attr) continue
+      for (const attr of [mesh.instanceMatrix, mesh.instanceColor, mesh.geometry.getAttribute('botanicalView')]) {
+        if (!attr || !('clearUpdateRanges' in attr)) continue
         attr.clearUpdateRanges()
         attr.addUpdateRange(0, mesh.count * attr.itemSize)
         attr.needsUpdate = true
@@ -325,7 +386,7 @@ export function createVegetation(items: Plant[], quality: Quality) {
       mesh.geometry.dispose()
       mesh.dispose()
     }
-    for (const resource of [wood, leaves, distant, ao, canopy, bark, shade]) resource.dispose()
+    for (const resource of [wood, leaves, distant, projected, ao, canopy, bark, shade]) resource.dispose()
     group.clear()
   }
 

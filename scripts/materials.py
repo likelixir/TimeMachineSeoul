@@ -53,6 +53,7 @@ def surface(name, n, base, coarse, fine, roughness, slope):
         x = noise(n,8)*.44+noise(n,28)*.42+noise(n,90)*.23+grit*.22
         f += x*.2
         tint += x*1.2
+        alpine = np.clip((x+noise(n,4)*.35+.23)*1.9,0,1)
     if name=='brick':
         row,col = np.indices((n,n))
         # 200 mm by 67 mm bonds on a 1.6 m tile.
@@ -68,12 +69,14 @@ def surface(name, n, base, coarse, fine, roughness, slope):
     if name=='steel':
         f += noise(n,65,15)*.9
     alb = np.array(base)+(f*coarse+grit*fine-pores*(fine*2.2))[...,None]+tint[...,None]*[5,2,-4]
+    if name=='earth':
+        alb -= alpine[...,None]*[46.,17.,34.]
     save(name,alb,h,roughness + f*7 + grit*14,slope,metal=155 if name=='steel' else 0)
 
 surface('plaster',512,[230,226,215],7,8,206,.32)
 surface('cement',512,[202,199,190],10,12,214,.40)
-surface('asphalt',768,[123,119,110],11,25,212,.63)
-surface('earth',768,[182,165,128],15,19,227,.75)
+surface('asphalt',768,[116,113,107],8,19,205,.45)
+surface('earth',768,[163,148,105],15,19,227,.75)
 surface('brick',512,[172,102,68],12,13,204,.54)
 surface('steel',256,[199,201,200],5,3,120,.11)
 surface('glass',128,[212,223,231],1,1,51,.014)
@@ -84,12 +87,12 @@ def sky(sunset=False):
     lon = x / w * 2*pi - pi
     alt = pi*(.5-y/h)
     dx,dy,dz = np.cos(alt)*np.cos(lon), np.sin(alt), np.cos(alt)*np.sin(lon)
-    sun = np.array([-.52,.71,.48] if not sunset else [-.82,.31,.50])
+    sun = np.array([.65,.67,.48] if not sunset else [-.82,.31,.50])
     sun = sun/np.linalg.norm(sun)
     mu = np.maximum(0,dx*sun[0]+dy*sun[1]+dz*sun[2])
     atmo = np.exp(-(np.maximum(0,dy)*3.5)**.88)
-    zenith = np.array([68,128,175] if not sunset else [72,98,133], 'f')
-    horizon = np.array([243,238,217] if not sunset else [255,194,137], 'f')
+    zenith = np.array([82,135,176] if not sunset else [72,98,133], 'f')
+    horizon = np.array([232,231,219] if not sunset else [255,194,137], 'f')
     c = zenith + (horizon-zenith)*atmo[...,None]
     # Fractal cloud density in a projected horizontal layer.
     scale = np.maximum(dy,.033)
@@ -98,16 +101,16 @@ def sky(sunset=False):
         accum = np.zeros_like(a)
         for k in range(8):
             seed = seeds[k]
-            s = 2**k*.03
-            accum += cv.remap(seed,(a*s).astype('f'),(b*s).astype('f'),cv.INTER_CUBIC,borderMode=cv.BORDER_WRAP)*(.61**k)
+            s = 2**k*.066
+            accum += cv.remap(seed,(a*s).astype('f'),(b*s).astype('f'),cv.INTER_CUBIC,borderMode=cv.BORDER_WRAP)*(.665**k)
         return accum
     seeds = [rng.standard_normal((128,128)).astype('f') for i in range(8)]
     density = cloud(u,v)
-    clouds = np.clip((density-.35)*1.06,0,1)*np.clip((dy-.055)*5,0,1)
+    clouds = np.clip((density-.15)*1.06,0,1)*np.clip((dy-.055)*5,0,1)
     light = np.clip((cloud(u+2,v-2)-density)*1.25 + .4,0,1)
     top = np.array([255,254,245] if not sunset else [255,214,173])
     cc = top - light[...,None]*[27,28,23]
-    c = c+(cc-c)*(clouds*.80)[...,None]
+    c = c+(cc-c)*(clouds*.55)[...,None]
     sunbright = np.array([255,231,181] if not sunset else [255,161,83])
     c += (mu**5*.14 + mu**100*.24 + mu**2800*.8)[...,None]*sunbright
     c += rng.standard_normal((h,w,1)).astype('f')*1.05
@@ -125,7 +128,7 @@ def sky(sunset=False):
             ridge += np.sin(theta*(5+i*3+level*4)+rng.random()*pi*2)*volume*(.56**i)*.48
         for i in range(18):
             ridge += np.sin(theta*(43+i*42)+rng.random()*pi*2)*volume*.112*(.81**i)
-        ridge += mean + rng.normal(0,.0013,w)
+        ridge += mean*.74 + rng.normal(0,.0013,w)
         mask = np.clip((ridge-alt)*460,0,1)
         mist = np.clip((ridge-alt)*6,0,.62)[...,None]
         col = np.array(clr if not sunset else np.array(clr)*[1,.81,.74])

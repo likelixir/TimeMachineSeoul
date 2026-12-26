@@ -13,12 +13,33 @@ export function tint(value:string) {
 }
 
 /** Metric, non-normalized UVs for instanced boxes. Texture rotation follows each local face. */
-function metricUV(material:T.Material, scale:number) {
-  material.customProgramCacheKey=()=>`metric-${scale}`
+function metricUV(material:T.Material, scale:number, surface:Surface) {
+  material.customProgramCacheKey=()=>`metric-${scale}-${surface}`
   material.onBeforeCompile=(program)=>{
+    program.vertexShader='varying vec3 vSite;\nvarying vec2 vLocal;\n'+program.vertexShader
+    program.fragmentShader='varying vec3 vSite;\nvarying vec2 vLocal;\n'+program.fragmentShader
+    const isGlass=surface==='glass'
+    const soil=surface==='earth'||surface==='asphalt'
+    const panel=surface==='plaster'||surface==='cement'
+    const finish=isGlass?`
+      float shade=0.5+0.5*sin(floor(vSite.y/2.68)*8.351+floor(vSite.x/2.95)*9.1);
+      float drape=step(0.63,shade)*smoothstep(.14,.16,abs(vLocal.x-.5));
+      float stripes=0.5+0.5*cos(110.*vLocal.x+vLocal.y*1.3);
+      diffuseColor.rgb=mix(diffuseColor.rgb, vec3(.19,.166,.119)*(.67+.36*stripes),drape*.79);
+      diffuseColor.rgb*=.66+.37*vLocal.y;
+    `:soil?`
+      vec3 patchColor=texture2D(map,vMapUv*.255+.11).rgb;
+      diffuseColor.rgb*=mix(vec3(.86),vec3(1.14),clamp(patchColor.g*2.,0.,1.));
+    `:panel?`
+      // Faint dirt at the plinth. Glazing, not a floorplan, is being represented.
+      float baseFalloff=.63+.37*smoothstep(.0,1.35,vSite.y);
+      diffuseColor.rgb*=baseFalloff;
+    `:''
+    program.fragmentShader=program.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n'+finish)
     program.vertexShader=program.vertexShader.replace('#include <uv_vertex>',`
     #include <uv_vertex>
     #ifdef USE_INSTANCING
+    vSite=(instanceMatrix*vec4(position,1.)).xyz;vLocal=uv;
     vec3 sizeM=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
     vec2 sizeUV=abs(normal.y)>.55?sizeM.xz:(abs(normal.x)>.55?sizeM.zy:sizeM.xy);
     vec2 start=instanceMatrix[3].xz*vec2(.72,.55)+instanceMatrix[3].yy*vec2(.01,.44);
@@ -90,10 +111,10 @@ export class Surfaces {
         m=new T.MeshStandardMaterial({
           map, normalMap:this.textures.get(key+'-n'), normalScale:new T.Vector2(.56,.56),
           aoMap:orm,aoMapIntensity:.76, roughnessMap:orm, metalnessMap:orm, roughness:1, metalness:1,
-          envMapIntensity:key==='glass'?1.4:.34
+          envMapIntensity:key==='glass'?2.55:.25
         })
       }
-      metricUV(m,scales[key as keyof typeof scales])
+      metricUV(m,scales[key as keyof typeof scales],key)
     }
     m.name=id
     this.materials.set(id,m)

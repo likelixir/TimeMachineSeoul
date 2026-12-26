@@ -153,14 +153,14 @@ def grass():
     s = N * 2
     im = Image.new('RGBA', (s, s))
     draw = ImageDraw.Draw(im)
-    for _ in range(24):
-        x, y = U(.16, .84), U(.88, .995)
+    for _ in range(16):
+        x, y = U(.06, .94), U(.90, .995)
         height = U(.22, .8) * (1 - .48 * abs(x - .5))
-        for _ in range(16):
-            length = height * U(.66, 1.15)
+        for _ in range(7):
+            length = height * U(.47, 1.22)
             dx = U(-.34, .34) * length
             dy = -length * (1 - abs(dx))
-            width = U(.002, .013)
+            width = U(.0018, .007)
             tint_color = rng.choice([(135, 150, 73), (159, 150, 78), (103, 122, 49), (150, 146, 93)])
             if x + dx < .012 or x + dx > .988:
                 continue

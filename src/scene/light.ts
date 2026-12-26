@@ -6,7 +6,7 @@ export function setupRenderer(canvas:HTMLCanvasElement,aa=true){
   const renderer=new T.WebGLRenderer({canvas,antialias:aa,alpha:false,powerPreference:'high-performance'})
   renderer.outputColorSpace=T.SRGBColorSpace
   renderer.toneMapping=T.ACESFilmicToneMapping
-  renderer.toneMappingExposure=1.08
+  renderer.toneMappingExposure=1.0
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.shadowMap.enabled=true
   renderer.shadowMap.autoUpdate=false
@@ -29,17 +29,17 @@ export class Daylight {
   set(dusk:boolean){
     this.dusk=dusk
     const name=dusk?'dusk':'day'
-    this.dir.fromArray(dusk?[-.82,.31,.50]:[-.52,.71,.48]).normalize()
+    this.dir.fromArray(dusk?[-.82,.31,.50]:[.65,.67,.48]).normalize()
     this.scene.background=this.surfaces.textures.get(name)!
     this.scene.environment=this.surfaces.env.get(name)!
     this.scene.environmentIntensity=dusk?.58:.62
-    this.scene.backgroundIntensity=1.08
-    this.scene.fog=new T.FogExp2(dusk?0xeac0a4:0xdedfd6,.0016)
-    this.sun.color.set(dusk?'#ffb574':'#fff0d3')
-    this.sun.intensity=dusk?2.3:2.6
-    this.hemi.color.set(dusk?'#e6e7ff':'#e3edff')
-    this.hemi.groundColor.set(dusk?'#efb499':'#e1b689')
-    this.hemi.intensity=dusk?1.04:1.45
+    this.scene.backgroundIntensity=1.0
+    this.scene.fog=new T.FogExp2(dusk?0xeac0a4:0xdddcd1,.00235)
+    this.sun.color.set(dusk?'#ffb574':'#fff0d6')
+    this.sun.intensity=dusk?3.2:4.05
+    this.hemi.color.set(dusk?'#e6e7ff':'#c2d5ee')
+    this.hemi.groundColor.set(dusk?'#efb499':'#dec3a4')
+    this.hemi.intensity=dusk?.87:1.03
     this.renderer.shadowMap.needsUpdate=true
   }
   focus(x:number,z:number,radius:number,q:Quality){
@@ -53,8 +53,8 @@ export class Daylight {
     s.camera.updateProjectionMatrix()
     target.position.set(x,5,z)
     this.sun.position.copy(target.position).addScaledVector(this.dir,radius*2.2+30)
-    s.bias=-.00023
-    s.normalBias=radius*.0009
+    s.bias=-.00008
+    s.normalBias=radius*.00059
     s.radius=1.7
     this.renderer.shadowMap.needsUpdate=true
   }

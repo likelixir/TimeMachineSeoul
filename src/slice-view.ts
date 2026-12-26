@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {sample,pose} from './scene/slice'
+import {softContact} from './scene/occlusion'
+import {sample,pose,pair} from './scene/slice'
 import {Surfaces,batches} from './scene/surfaces'
 import {createVegetation} from './scene/vegetation'
 import {setupRenderer,Daylight} from './scene/light'
@@ -20,7 +21,7 @@ async function run(){
   await Promise.all([surfaces.ready,veg.ready])
   const light=new Daylight(scene,renderer,surfaces)
   light.focus(-211,-216,40,q)
-  scene.add(batches(parts,surfaces),veg.group)
+  scene.add(batches(parts,surfaces),veg.group,softContact(pair))
   const gl=renderer.getContext()
   function render(preset='base'){
     if(preset==='agx')renderer.toneMapping=T.AgXToneMapping

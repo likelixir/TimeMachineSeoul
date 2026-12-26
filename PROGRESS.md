@@ -18,3 +18,9 @@
 - 의존성 설치 및 로컬 실행, 2동 모형, 기하 창호와 난간, PBR·HDR 생성기 완성. 수집한 사진은 이용 조건과 번호판 노출을 검토해 공개본 5장만 앱에서 사용한다.
 - `npm run check`와 `node scripts/slice.mjs 01 front rear` 성공. 1440×810 첫 시각 검증은 QA.md 참조. 서버는 `npm run dev -- --strictPort`로 시작. 셸 기본 격리에서 SUID 초기화가 안 되므로 Chromium 자체 샌드박스를 켠 상태로 승인된 로컬 캡처 명령을 썼다.
 - 다음 작업은 대표 장면의 음영과 표면 개선, Cycles와 같은 위치의 비교, 전체 단지 확장 순서다.
+
+## 01:30 골목 원형 02와 사료 대조
+
+- 01·02의 Three.js와 같은 시선 Cycles 렌더 확인. 동선과 식재 개선. `node scripts/slice.mjs 02 agx front rear`, `../ts3d/photo/lts/bin/python scripts/render_reference.py -- 960 10 docs/iterations/02/cycles.png` 성공.
+- 5개 사진과 출처 파일 기록. `node scripts/plan-transform.mjs`의 71개 윤곽, 7개 묶음, 9개 시설과 중심선 검산 성공. 개별 동 번호를 확정하지 않았다.
+- 다음은 건물의 반복 부재용 Cycles 음영 계산과 낮은 단계의 모델, 체험 소품을 검증한다.
