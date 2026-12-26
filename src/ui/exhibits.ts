@@ -1,3 +1,4 @@
+import {photoControls} from './directions'
 import {badge,evidence} from './evidence'
 export {badge} from './evidence'
 import {viewpoints,details,bySource,interpretations,label,numbered,plan,routes,sources,typeName} from '../records'
@@ -184,7 +185,7 @@ export function timeContent(era:number,index:number) {
     ${quantityTable()}<p class="fineprint">동 번호 범위와 평형별 동수는 제공된 도면 판독값입니다. 원도 표의 세부 검독은 남아 있습니다.</p>
     ${rowButton('offer','buildings','15평형 모집 공고와 층별 가격')}${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
     era===3?currentSummary()+'<p>재건축 전에는 단지 안쪽의 상가가 동네의 중심이었습니다. 재건축 뒤에는 상업시설이 대로변을 향하는 변화가 나타났다고 연구자들은 설명합니다.</p>':`${photoFigure(index)}${detailsOf(p.id)}
-    <button class="primary wide" data-viewpoint="${p.target}">${icon('camera',18)}${era===2?'1975년 조감도와 비교':'사진 구도로 비교'}</button>
+    ${photoControls(viewpoints.find(v=>v.id===p.target)!)}
     <p class="photo-observation">${p.notes}</p>
     <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
   return `<div class="era-tabs">${tabs}</div>

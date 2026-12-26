@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type {Building,Road,XY} from '../types'
-import {deg,segmentDistance,world,random} from './math'
+import {openRuns,roadNetwork} from './junctions'
+import {deg,world,random} from './math'
 import {modules} from './housing'
 
 // Cover the sub-metre joints missing from the broad terrain atlas at
@@ -21,6 +22,7 @@ export function pavingGeometry(roads:Road[],blocks:Building[]){
     }
     indices.push(n,n+1,n+2,n+1,n+3,n+2)
   }
+  const network=roadNetwork(roads)
   const sections=roads.flatMap(r=>r.geometry.points.slice(1).map((b,i)=>{
     const a=r.geometry.points[i]
     return {r,a,b,w:r.geometry.width,angle:Math.atan2(b[1]-a[1],b[0]-a[0]),len:Math.hypot(b[0]-a[0],b[1]-a[1])}
@@ -34,8 +36,8 @@ export function pavingGeometry(roads:Road[],blocks:Building[]){
     // that receives a T-junction, checking in road-local metres.
     for(const direction of [-1,1]){
       const edge=w*.5*direction
-      const candidates=sections.filter(j=>j.r!==road.r&&j.w>=4.8)
-      const clear=(d:number)=>!candidates.some(j=>segmentDistance(x+d*c-s*edge,z+d*s+c*edge,j.a,j.b)<j.w*.5+.21)
+      const intervals=foot?openRuns(road.a,road.b,-w*.5,w*.5,road.r.id,network)
+        :openRuns(road.a,road.b,edge-direction*.45,edge+direction*1.68,road.r.id,network)
       function fill(begin:number,end:number){
         const start=onLine(begin),stop=onLine(end)
         if(foot){
@@ -48,15 +50,7 @@ export function pavingGeometry(roads:Road[],blocks:Building[]){
           strip(start,stop,edge-direction*.192,.311,'#645f56')
         }
       }
-      const n=Math.ceil(len/.58)
-      let begin=0,last=true
-      for(let j=0;j<=n;j++){
-        const d=j*len/n,ok=clear(d)
-        if(last&&!ok)fill(begin,d)
-        if(!last&&ok)begin=d
-        last=ok
-      }
-      if(last)fill(begin,len)
+      for(const [left,right] of intervals)fill(left,right)
     }
   }
   for(const b of blocks){

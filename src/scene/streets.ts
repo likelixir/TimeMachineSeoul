@@ -1,5 +1,6 @@
 import type {Building,Plant,Road,XY} from '../types'
 import {builder,type Part} from './parts'
+import {openRuns,type Network} from './junctions'
 import {modules} from './housing'
 import {deg,random,seedOf,world} from './math'
 
@@ -14,7 +15,7 @@ export function ground(tiled=false){
 }
 
 /** Grade and curb profiles are exhibit choices. End joins sit over a shared subgrade. */
-export function roadParts(r:Road,detail=true,segment={phase:0,startInset:20,endInset:20}){
+export function roadParts(r:Road,detail=true,segment={phase:0,startInset:20,endInset:20},network?:Network){
   const parts:Part[]=[]
   const {points,width:w}=r.geometry
   const arterial=w>12, foot=w<4.8
@@ -25,16 +26,21 @@ export function roadParts(r:Road,detail=true,segment={phase:0,startInset:20,endI
     const add=builder(parts,{x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,angle})
     const salt=seedOf(r.id)%29
     const lift=.004*i+salt*.00031
-    add(foot?'earth':'asphalt',foot?'#f8eddd':'#ddd6c6',0,lift-.011,0,len+.11,.053,w)
-    if(foot)continue
+    if(foot){
+      for(const [l,h] of openRuns(a,b,-w*.5,w*.5,r.id,network))
+        add('earth','#f8eddd',(l+h-len)/2,lift-.011,0,h-l,.053,w)
+      continue
+    }
+    add('asphalt','#ddd6c6',0,lift-.011,0,len+.11,.053,w)
     const lenWalk=arterial?2.55:1.52
-    const count=Math.ceil(len/1.43),slab=len/count
     if(arterial){
       // Match the stripes and median of the overview. Keep dash phases fixed
       // in road coordinates as the neighbourhood moves with the walker.
-      const a=-len*.5+segment.startInset,b=len*.5-segment.endInset
-      const length=b-a,u=(a+b)*.5,lanes=Math.min(5,Math.floor(w/8))
-      if(length>1.4){
+      const spans=network?openRuns(a,b,-w*.5,w*.5,r.id,network,12.01):[[segment.startInset,len-segment.endInset]]
+      for(const [s0,s1] of spans){
+        const a=s0-len/2,b=s1-len/2
+        const length=b-a,u=(a+b)*.5,lanes=Math.min(5,Math.floor(w/8))
+        if(length<1.4)continue
         if(w>=30){
           add('cement','#e3dbc2',u,lift+.056,0,length,.088,w*.14)
           add('earth','#b1c270',u,lift+.074,0,length-.39,.092,w*.12)
@@ -50,16 +56,25 @@ export function roadParts(r:Road,detail=true,segment={phase:0,startInset:20,endI
     }
     for(const s of [-1,1]){
       const edge=s*(w*.5+.075)
-      add('cement','#bdb6a7',0,.034+lift,edge+s*(lenWalk/2+.052),len,.083,lenWalk)
-      add('asphalt','#b3ab9c',0,.014+lift,edge-s*.255,len,.037,.356)
-      if(!detail)continue
-      for(let j=0;j<count;j++){
-        const x=(j-(count-1)*.5)*slab
-        add('cement',j%5===0?'#d3cbb9':'#e1ddca',x,.068+lift,edge,slab-.016,.159,.154)
-        add('cement',j%8===0?'#cfc5b4':'#d6cdbd',x,.089+lift,edge+s*(lenWalk/2+.079),slab-.013,.041,lenWalk-.014)
-        if(j%13===5){
-          add('matte','#413f38',x,.035+lift,edge-s*.261,.628,.018,.314)
-          for(let k=0;k<10;k++)add('satin','#625949',x-.28+k*.062,.045+lift,edge-s*.261,.038,.02,.32)
+      const runs=openRuns(a,b,edge-s*.44,edge+s*(lenWalk+.09),r.id,network)
+      const slab=network?1.43:len/Math.ceil(len/1.43)
+      const phase=network?segment.phase:0
+      for(const [s0,s1] of runs){
+        const mid=(s0+s1-len)*.5
+        add('cement','#bdb6a7',mid,.034+lift,edge+s*(lenWalk/2+.052),s1-s0,.083,lenWalk)
+        add('asphalt','#b3ab9c',mid,.014+lift,edge-s*.255,s1-s0,.037,.356)
+        if(!detail)continue
+        // Keep curb joints in road coordinates as the local draw window moves.
+        for(let j=Math.floor((s0+phase)/slab);j*slab-phase<s1;j++){
+          const begin=Math.max(s0,j*slab-phase),end=Math.min(s1,(j+1)*slab-phase)
+          const size=end-begin,x=(begin+end-len)*.5
+          if(size<.035)continue
+          add('cement',j%5===0?'#d3cbb9':'#e1ddca',x,.068+lift,edge,size-.016,.159,.154)
+          add('cement',j%8===0?'#cfc5b4':'#d6cdbd',x,.089+lift,edge+s*(lenWalk/2+.079),size-.013,.041,lenWalk-.014)
+          if(j%13===5&&size>.69){
+            add('matte','#413f38',x,.035+lift,edge-s*.261,.628,.018,.314)
+            for(let k=0;k<10;k++)add('satin','#625949',x-.28+k*.062,.045+lift,edge-s*.261,.038,.02,.32)
+          }
         }
       }
     }

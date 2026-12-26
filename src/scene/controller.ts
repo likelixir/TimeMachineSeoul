@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type {Building,Mode,Quality,WalkPose,XY} from '../types'
-import {blocks,routes,startPose,region,type Route,type Viewpoint,type Detail} from '../records'
+import {blocks,routes,startPose,groundPose,region,type PhotoView,type Route,type Viewpoint,type Detail} from '../records'
 import type {StreetItem} from './objects'
 import {District} from './district'
 import {setupRenderer} from './light'
@@ -224,7 +224,8 @@ export class Museum {
     this.keys.clear();this.stick=[0,0];this.fast=false;this.autoplay=false
   }
   manual(){
-    if(this.autoplay||this.route){
+    if(this.autoplay||this.route||(this.mode==='walk'&&this.viewpoint)){
+      this.viewpoint=undefined
       this.autoplay=false;this.progress=0;this.route=undefined;this.stateListener()
     }
   }
@@ -239,6 +240,15 @@ export class Museum {
     this.canvas.focus({preventScroll:true})
     this.invalidate(this.software)
     this.stateListener()
+  }
+  lowerCamera(view:PhotoView){
+    const p=groundPose(view)
+    if(!p||this.district.landscape.collision.blocked(p.x,p.z))return false
+    this.startWalk()
+    this.viewpoint=view
+    this.pose=p
+    this.stateListener()
+    return true
   }
   tour(toggle:boolean){
     if(!this.route)return

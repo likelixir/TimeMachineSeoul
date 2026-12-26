@@ -32,6 +32,13 @@ export function cueAt(id:string,progress:number){
   }
 }
 export const viewpoints=sightlines
+export type PhotoView=typeof sightlines[number]
+export function groundPose(view:PhotoView):WalkPose|undefined{
+  const {eye,look,ground}=view.geometry
+  if(!ground)return
+  const [x,z,pitch]=ground
+  return {x,z,pitch,yaw:Math.atan2(look[0]-eye[0],eye[2]-look[2])}
+}
 export const details=clueData
 export type Detail=typeof details[number]
 export const offer=offerData

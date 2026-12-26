@@ -1,25 +1,29 @@
 [
   {
     "id":"look-alley","era":"1975 / 1996","source_ids":["photo96alley","plan75"],
-    "geometry":{"eye":[-277,11.9,-217.2],"look":[-195,2.2,-218],"fov":48},
+    "geometry":{"eye":[-277,11.9,-217.2],"look":[-195,2.2,-218],"fov":48,"ground":[-277,-217.2,0.106]},
+    "groundNotes":"두 동의 측벽 사이를 향합니다. 비교용 카메라를 같은 자리에서 낮추면 길 끝과 1층이 더 잘 보입니다.",
     "evidence_status":"illustrative","confidence":0.26,
     "notes":"301동과 304동 후보 사이를 향한 높은 시선입니다. 도식에서는 두 동이 평행해 실제 사진보다 간격이 넓게 보입니다."
   },
   {
     "id":"look-avenue","era":"1975 / 1996","source_ids":["photo96","plan75"],
-    "geometry":{"eye":[-466,45,-267],"look":[-54,34,-255],"fov":35},
+    "geometry":{"eye":[-466,45,-267],"look":[-54,34,-255],"fov":35,"ground":[-267,-271,0.063]},
+    "groundNotes":"높은 시점은 도보 범위 밖입니다. 약 199m 떨어진 단지 입구 쪽에서 대로와 평행한 시선을 비교합니다.",
     "evidence_status":"illustrative","confidence":0.32,
     "notes":"넓은 도로를 따라 오른쪽에 301동 후보를 둔 방향입니다. 맞은편 단지 건물은 복원 범위에서 제외했습니다."
   },
   {
     "id":"look-end","era":"1975 / 1996","source_ids":["photo96end","plan75"],
-    "geometry":{"eye":[-54,22,-208],"look":[-96,17.8,-161],"fov":22},
+    "geometry":{"eye":[-54,22,-208],"look":[-96,17.8,-161],"fov":22,"ground":[-54,-208,0.152]},
+    "groundNotes":"같은 평면 위치에서 측벽을 올려다봅니다. 모형에서 보이는 외벽의 각도와 주거동 사이의 빈 공간을 살펴보세요.",
     "evidence_status":"illustrative","confidence":0.18,
     "notes":"15평형 추정 주거열의 측벽을 비스듬히 봅니다. 사진 속 349동을 특정한 자리는 아닙니다."
   },
   {
     "id":"look-roof","era":"1975 / 1996","source_ids":["photo96yard","plan75"],
-    "geometry":{"eye":[-129,20,44],"look":[-98,13,-74],"fov":17},
+    "geometry":{"eye":[-129,20,44],"look":[-98,13,-74],"fov":17,"ground":[-129,44,0.21]},
+    "groundNotes":"같은 자리에서 눈높이를 낮추면 옥상 구조물이 가까운 건물에 가려집니다. 지붕선의 변화를 비교해 보세요.",
     "evidence_status":"illustrative","confidence":0.18,
     "notes":"일렬로 이어지는 옥상 돌출부를 살필 수 있도록 높은 곳에서 내려다봅니다."
   },

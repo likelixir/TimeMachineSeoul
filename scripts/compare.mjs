@@ -1,5 +1,6 @@
 import {launchBrowser,localOnly,base} from './browser.mjs'
 import {mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
 const label=process.argv[2]||'comparison'
 if(!/^[a-zA-Z0-9_-]+$/.test(label))throw Error('invalid label')
 const folder=label==='final'?'docs/screenshots/comparison':'.work/'+label
@@ -27,6 +28,20 @@ try{
    })
    console.log(id,stats.x,stats.y,stats.z,stats.lens)
    await p.screenshot({path:folder+'/'+id+'.png'})
+   if(index<4){
+     await click('[data-stand]')
+     await p.waitForFunction(()=>{const f=window.exhibitQA.snapshot();return !f.moving&&f.mode==='walk'})
+     const fps=await p.evaluate(()=>window.exhibitQA.snapshot())
+     assert.equal(fps.y,1.6)
+     assert.equal(fps.blocked,false)
+     assert(Math.abs(Math.cos(fps.yaw-stats.yaw)-1)<.00001)
+     await p.screenshot({path:folder+'/'+id+'-ground.png'})
+     if(index===1||index===3){
+       await click('.sight-plan summary')
+       await p.locator('.sight-plan').evaluate(e=>e.scrollIntoView({block:'end'}))
+       await p.screenshot({path:folder+'/'+id+'-direction.png'})
+     }
+   }
  }
  if(errors.length)process.exitCode=1
 }finally{await browser.close()}

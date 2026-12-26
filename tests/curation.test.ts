@@ -5,10 +5,32 @@ import photos from '../data/photos.json'
 import type {Building} from '../src/types'
 import {StreetVisibility} from '../src/scene/visibility'
 import {local} from '../src/scene/math'
-import {cueAt,narration,routeNotes,routes} from '../src/records'
+import {makeLandscape} from '../src/scene/landscape'
+import {cueAt,narration,routeNotes,routes,groundPose} from '../src/records'
 import {along,lengthOf} from '../src/scene/movement'
 
 describe('사료의 범위와 비교 시점',()=>{
+  it('1996년 네 구도에만 같은 수평 방향으로 10m 이상 걸을 수 있는 대응 지점이 있다',()=>{
+    const {collision}=makeLandscape()
+    const walks=viewpoints.filter(v=>v.geometry.ground)
+    expect(walks).toHaveLength(4)
+    for(const view of viewpoints){
+      const p=groundPose(view)
+      if(!p){expect(view.id).toBe('look-site');continue}
+      expect(view.evidence_status).toBe('illustrative')
+      expect(view.groundNotes).toBeTruthy()
+      const {eye:[x,,z],look:[tx,,tz]}=view.geometry
+      const d=Math.hypot(tx-x,tz-z)
+      expect(Math.sin(p.yaw)).toBeCloseTo((tx-x)/d)
+      expect(Math.cos(p.yaw)).toBeCloseTo((z-tz)/d)
+      const diff=Math.hypot(p.x-x,p.z-z)
+      if(view.id==='look-avenue')expect(Math.round(diff)).toBe(199)
+      else expect(diff).toBe(0)
+      for(let i=0;i<=100;i++){
+        expect(collision.blocked(p.x+.1*i*Math.sin(p.yaw),p.z-.1*i*Math.cos(p.yaw)),view.id).toBe(false)
+      }
+    }
+  })
   it('여섯 코스의 해설이 순서대로 바뀌고 모든 출처를 추적할 수 있다',()=>{
     expect(routes.flatMap(r=>routeNotes(r.id))).toHaveLength(narration.length)
     for(const route of routes){

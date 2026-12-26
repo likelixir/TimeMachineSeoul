@@ -6,6 +6,7 @@ import {buildStreetItems,type StreetItem} from './objects'
 import {flowerBeds} from './gardens'
 import {makeLandscape} from './landscape'
 import {createVegetation} from './vegetation'
+import {roadNetwork} from './junctions'
 import {apron,ground,roadParts} from './streets'
 import {housing} from './housing'
 import {batches,releaseInstances,Surfaces} from './surfaces'
@@ -20,6 +21,7 @@ import {softContact} from './occlusion'
 import type {Part} from './parts'
 
 function geometryBatchKey(x:number,z:number){return [Math.round(x/23)*23,Math.round(z/23)*23] as XY}
+const crossings=roadNetwork(plan.roads)
 function roadsAround(x:number,z:number,surfaces:Surfaces,cheap:boolean) {
   const parts:Part[]=[]
   for(const r of plan.roads){
@@ -35,7 +37,7 @@ function roadsAround(x:number,z:number,surfaces:Surfaces,cheap:boolean) {
       if(last<=first)continue
       const start=crop(first),end=crop(last)
       parts.push(...roadParts({...r,geometry:{width,points:[start,end]}},d<39&&width<11,
-        {phase:first,startInset:Math.max(0,20-first),endInset:Math.max(0,20-(length-last))}))
+        {phase:first,startInset:Math.max(0,20-first),endInset:Math.max(0,20-(length-last))},crossings))
     }
   }
   return batches(parts,surfaces,cheap)

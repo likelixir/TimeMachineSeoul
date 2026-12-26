@@ -139,7 +139,7 @@ export function mapSelection(b?:Building,open=false) {
   const name=(item:Building)=>item.id.replace(/^unknown-/,'')
   const p=b.pixels,g=b.geometry
   const num=(x:number)=>Number(x.toFixed(2))
-  const status=residential?(b.type+'평형'+(b.typeStatus==='verified'?'':' 추정')):'생활시설'
+  const status=residential?(b.type+'평형'+(b.typeStatus==='verified'?'':b.typeStatus==='illustrative'?' 예시':' 추정')):'생활시설'
   const tag=residential?'모형 '+escape(name(b))+' · '+(b.number===null?'동 번호 미확인':label(b)):'모형 위치와 크기'
   return `<section class="pick-card">
     <div class="row map-choice"><strong>${label(b)} · ${status}</strong><button class="link-button" data-action="profile">기록 보기${icon('right',15)}</button></div>

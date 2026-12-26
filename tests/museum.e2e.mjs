@@ -471,6 +471,21 @@ test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 
       await expect(p.locator('#modal')).toContainText('공개본 무변경')
       await p.keyboard.press('Escape')
     }
+    if(i<4){
+      await p.locator('[data-stand]').click()
+      const low=await settled()
+      expect(low.mode).toBe('walk')
+      expect(low.blocked).toBe(false)
+      expect([low.x,low.z]).toEqual(shot.geometry.ground.slice(0,2))
+      expect(low.y).toBe(1.6)
+      expect(Math.cos(low.yaw-q.yaw)).toBeCloseTo(1,6)
+      await expect(p.locator('.foot-explain')).toContainText('눈높이 1.6m')
+      if(i===1){
+        await expect(p.locator('.foot-explain')).toContainText('199m')
+        await p.locator('.sight-plan summary').click()
+        await expect(p.locator('.sight-key')).toContainText('비교 높이 45m')
+      }
+    }else await expect(p.locator('[data-stand]')).toHaveCount(0)
   }
   await p.locator('[data-era="3"]').click()
   await expect(p.locator('.time-story')).toContainText('트리지움')

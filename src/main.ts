@@ -5,6 +5,7 @@ import {cueAt,routeNotes,routes,viewpoints,details,offer,byId,plan,label,region,
 import {lengthOf} from './scene/movement'
 import {el,escape,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
+import {updateDirections} from './ui/directions'
 import {Markers} from './ui/markers'
 import type {StreetItem} from './scene/objects'
 import {itemContent,itemButtons} from './ui/objects'
@@ -102,8 +103,11 @@ function redraw(info?:FrameInfo){
     const title=el('.compact-location b')
     const year=f.detail?'1996':'1975'
     if(title.textContent!==year)title.textContent=year
-    const text=isFloor?'층별 가격 · 예시':f.detail?'사진 속 단서 · 연출':f.viewpoint?'사진 비교 시점 · 연출':'잠실주공 3단지'
-    if(panel==='time'&&era===1)showClue(index,f.detail)
+    const text=isFloor?'층별 가격 · 예시':f.detail?'사진 속 단서 · 연출':f.viewpoint&&f.mode==='walk'?'눈높이 비교 · 연출':f.viewpoint?'사진 비교 시점 · 연출':'잠실주공 3단지'
+    if(panel==='time'&&era===1){
+      showClue(index,f.detail)
+      updateDirections(ui.content,viewpoints.find(v=>v.id===photos[index].target)!,f)
+    }
     if(badge.textContent!==text)badge.textContent=text
     markers.update(scene,f,!!panel,intro)
     itemButtons(ui.items,scene,f,!panel&&markers.enabled)
@@ -450,6 +454,14 @@ root.addEventListener('click',e=>{
       const marker=el('.magnify .photo-point').getBoundingClientRect()
       ui.content.scrollTop=Math.max(0,ui.content.scrollTop+Math.min(overflow,marker.top-rect.top-12))
     }
+  }
+  if(d.stand){
+    if(!needsScene())return
+    const view=viewpoints.find(v=>v.id===d.stand)
+    if(!view)return
+    intro=false;selected=undefined
+    ui.content.scrollTop=0
+    if(!scene!.lowerCamera(view))notice('이 지점에서는 서 있을 자리를 찾을 수 없습니다.')
   }
   if(d.viewpoint){
     if(!needsScene())return

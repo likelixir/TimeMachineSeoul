@@ -106,3 +106,10 @@ Blender 4.5.18 CPU에서 885부품×6면에 AO 및 확산 간접광만 14샘플�
 - **직접 누를 수 있는 소품**. 각 점포 앞의 쌀가마니·연탄 묶음 8개, 벤치 8개, 화단 19개에 도보 전용 선택 범위를 만들었다. 앞을 가리는 건물도 같은 광선으로 검사한다. `npm run validate`에서 자료 210건, 사료 34건·24계열, 오류 주입 14개와 단위·통합 검사 45개를 확인했다.
 - **터치 결함 두 가지**. [첫 화면](docs/iterations/qa11/joystick-before.png)에서 조이스틱 경계와 이름표가 1px 겹쳤다. 간격을 13px 늘렸다. [한 번의 터치가 두 곳에 전달된 화면](docs/iterations/qa11/double-activation.png)은 이벤트를 기록해 원인을 확인했다. 캔버스의 pointerup에서 대화상자가 열리면서 같은 좌표의 후속 click이 물가 버튼에 전달됐다. 포인터 이동 판정만 pointerup에 남기고 실제 선택은 일치하는 click에서 처리하도록 바꿨다.
 - **재검증**. `node scripts/items.mjs items04 mobile`로 [세로](docs/iterations/qa11/mobile-stock.png), [가로](docs/iterations/qa11/wide-stock.png)에서 주요 조작과 겹침 0건, [가마니](docs/iterations/qa11/mobile-rice.png), [연탄](docs/iterations/qa11/mobile-coal.png), [벤치](docs/iterations/qa11/mobile-bench.png) 및 화단 기록을 확인했다. `npm run test:e2e -- --grep "소품|조감도 · 드래그"` 3/3 통과(34.4초). 모바일 터치 중복 회귀와 키보드 E, 점포 선택, 생활 물가, 조감도 광선 선택을 포함한다.
+
+## 단지 화면 12 · 04:14~04:26 UTC
+
+- **반복 사용**. 개발 모드 800×540에서 여섯 코스, 품질 전환, 해질녘과 낮, 사진 두 단서와 초기화를 한 묶음으로 네 번 반복했다. [`resource-check.mjs` 결과](docs/iterations/qa12/resources-dev.json). 매번 첫 화면으로 돌아온 뒤 Three.js의 추적 개수는 형상 138, 텍스처 36, 프로그램 54로 같았다. 마지막 두 번은 중간 10개 상태도 각각 일치했다. WebGL 오류 0건. 점검한 자원의 개수만을 뜻하며 전체 프로세스 메모리 사용량을 추정하지 않았다.
+- **1996년 사진의 방향**. `node scripts/compare.mjs stand01`에서 높은 시점과 눈높이 비교 4쌍, 도식 두 곳과 2005년 개요를 확인했다. [대로의 두 시점](docs/iterations/qa12/avenue-direction.png)은 보행 경계 밖의 시선을 평면상 약 199m 옮겨 안내한다. 나머지 3개는 모형 내 x와 z를 유지한다. 1.6m 눈높이에서 모두 수평 방향이 같고 앞쪽 10m에 걸림이 없다.
+- **거리와 조감도의 교차부**. [같은 위치의 수정 전후](docs/iterations/qa12/curbs.jpg) 위쪽의 보도와 연석이 차로·중앙분리대를 덮었다. 교차하는 도로의 윤곽과 보도 띠를 구간별로 계산해 연석과 배수로, 차선을 잘랐다. [수정한 보행 시점](docs/iterations/qa12/alley-ground.png)과 `node scripts/compare.mjs stand02` 재검사 통과. 새 단위 검사에서 T자·사선·중복 교차, 가시 영역 이동, 36m 간선도로 진입부, 전체 도로망의 13,960개 연석과 다른 차로의 교차 여부를 살폈다. 이 물량은 검사용 전 구간 생성 수다. 실시간에는 근처 구간만 올린다.
+- `npm run validate` 50건 통과. `node scripts/export.mjs`의 시험 구간 부품은 7,713개, 모듈의 베이크 슬롯 885개를 유지한다. `node scripts/poster.mjs`로 첫 화면을 다시 뽑았다.

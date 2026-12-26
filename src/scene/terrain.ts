@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type {Building,Footprint,Road,XY} from '../types'
 import type {Surfaces} from './surfaces'
+import {openRuns,roadNetwork} from './junctions'
 import {paving} from './pavement'
 import {deg,world,random} from './math'
 import {roofY,design} from './housing'
@@ -154,22 +155,26 @@ export class GroundAtlas {
     for(const r of roads)if(r.geometry.width>=4.8){
       road(r,0,r.geometry.width>12?'#71726e':'#857e70')
     }
+    const network=roadNetwork(roads)
     for(const r of roads)if(r.geometry.width>12){
-      path(ctx,r.geometry.points)
-      ctx.strokeStyle='#ac9d72';ctx.lineWidth=.45;ctx.stroke()
-      if(r.geometry.width>=30){
-        ctx.strokeStyle='#bbb294';ctx.lineWidth=r.geometry.width*.14;ctx.stroke()
-        ctx.strokeStyle='#838655';ctx.lineWidth=r.geometry.width*.12;ctx.stroke()
-      }
+      const w=r.geometry.width,lanes=Math.min(5,Math.floor(w/8))
       for(let i=1;i<r.geometry.points.length;i++){
-        const [ax,az]=r.geometry.points[i-1], [bx,bz]=r.geometry.points[i]
-        const len=Math.hypot(bx-ax,bz-az)
-        ctx.save();ctx.translate(ax,az);ctx.rotate(Math.atan2(bz-az,bx-ax))
-        ctx.strokeStyle='#cbc9ac';ctx.lineWidth=.16;ctx.setLineDash([3.5,6.8])
-        const lanes=Math.min(5,Math.floor(r.geometry.width/8))
-        for(const sign of [-1,1])for(let t=1;t<lanes;t++){
-          const z=sign*r.geometry.width*(t/lanes)*.5
-          ctx.beginPath();ctx.moveTo(9,z);ctx.lineTo(Math.max(10,len-9),z);ctx.stroke()
+        const a=r.geometry.points[i-1],b=r.geometry.points[i]
+        ctx.save();ctx.translate(...a);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]))
+        ctx.lineCap='butt'
+        for(const [start,end] of openRuns(a,b,-w*.5,w*.5,r.id,network,12.01)){
+          if(end-start<1.4)continue
+          ctx.setLineDash([])
+          const stripe=(z:number,width:number,color:string)=>{
+            ctx.lineWidth=width;ctx.strokeStyle=color;ctx.beginPath()
+            ctx.moveTo(start,z);ctx.lineTo(end,z);ctx.stroke()
+          }
+          if(w>=30){
+            stripe(0,w*.14,'#bbb294');stripe(0,w*.12,'#838655')
+          }else stripe(0,.32,'#ac9d72')
+          ctx.setLineDash([3.5,6.8]);ctx.lineDashOffset=start-9
+          for(const sign of [-1,1])for(let t=1;t<lanes;t++)
+            stripe(sign*w*(t/lanes)*.5,.16,'#cbc9ac')
         }
         ctx.restore()
       }
