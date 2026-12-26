@@ -115,3 +115,35 @@
 }
 .regional-stat{position:absolute;top:calc(var(--edge) + 35px);left:var(--edge);display:block;font-size:14px;color:#514d41;background:#eee9dced}
 @container (width < 600px){.regional-stat{top:37px;left:16px;font-size:11px}}
+
+@media (max-width:900px){
+  .map-content.show-neighbors{display:flex;flex-direction:column}
+  .map-content.show-neighbors .map-title{order:-3}
+  .map-content.show-neighbors #map-selected{order:-2}
+  .map-content.show-neighbors .map-box{height:clamp(180px,22dvh,244px);order:-1;flex-shrink:0}
+  .map-content.show-neighbors .area-read{padding:2px 0 11px}
+  .map-content.show-neighbors .area-cards button{padding:5px 2px}
+}
+
+.register-start{width:100%;height:38px;gap:7px;border:1px solid #bcac99;border-radius:7px;font-size:13px;color:#81371f;margin-top:10px;background:#fffdf7}
+.register-start:hover{background:#f9e7d7}
+#fit-result{display:grid;gap:4px;font-size:12px;color:#4b534c;line-height:1.55;padding:10px 12px;border-radius:6px;background:#edf0e7;margin:7px 0}
+#panel.calibrating{width:100%;max-width:none;position:absolute;inset:0;height:100%;z-index:6}
+.calibrating #panel-body{display:flex;flex-direction:column;padding:12px 3vw 22px}
+.calibrating .map-content{display:flex;flex-direction:column;height:100%;min-height:0;gap:12px;padding:0}
+.calibrating .map-content>:not(#survey,.map-box),.calibrating .neighbor-btn,.calibrating .viewer-mark,.calibrating .walk-line{display:none}
+.calibrating .map-box{height:auto;flex:1;min-height:135px}
+.calibrating .paper.large{cursor:crosshair;outline-offset:-4px}
+.calibrating .map-box::after{content:"";position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);height:24px;width:24px;background:linear-gradient(#1c3634,#1c3634) center/1px 100% no-repeat,linear-gradient(#1c3634,#1c3634) center/100% 1px no-repeat;filter:drop-shadow(1px 1px white)}
+.paper .anchor-points .pending circle{fill:#bc481e}
+#survey{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.6}
+#survey b{color:var(--rust);margin-right:12px}
+#survey p{color:var(--secondary);font-size:13px;margin:2px 0 0;word-break:keep-all}
+.survey-tools{display:flex;gap:7px}
+.survey-tools button{height:37px;padding:0 15px;font-size:13px;white-space:nowrap}
+.survey-tools button:disabled{opacity:.45;cursor:default}
+@media(max-width:760px){
+  #survey{display:grid;font-size:14px;gap:7px}
+  .survey-tools button{flex-grow:1}
+  #survey p{font-size:12px}
+}

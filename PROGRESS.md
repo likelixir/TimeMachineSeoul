@@ -59,3 +59,9 @@
 - [x] 배치도와 연동하는 인접지 입체 도식, 1996년 당시 4개 단지 규모, 사진 이동에 따라 바뀌는 비교 카메라를 추가했다. 가려진 대상의 일부 생략, 앵글에 따른 유리 반사, 지평선과 가게 모형을 조정했다.
 - [x] `npm run validate && npm run build` 성공. 165개 기록, 자료 30건과 5개 JPG의 무결성, 리소스 37개, 단위 검사 26건, 좌표 오류 주입 12건 통과. Chromium `npm run test:e2e` 7/7, `node scripts/capture.mjs qa04 both` 21장과 `node scripts/performance.mjs qa04` 완료.
 - 다음은 데스크톱 이동 성능 보정, 표시 자료와 모형 세부의 연결, 원도 맞춤 보강, 최종 문서와 새 디렉터리 설치 확인이다. `npm run dev -- --strictPort`의 로컬 서버가 실행 중이다.
+
+## 03:15 배치도 보정과 후대 사진 단서
+
+- [x] 기준점 3개와 검산점 1개, 정밀 비교 카메라, 1996년 사진 네 점에서 단서 여덟 곳을 연결했다. 화분과 안테나 모형은 해당 단서를 읽는 동안만 표시한다. 장면의 먼 산·벽면 유리 반사·지붕과 도로를 보완했다.
+- [x] `npm run validate` 33건, 배치도와 시간 여행 2건, 사진 주석과 자동 도착 2건의 Playwright 선택 검사 통과. `node scripts/slice.mjs 05 moving dusk front rear`와 `node scripts/details.mjs details02 both` 성공. 모바일 사진 설명은 이 점검 결과로 배치를 수정했다.
+- 다음은 잠실 AID 15평형 공고를 인용한 2016년 논문의 자료 구분, 새 Cycles 기준 렌더와 모바일 재검사, 첫 화면 지연 개선 및 최종 검증이다. 개발 서버는 5173에서 실행 중이다.

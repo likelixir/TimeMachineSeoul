@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {bySource,region,plan,sources,viewpoints} from '../src/records'
+import {byId,bySource,details,region,plan,sources,viewpoints} from '../src/records'
 import eras from '../data/eras.json'
 import photos from '../data/photos.json'
 import type {Building} from '../src/types'
@@ -30,8 +30,26 @@ describe('사료의 범위와 비교 시점',()=>{
       expect(Math.hypot(...eye.map((v,i)=>v-look[i]))).toBeGreaterThan(0)
     }
   })
+  it('1996년 세부 관찰은 출처 사진 안에만 표시하며 예시 대상과 실제 동 번호를 구분한다',()=>{
+    expect(details).toHaveLength(8)
+    for(const record of details){
+      const p=photos.find(p=>p.id===record.photo)!
+      expect(record.era).toBe(1996)
+      expect(record.era).toBe(p.era)
+      expect(record.source_ids).toContain(p.source_ids[0])
+      expect(record.observation.length).toBeGreaterThan(10)
+      expect(record.evidence_status).toBe('illustrative')
+      const {point:[u,v],host,overlay,eye,look}=record.geometry
+      expect(u>0&&u<900&&v>0&&v<(p.id==='avenue'?606:602)).toBe(true)
+      expect(eye[1]).toBeGreaterThan(1.6)
+      expect(look).toHaveLength(3)
+      if(host)expect(byId.get(host)).toMatchObject({kind:'residential',number:null})
+      if(overlay)expect(host).toBeTruthy()
+    }
+    expect(details.filter(d=>!!d.geometry.overlay).map(d=>d.geometry.overlay).sort()).toEqual(['antenna','planter'])
+  })
   it('각 시대의 사료와 이웃 단지 호수에 유효한 출처가 있다',()=>{
-    for(const record of [...eras,...viewpoints,...photos,region]){
+    for(const record of [...eras,...viewpoints,...photos,...details,region]){
       expect(record.id).not.toBe('')
       expect(record.source_ids.length).toBeGreaterThan(0)
       for(const key of record.source_ids)expect(bySource.has(key),record.id+' / '+key).toBe(true)

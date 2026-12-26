@@ -24,40 +24,57 @@ function metricUV(material:T.Material, scale:number, surface:Surface, transport:
     const isGlass=surface==='glass'
     const soil=surface==='earth'||surface==='asphalt'
     if(isGlass){
+      // One random value per sheet. World-space noise alone visibly cuts
+      // through a single pane when two adjacent curtain treatments differ.
+      program.vertexShader='varying float sheet;\n'+program.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        sheet=fract(sin(dot(instanceMatrix[3].xyz,vec3(13.549,45.151,23.1563)))*763.122);
+      `)
       program.uniforms.twilight=twilight
-      program.fragmentShader='uniform float twilight;\n'+program.fragmentShader.replace('#include <opaque_fragment>', `
-        // Narrow planar glazing. The low-cost material has no environment
-        // probe. Use angle, height and an approximate opposite roofline to
-        // estimate the fraction of sky seen in each sheet of glass.
+      program.fragmentShader='varying float sheet;uniform float twilight;\n'+program.fragmentShader.replace('#include <opaque_fragment>', `
+        // A distant wall proxy for the opposite row. This gives parallax
+        // without a six-face reflection camera for every window on the site.
         vec3 ray=normalize(vSite-cameraPosition);
         vec3 glazingNormal=normalize(inverseTransformDirection(normal,viewMatrix));
+        float oblique=pow(clamp(1.-abs(dot(ray,glazingNormal)),0.,1.),4.);
         vec3 reflected=reflect(ray,glazingNormal);
-        float scale=1./max(.18,abs(dot(ray,glazingNormal)));
-        float blockHeight=vSite.y+reflected.y*20.*scale;
-        float skyView=smoothstep(13.56,14.,blockHeight);
-        float oblique=pow(1.-abs(dot(ray,glazingNormal)),4.);
-        float variation=.5+.5*sin(floor(vSite.y/2.68)*22.6+floor(vSite.x/3.1)*31.48+floor(vSite.z/2.65)*.71);
-        float awning=1.-smoothstep(.69,1.,vLocal.y)*.36;
-        float wave=sin(vLocal.x*23.+vSite.y*.78)*.054;
-        float veil=.36+.64*variation+.077*wave;
+        float travel=21./max(.18,abs(dot(ray,glazingNormal)));
+        vec3 hit=vSite+reflected*travel;
+        float distortion=sin(vLocal.x*31.+sheet*18.+vLocal.y*.78)*.034;
+        float height=hit.y+distortion;
+        float skyView=smoothstep(13.7,14.44,height);
+        float projection=dot(hit.xz,vec2(glazingNormal.z,-glazingNormal.x));
+        vec2 tile=vec2(projection/2.88,(height-.50)/2.68);
+        vec2 blur=clamp(fwidth(tile)*.86,.023,.42);
+        vec2 opening=1.-smoothstep(vec2(.27)-blur,vec2(.27)+blur,abs(fract(tile)-.5));
+        float otherWall=1.-opening.x*opening.y*.72;
+        float soil=smoothstep(-.9,1.1,height);
+        float awning=1.-smoothstep(.52,1.,vLocal.y)*.44;
         vec3 skylight=mix(vec3(.46,.65,.89),vec3(.77,.48,.33),twilight);
-        vec3 nearby=mix(vec3(.18,.207,.208),vec3(.095,.067,.043),twilight);
-        vec3 reflectedScene=mix(nearby,skylight,skyView);
+        vec3 nearby=mix(vec3(.22,.221,.206),vec3(.15,.104,.068),twilight);
+        vec3 wall=mix(nearby*vec3(.48,.62,.40),nearby*otherWall,soil);
+        float domestic=step(0.,vTile.z);
+        float veil=(.68+.32*sheet)*awning;
+        vec3 reflectedScene=mix(wall,skylight,skyView);
         #ifdef LAMBERT
-          outgoingLight+=reflectedScene*(.117+.23*oblique)*awning*veil;
+          outgoingLight+=reflectedScene*(.165+.23*oblique)*veil;
         #else
-          outgoingLight+=nearby*.029*awning*veil;
+          // The sky highlight is already supplied by the prefiltered HDR.
+          outgoingLight+=wall*(.112+.14*oblique)*(1.-skyView)*veil;
         #endif
+        outgoingLight+=domestic*veil*drape*vec3(.060,.051,.039)*(.35+.65*stripes)*(1.-.85*twilight);
         #include <opaque_fragment>
       `)
     }
     const panel=surface==='plaster'||surface==='cement'
     const finish=isGlass?`
-      float shade=0.5+0.5*sin(floor(vSite.y/2.68)*8.351+floor(vSite.x/2.95)*9.1);
-      float drape=step(0.63,shade)*smoothstep(.14,.16,abs(vLocal.x-.5));
-      float stripes=0.5+0.5*cos(110.*vLocal.x+vLocal.y*1.3);
-      diffuseColor.rgb=mix(diffuseColor.rgb, vec3(.19,.166,.119)*(.67+.36*stripes),drape*.79);
-      diffuseColor.rgb*=.66+.37*vLocal.y;
+      float trim=.045+.245*fract(sheet*5.6);
+      float curtainEdge=abs(vLocal.x-.5)+.019*sin(vLocal.y*3.4+sheet*11.);
+      float drape=step(.56,sheet)*smoothstep(trim,trim+.021,curtainEdge)*step(0.,vTile.z);
+      float stripes=.5+.5*cos((112.+sheet*28.)*vLocal.x+(vLocal.y-.5)*2.7+sin(30.*vLocal.x));
+      vec3 linen=mix(vec3(.29,.26,.19),vec3(.21,.23,.23),sheet);
+      diffuseColor.rgb=mix(diffuseColor.rgb,linen*(.73+.27*stripes),drape*.79);
+      diffuseColor.rgb*=.69+.31*vLocal.y;
     `:soil?`
       vec3 patchColor=texture2D(map,vMapUv*.255+.11).rgb;
       diffuseColor.rgb*=mix(vec3(.86),vec3(1.14),clamp(patchColor.g*2.,0.,1.));

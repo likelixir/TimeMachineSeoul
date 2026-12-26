@@ -14,7 +14,7 @@ export function ground(tiled=false){
 }
 
 /** Grade and curb profiles are exhibit choices. End joins sit over a shared subgrade. */
-export function roadParts(r:Road,detail=true){
+export function roadParts(r:Road,detail=true,segment={phase:0,startInset:20,endInset:20}){
   const parts:Part[]=[]
   const {points,width:w}=r.geometry
   const arterial=w>12, foot=w<4.8
@@ -29,6 +29,25 @@ export function roadParts(r:Road,detail=true){
     if(foot)continue
     const lenWalk=arterial?2.55:1.52
     const count=Math.ceil(len/1.43),slab=len/count
+    if(arterial){
+      // Match the stripes and median of the overview. Keep dash phases fixed
+      // in road coordinates as the neighbourhood moves with the walker.
+      const a=-len*.5+segment.startInset,b=len*.5-segment.endInset
+      const length=b-a,u=(a+b)*.5,lanes=Math.min(5,Math.floor(w/8))
+      if(length>1.4){
+        if(w>=30){
+          add('cement','#e3dbc2',u,lift+.056,0,length,.088,w*.14)
+          add('earth','#b1c270',u,lift+.074,0,length-.39,.092,w*.12)
+        }else add('matte','#cbaf72',u,lift+.019,0,length,.008,.22)
+        const d=10.3
+        for(let t=9+Math.floor((segment.phase-9)/d)*d-segment.phase-len*.5;t<b;t+=d){
+          const start=Math.max(a,t),end=Math.min(b,t+3.5)
+          if(end-start<.1)continue
+          for(const s of [-1,1])for(let lane=1;lane<lanes;lane++)
+            add('matte','#d7d2bc',(start+end)/2,lift+.02,s*w*lane/lanes*.5,end-start,.009,.165)
+        }
+      }
+    }
     for(const s of [-1,1]){
       const edge=s*(w*.5+.075)
       add('cement','#bdb6a7',0,.034+lift,edge+s*(lenWalk/2+.052),len,.083,lenWalk)

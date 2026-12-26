@@ -25,7 +25,7 @@ for(const mobile of [false,true]){
   const initial=await p.evaluate(()=>{
     const f=window.exhibitQA.snapshot()
     const assets=performance.getEntriesByType('resource')
-    return {renderer:f.name,software:f.software,first:f.first.time,error:f.first.error,quality:f.quality,
+    return {marks:performance.getEntriesByType('mark').filter(m=>m.name.startsWith('seoul-')).map(m=>[m.name,Math.round(m.startTime)]),renderer:f.name,software:f.software,first:f.first.time,error:f.first.error,quality:f.quality,
       calls:f.calls,triangles:f.triangles,buffer:[f.width,f.height],fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
       requests:assets.length,size:assets.reduce((n,e)=>n+e.encodedBodySize,0)}
   })
@@ -65,7 +65,7 @@ for(const mobile of [false,true]){
     const data={key,frames:frames.length,elapsed:end.t-start.t,firstMotion:frames[0][1]-start.t,
       fps:avg>0?1000/avg:0,wholeFps:frames.length*1000/(end.t-start.t),frameMedian:gaps[Math.floor(gaps.length/2)],frameP95:gaps[Math.floor(gaps.length*.95)],
       calls:frames.at(-1)[2],triangles:frames.at(-1)[3],buffer:frames.at(-1).slice(5,7),distance:Math.hypot(start.pos.x-end.pos.x,start.pos.z-end.pos.z),
-      yawDelta:end.pos.yaw-start.pos.yaw,settledAfterRelease:stable.time-end.t,settled:stable}
+      buffers:[...new Set(frames.map(a=>a[5]+'×'+a[6]))],yawDelta:end.pos.yaw-start.pos.yaw,settledAfterRelease:stable.time-end.t,settled:stable}
     console.log('motion',data)
     return data
   }

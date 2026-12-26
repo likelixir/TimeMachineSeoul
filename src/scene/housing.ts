@@ -128,10 +128,22 @@ export function housing(b:Building,detail=true) {
     add('plaster',color,x,roof+.895,back+1.52,2.54,1.83,2.80)
     add('cement','#f5efde',x,roof+1.84,back+1.52,2.66,.108,2.9)
     add('matte','#514e46',x+.38,roof+.92,back+2.93,.81,1.66,.055)
+    // Unbaked trim, isolated from the stable light-transport tile indices.
+    if(detail)hatch(write,x,roof,back+2.93)
     for(const s of [-1,1]){
       const u=x+s*span*.73
       stack(add,u,roof,front-.81,1.18,detail)
       stack(add,u,roof,back+.81,.65,detail)
+      if(detail){
+        for(const [v,y] of [[front-.81,1.18],[back+.81,.65]]){
+          write('cement','#a39982',u,roof+.175,v,.905,.165,.641)
+          write('matte','#928977',u,roof+y-.247,v,.751,.028,.531)
+          for(const s of [-1,1]){
+            write('matte','#534f43',u+s*.38,roof+y-.15,v,.028,.154,.346)
+            write('cement','#dfd8c2',u+s*.399,roof+y-.238,v,.050,.029,.382)
+          }
+        }
+      }
     }
   }
   cell=1072
@@ -143,7 +155,40 @@ export function housing(b:Building,detail=true) {
     add('plaster',color,s*(w/2-.04),roof+parapet/2,faceCenter,.12,parapet,depth+1.04)
     add('cement','#e3daca',s*(w/2-.04),roof+parapet,faceCenter,.18,.061,depth+1.12)
   }
+  if(detail){
+    const v=depth+.98
+    for(const s of [-1,1]){
+      write('matte','#9e9784',0,roof+.185,faceCenter+s*(v/2-.105),w-.24,.204,.094)
+      write('matte','#9e9784',s*(w/2-.138),roof+.185,faceCenter,.081,.204,v-.14)
+      write('matte','#867e6f',0,roof+parapet-.061,faceCenter+s*(v/2+.075),w,.021,.023)
+    }
+    for(let i=1;i<n*2;i++){
+      write('matte','#918b7c',(i/n*.5-.5)*w,roof+.105,faceCenter,.014,.004,v-.14)
+    }
+    for(let i=1;i<3;i++){
+      write('matte','#908b7e',0,roof+.105,faceCenter+(i/3-.5)*v,w-.26,.004,.014)
+    }
+  }
   return parts
+}
+
+function hatch(add:Add,x:number,y:number,z:number){
+  const center=x+.38
+  add('cement','#9c917e',x,y+.197,z-1.436,2.7,.2,2.95)
+  add('cement','#afa793',center,y+.169,z+.117,1.13,.151,.453,'round')
+  add('steel','#786d56',center,y+.963,z+.038,.741,1.503,.042)
+  for(const side of [-1,1]){
+    add('cement','#d2cab3',center+side*.435,y+.96,z+.018,.068,1.638,.117)
+    add('steel','#464238',center-side*.354,y+.982,z+.061,.034,1.522,.022)
+  }
+  for(const height of [.35,1.56])add('satin','#443d32',center-.358,y+height,z+.074,.023,.119,.026)
+  add('steel','#524b40',center,y+1.727,z+.059,.78,.045,.032)
+  add('cement','#e9e3ce',center,y+1.746,z+.097,1.008,.075,.29,'round')
+  // A shaded louvre and an unlabelled latch give scale when seen from above.
+  add('matte','#38362b',center,y+.538,z+.062,.491,.3,.02)
+  for(let i=0;i<6;i++)add('steel','#877d6d',center,y+.421+i*.046,z+.08,.494,.026,.039)
+  add('satin','#433f33',center+.287,y+.995,z+.088,.092,.143,.04)
+  add('satin','#cbba86',center+.247,y+1,z+.141,.145,.029,.067)
 }
 function stack(add:Add, x:number,y:number,z:number,h:number,detail:boolean){
   add('plaster','#f9f2dc',x,y+h*.5,z,.76,h,.51)

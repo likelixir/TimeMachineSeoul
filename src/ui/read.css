@@ -151,3 +151,32 @@ button.magnify{position:relative;display:block;width:100%;overflow:hidden;border
  .note-list>div{gap:7px}
  .note-list p{font-size:13px}
 }
+
+/* A separate annotation layer above an unchanged archive image. */
+.magnify img{max-height:none}
+.photo-point{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:2px solid white;width:10%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #b64420,0 1px 10px 4px #24170760,inset 0 0 0 1px #36221755}
+.photo-clues{display:flex;align-items:center;gap:6px;margin:2px 0 14px;flex-wrap:wrap;font-size:13px}
+.photo-clues strong{font-size:12px;color:#5a6257;margin-right:3px}
+.photo-clues button{line-height:1.5;padding:6px 12px;background:#f2eee4;border:1px solid #e1ddcf;border-radius:20px;color:#4e554f;font-weight:600;min-height:36px}
+.photo-clues button:hover,.photo-clues button[aria-pressed=true]{background:#f8e8dc;color:#8d351a;border-color:#bc6039}
+.clue-copy{padding:12px 14px;background:#f2eee4;border-radius:10px;margin-bottom:14px}
+.clue-copy p{font-size:14px;line-height:1.7;margin:0}
+.clue-copy p+p{margin-top:7px}
+.clue-copy b{color:#3a5947;margin-right:5px}
+.clue-copy p+p b{color:var(--rust)}
+.photo-observation{margin-top:15px}
+@media(max-width:430px){
+ .photo-clues{gap:5px;font-size:12px}
+ .photo-clues button{padding:5px 9px}
+ .clue-copy p{font-size:13px}
+}
+@media(max-width:350px){.photo-clues strong{display:none}}
+
+@media(max-width:760px){
+ .time-story:has([data-detail][aria-pressed=true]) .archive-photo{
+   display:grid;grid-template-columns:46% 1fr;gap:10px;align-items:center;margin-bottom:11px;
+ }
+ .time-story:has([data-detail][aria-pressed=true]) .archive-photo figcaption{font-size:11px;margin-top:0;line-height:1.5}
+ .time-story:has([data-detail][aria-pressed=true]) .magnify span{bottom:4px;right:4px;width:24px;height:24px;border-radius:5px}
+ .photo-point{box-shadow:0 0 0 2px #b64420,0 1px 5px 2px #24170760}
+}

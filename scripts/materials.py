@@ -124,21 +124,46 @@ def sky(sunset=False):
     rad[dy<0] = [.24,.205,.154]
     tag = 'dusk' if sunset else 'day'
     cv.imwrite(str(OUT/(tag+'.hdr')),cv.resize(rad.astype('f'),(256,128),interpolation=cv.INTER_AREA)[...,::-1])
-    # Original undulating background, purely illustrative. No fixed geographic landmarks.
-    for level, (mean,volume,clr) in enumerate([
-            (.062,.061,[164,178,176]),(.035,.054,[141,158,158]),(.011,.042,[121,144,139]),(-.008,.029,[108,130,120])]):
-        theta = lon[0]
+    # Distant relief. A periodic, band-limited noise field makes whole ridges
+    # at a variety of scales. Shapes are scenery, not readings of real terrain.
+    # Keep lighting unchanged while testing silhouettes in the display panorama.
+    rr = np.random.default_rng(751011)
+    band = np.abs(alt[:,0])<.29
+    theta = lon[0]
+    alt = alt[band]
+    lon = lon[band]
+    ang = np.arange(w)/w
+    def silhouette(period):
+        knots = rr.standard_normal(period)
+        return np.interp(ang, np.arange(period+1)/period, np.r_[knots,knots[0]])
+    def terrain_octave(count,n,amount=.51):
         ridge = np.zeros(w,'f')
-        for i in range(11):
-            ridge += np.sin(theta*(5+i*3+level*4)+rng.random()*pi*2)*volume*(.56**i)*.48
-        for i in range(18):
-            ridge += np.sin(theta*(43+i*42)+rng.random()*pi*2)*volume*.05*(.81**i)
-        ridge += mean*.91 + rng.normal(0,.0013,w)
-        mask = np.clip((ridge-alt)*460,0,1)
-        mist = np.clip((ridge-alt)*6,0,.62)[...,None]
-        col = np.array(clr if not sunset else np.array(clr)*[1,.81,.74])
-        land = col + (horizon-col)*mist + rng.standard_normal((h,w,1)).astype('f')*2.
-        c += (land-c)*mask[...,None]
+        for octave in range(n):
+            ridge += silhouette(min(w,count*2**octave))*amount**octave
+        return ridge
+    for level,(height,volume,pigment) in enumerate([
+        (.043,.027,[166,182,186]),(.025,.019,[146,165,171]),
+        (.007,.016,[129,153,151]),(-.022,.013,[113,137,123])]):
+        terrain=terrain_octave(15+8*level,8,.57)
+        terrain += .58*terrain_octave(7,5,.49)
+        # A low pass softens pointed vertices. Nearer crowns are less obscured.
+        terrain = 3*np.tanh(terrain/3)
+        terrain = np.convolve(np.pad(terrain,4,mode="wrap"),[1,2,3,4,5,4,3,2,1],mode='valid')/25
+        ridge=terrain*volume+height
+        crown=(terrain_octave(380,4,.76)*.5+rr.normal(0,.47,w))
+        ridge+=crown*(.00069+.00043*level)
+        below = (ridge-alt).astype('f')
+        mask = np.clip(.5+below*(216+level*29),0,1)
+        mist = 1-np.exp(-np.maximum(0,below)*(10.2+level*1.8))
+        shift = np.sin(lon*(19+level*5)+2.1*level)*below*265
+        coordinate = ((np.arange(w)[None,:]+shift)/w)%1
+        relief = np.interp(coordinate, ang, terrain_octave(66+level*23,5,.65),period=1.)
+        slope = (np.roll(terrain,6)-np.roll(terrain,-6))
+        shade = (np.clip(slope*1.72,-1,1)*6.4+relief*5.7+crown*1.38)*(.64+level*.19)
+        texture = rr.normal(0,1.6+level*.54,alt.shape)
+        col = np.array(pigment if not sunset else np.array(pigment)*[1,.82,.75]+[12,4,0])
+        land = col + (horizon-col)*mist[...,None]*.82 + (texture+shade*(1-mist))[...,None]
+        c[band] += (land-c[band])*mask[...,None]
     image(tag,c,91)
 sky()
 sky(True)

@@ -42,6 +42,8 @@ export class GroundAtlas {
   texture:T.CanvasTexture
   inner={value:0}
   mesh:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>
+  baseMaterial:T.MeshBasicMaterial
+  blendMaterial:T.MeshBasicMaterial
   blocks:Building[]
   size:number
   span:number
@@ -62,6 +64,7 @@ export class GroundAtlas {
         if (vFogDepth>fogFar) discard;
         if(inner>1. && length(offsetXZ)<inner) discard;
         #include <map_fragment>
+        if(inner>1.)diffuseColor.a*=smoothstep(inner,inner+22.,length(offsetXZ));
         // Match the road's spatial frequency in the pedestrian and aerial
         // representations. The coarse shadow atlas already contains sunlight.
         if(vFogDepth<173.) {
@@ -73,6 +76,10 @@ export class GroundAtlas {
           diffuseColor.rgb*=brush;
         }`)
     }
+    this.baseMaterial=this.mesh.material
+    this.blendMaterial=this.baseMaterial.clone()
+    this.blendMaterial.transparent=true
+    this.blendMaterial.onBeforeCompile=this.baseMaterial.onBeforeCompile
     this.mesh.name='조감도 지면'
     this.mesh.renderOrder=3
     this.mesh.position.set(offset[0],.001,offset[1])
@@ -161,6 +168,12 @@ export class GroundAtlas {
     }
     ctx.putImageData(pixels,0,0)
   }
+  closeUp(active:boolean){
+    this.inner.value=active?54:0
+    this.mesh.position.y=active?.115:.001
+    this.mesh.material=active?this.blendMaterial:this.baseMaterial
+    this.mesh.renderOrder=active?-2:3
+  }
   private transform(ctx:CanvasRenderingContext2D){
     const k=this.size/this.span
     ctx.setTransform(k,0,0,k,this.size*.5-this.offset[0]*k,this.size*.5-this.offset[1]*k)
@@ -183,7 +196,8 @@ export class GroundAtlas {
     }
     ctx.restore()
     this.texture.needsUpdate=true
-    this.mesh.material.color.set(dusk?'#eab58a':'#ffffff')
+    this.baseMaterial.color.set(dusk?'#eab58a':'#ffffff')
+    this.blendMaterial.color.copy(this.baseMaterial.color)
   }
-  dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose();this.texture.dispose()}
+  dispose(){this.mesh.geometry.dispose();this.blendMaterial.dispose();this.baseMaterial.dispose();this.texture.dispose()}
 }

@@ -118,6 +118,14 @@ def material(name, leaves):
         link(color, mix.inputs[1])
         link(other, mix.inputs[2])
         color = mix.outputs[0]
+    # The RGBA branch sheets contain some baked crown shading. Counteract
+    # that attenuation in the path tracer, where leaves already shade each other.
+    if leaves:
+        tint_gain=nodes.new('ShaderNodeVectorMath')
+        tint_gain.operation='MULTIPLY'
+        tint_gain.inputs[1].default_value=(1.42,1.65,1.44)
+        link(color,tint_gain.inputs[0])
+        color=tint_gain.outputs[0]
     diffuse = nodes.new('ShaderNodeBsdfDiffuse')
     link(color, diffuse.inputs['Color'])
     diffuse.inputs['Roughness'].default_value = .25
@@ -128,7 +136,7 @@ def material(name, leaves):
         translucency = nodes.new('ShaderNodeBsdfTranslucent')
         link(color, translucency.inputs['Color'])
         interior = nodes.new('ShaderNodeMixShader')
-        interior.inputs[0].default_value = .24
+        interior.inputs[0].default_value = .34
         link(surface, interior.inputs[1])
         link(translucency.outputs[0], interior.inputs[2])
         cutout = nodes.new('ShaderNodeMath')

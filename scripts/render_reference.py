@@ -96,7 +96,35 @@ def material(key):
     mul.inputs[0].default_value=1
     link(tex(''),mul.inputs[1])
     link(attr.outputs[0],mul.inputs[2])
-    link(mul.outputs[0],bs.inputs['Base Color'])
+    base_color=mul.outputs[0]
+    if key=='glass' and not facades:
+        # Local aperture coordinates plus the stable window seed. Diffuse color
+        # behind an opaque glazing model conveys fabric without making interiors.
+        local=n.new('ShaderNodeVertexColor')
+        local.layer_name='Aperture'
+        coords=n.new('ShaderNodeSeparateColor')
+        link(local.outputs[0],coords.inputs[0])
+        def math_node(op,a,b=0.):
+            node=n.new('ShaderNodeMath')
+            node.operation=op
+            for i,v in enumerate([a,b]):
+                if isinstance(v,(float,int)):node.inputs[i].default_value=v
+                else:link(v,node.inputs[i])
+            return node.outputs[0]
+        u,v,seed=coords.outputs[0],coords.outputs[1],coords.outputs[2]
+        trim=math_node('ADD',.045,math_node('MULTIPLY',.245,math_node('FRACT',math_node('MULTIPLY',seed,5.6))))
+        edge=math_node('ABSOLUTE',math_node('SUBTRACT',u,.5))
+        drape=math_node('MULTIPLY',math_node('GREATER_THAN',seed,.56),math_node('GREATER_THAN',edge,trim))
+        stripe=math_node('COSINE',math_node('ADD',math_node('MULTIPLY',u,127.),math_node('MULTIPLY',v,2.6)))
+        tint=math_node('ADD',.77,math_node('MULTIPLY',.19,stripe))
+        diffuse_fabric=n.new('ShaderNodeVectorMath')
+        diffuse_fabric.operation='SCALE'
+        diffuse_fabric.inputs[0].default_value=(.273,.253,.21)
+        link(tint,diffuse_fabric.inputs['Scale'])
+        fabric=n.new('ShaderNodeMixRGB')
+        link(drape,fabric.inputs[0]);link(base_color,fabric.inputs[1]);link(diffuse_fabric.outputs[0],fabric.inputs[2])
+        base_color=fabric.outputs[0]
+    link(base_color,bs.inputs['Base Color'])
     normal=n.new('ShaderNodeNormalMap')
     normal.inputs[0].default_value=.55
     link(tex('-n'),normal.inputs['Color'])
@@ -109,7 +137,7 @@ def material(key):
 
 # Assemble one mesh for each material, with one quad for each face.
 def mesh(key,rows):
-    verts=[]; faces=[]; uvs=[]; colors=[]
+    verts=[]; faces=[]; uvs=[]; colors=[]; aperture=[]
     for item in rows:
         _,col,x,y,z,w,h,d,a,shape=item[:10]
         scale=scales.get(key,1.)
@@ -135,6 +163,9 @@ def mesh(key,rows):
             faces.append(tuple(offset+i for i in inds))
             uvs.extend([((u*dx+x*.72+y*.01)/scale,(v*dy+z*.55+y*.44)/scale) for u,v in ((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))])
         colors.extend([srgb(col)]*24)
+        if key=='glass':
+            seed=(math.sin(13.549*x+45.151*y+23.1563*z)*763.122)%1 if len(item)>10 and item[10] is not None else 0
+            aperture.extend([(u,v,seed,1.) for u,v in ((0,0),(1,0),(1,1),(0,1))]*6)
     g=bpy.data.meshes.new(key)
     g.from_pydata(verts,[],faces)
     g.update()
@@ -142,6 +173,9 @@ def mesh(key,rows):
     uv.data.foreach_set('uv',[v for pair in uvs for v in pair])
     tint=g.color_attributes.new(name='Tint',type='FLOAT_COLOR',domain='CORNER')
     tint.data.foreach_set('color',[v for rgb in colors for v in rgb])
+    if key=='glass':
+        fabric=g.color_attributes.new(name='Aperture',type='FLOAT_COLOR',domain='CORNER')
+        fabric.data.foreach_set('color',[v for pixel in aperture for v in pixel])
     obj=bpy.data.objects.new(key,g)
     scene.collection.objects.link(obj)
     obj.data.materials.append(material(key))

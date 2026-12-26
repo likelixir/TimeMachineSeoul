@@ -4,6 +4,7 @@ import sourceData from '../data/sources.json'
 import routesData from '../data/routes.json'
 import architecture from '../data/architecture.json'
 import sightlines from '../data/viewpoints.json'
+import clueData from '../data/details.json'
 import judgments from '../data/interpretations.json'
 import type {Building,Plan,RecordMeta,Source,XY,WalkPose} from './types'
 
@@ -19,7 +20,9 @@ export const plan=planData as unknown as Plan & {
 export const region=regionData
 export const routes=routesData as Route[]
 export const viewpoints=sightlines
-export type Viewpoint=typeof sightlines[number]
+export const details=clueData
+export type Detail=typeof details[number]
+export type Viewpoint=typeof sightlines[number]|Detail
 export const blocks=[...plan.buildings,...plan.facilities]
 export const byId=new Map(blocks.map(b=>[b.id,b]))
 export const sources=sourceData as Source[]

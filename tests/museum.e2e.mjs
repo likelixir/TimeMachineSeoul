@@ -5,6 +5,7 @@ const plan=JSON.parse(readFileSync('data/plan.json','utf8'))
 const links=JSON.parse(readFileSync('data/sources.json','utf8'))
 const photos=JSON.parse(readFileSync('data/photos.json','utf8'))
 const routes=JSON.parse(readFileSync('data/routes.json','utf8'))
+const details=JSON.parse(readFileSync('data/details.json','utf8'))
 const views=JSON.parse(readFileSync('data/viewpoints.json','utf8'))
 const origin='http://127.0.0.1:4173'
 
@@ -166,6 +167,32 @@ test('배치도 · 71개 주거동과 9개 시설, 양방향 선택, 인접지�
   expect(Number(await overlay.getAttribute('width'))).toBeGreaterThan(3100)
   await click('sheet-fit')
   await expect(overlay).toHaveAttribute('width','3100')
+  await click('survey-start')
+  await expect(p.locator('#survey-step')).toContainText('1 / 4')
+  await sheet.press('ArrowUp')
+  await sheet.press('Enter')
+  await expect(p.locator('#survey-step')).toContainText('2 / 4')
+  await click('survey-back')
+  await click('survey-stop')
+  await expect(p.locator('#survey')).toBeHidden()
+  await click('survey-start')
+  for(const [i,{world}] of plan.transform.anchors.entries()){
+    await expect(p.locator('#survey-step')).toContainText((i+1)+' / 4')
+    const pos=await sheet.evaluate((svg,[x,y])=>{
+      const target=new DOMPoint(x+14,y-7).matrixTransform(svg.getScreenCTM())
+      return [target.x,target.y]
+    },world)
+    await p.mouse.click(...pos)
+  }
+  await expect(p.locator('#survey')).toBeHidden()
+  await expect(p.locator('#fit-result')).toContainText('4번 차이')
+  await expect(overlay).toHaveAttribute('transform',/^matrix/)
+  const correction=(await overlay.getAttribute('transform')).slice(7,-1).split(' ').map(Number)
+  expect(correction[0]).toBeCloseTo(1,2)
+  expect(Math.abs(correction[4]+14)).toBeLessThan(1.6)
+  expect(Math.abs(correction[5]-7)).toBeLessThan(1.6)
+  await click('sheet-fit')
+  expect(await overlay.getAttribute('transform')).toBeNull()
   await click('remove-sheet')
   await expect(overlay).toHaveCount(0)
   await file.setInputFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('invalid')})
@@ -261,6 +288,78 @@ test('5개 출발 지점, 자동 걷기 시작과 중지, 생활시설 선택, �
   await expect(p.locator('.navigation')).toBeVisible()
   expect((await snap()).mode).toBe('aerial')
 })
+test('탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시 걷기',async({gallery:g})=>{
+  const {page:p,click,snap,settled,go}=g
+  const route=routes.find(r=>r.id==='shops')
+  await go('shops')
+  await click('play')
+  await p.waitForFunction(()=>window.exhibitQA.snapshot().progress>.17)
+  await click('play')
+  const paused=await settled()
+  expect(paused.playing).toBe(false)
+  expect(paused.progress).toBeLessThan(1)
+  await click('play')
+  await p.waitForFunction(()=>window.exhibitQA.snapshot().progress>=1,null,{timeout:40000})
+  const end=await settled()
+  expect(end.blocked).toBe(false)
+  expect(end.playing).toBe(false)
+  expect(end.x).toBeCloseTo(route.geometry.path.at(-1)[0],2)
+  expect(end.z).toBeCloseTo(route.geometry.path.at(-1)[1],2)
+  await expect(p.locator('.tour-text')).toContainText('도착')
+  await click('play')
+  await p.waitForFunction(()=>window.exhibitQA.snapshot().playing)
+  expect((await snap()).progress).toBeLessThan(.45)
+  await click('free')
+  await expect(p.locator('.tour')).toBeHidden()
+  expect((await settled()).route).toBeUndefined()
+})
+test('사진 속 단서 · 초점과 사진 위치, 연출물은 비교 중에만 표시',async({gallery:g})=>{
+  const {page:p,click,settled}=g
+  await click('time')
+  await p.locator('[data-era="1"]').click()
+  for(const [i,photo] of photos.slice(0,4).entries()){
+    if(i)await click('photo-next')
+    await expect(p.locator('.photo-point')).toBeHidden()
+    for(const d of details.filter(d=>d.photo===photo.id)){
+      const btn=p.locator(`[data-detail="${d.id}"]`)
+      await btn.click()
+      const q=await settled()
+      expect(q.detail).toBe(d.id)
+      expect(q.viewpoint).toBe(d.id)
+      expect(q.photoObject).toEqual(d.geometry.overlay?d.geometry.overlay+'@'+d.geometry.host:'')
+      if(d.geometry.host)expect(q.closeShells.split('/')).toContain(d.geometry.host)
+      await expect(btn).toHaveAttribute('aria-pressed','true')
+      await expect(p.locator('.compact-location')).toContainText('1996')
+      await expect(p.locator('.clue-copy')).toContainText(d.observation)
+      await expect(p.locator('.clue-copy')).toContainText('연출')
+      const circle=await p.locator('.photo-point').boundingBox(),pic=await p.locator('.magnify img').boundingBox()
+      expect((circle.x+circle.width/2-pic.x)/pic.width).toBeCloseTo(d.geometry.point[0]/900,2)
+      expect((circle.y+circle.height/2-pic.y)/pic.height).toBeCloseTo(d.geometry.point[1]/(i===1?606:602),2)
+      if(d.id==='detail-balcony'){
+        await p.mouse.move(525,430);await p.mouse.wheel(0,-128)
+        const zoomed=await settled()
+        expect(zoomed.orbit.distance).toBeLessThan(q.orbit.distance)
+        expect(zoomed.detail).toEqual(d.id)
+        expect(zoomed.photoObject).toEqual(q.photoObject)
+      }
+    }
+    if(i===0){
+      await p.locator('[data-viewpoint]').click()
+      expect((await settled()).photoObject).toEqual('')
+      await expect(p.locator('.photo-point')).toBeHidden()
+      await expect(p.locator('.compact-location b')).toHaveText('1975')
+    }
+  }
+  await click('photo-next')
+  await p.locator('[data-detail="detail-balcony"]').click()
+  expect((await settled()).photoObject).toContain('planter')
+  await click('close')
+  const stop=await settled()
+  expect(stop.photoObject).toEqual('')
+  expect(stop.detail).toBeUndefined()
+  await expect(p.locator('.compact-location b')).toHaveText('1975')
+  await checkPage(p)
+})
 test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 자료 검색',async({gallery:g})=>{
   const {page:p,click,settled}=g
   await click('time')
@@ -269,6 +368,7 @@ test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 
   for(const [i,photo] of photos.entries()){
     if(i===4)await p.locator('[data-era="2"]').click()
     else if(i>0)await click('photo-next')
+    if(i>0)expect((await settled()).viewpoint).toBe(photo.target)
     const source=links.find(r=>r.id===photo.source_ids[0])
     const figure=p.locator('figure.archive-photo')
     await expect(figure.locator('img')).toHaveAttribute('src','/records/'+photo.file)
@@ -279,6 +379,18 @@ test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 
     await p.locator('[data-viewpoint]').click()
     const q=await settled()
     expect(q.viewpoint).toBe(photo.target)
+    await expect(p.locator('.compact-location')).toContainText('연출')
+    const shot=views.find(v=>v.id===photo.target)
+    const at=await p.evaluate(look=>window.exhibitQA.projection(...look),shot.geometry.look)
+    const box=await p.locator('#city').boundingBox()
+    expect(Math.abs(at.x-box.width/2)).toBeLessThan(1)
+    expect(Math.abs(at.y-box.height/2)).toBeLessThan(1)
+    if(photo.id==='end'||photo.id==='avenue'){
+      const shortWall=photo.id==='end'?[-81,14.38,-168]:[-230,14.38,-232]
+      const loc=await p.evaluate(pt=>window.exhibitQA.projection(...pt),shortWall)
+      expect(loc.x/box.width).toBeGreaterThan(photo.id==='end'?.1:.61)
+      expect(loc.x/box.width).toBeLessThan(photo.id==='end'?.32:.72)
+    }
     expect([q.x,q.y,q.z]).toEqual(views.find(v=>v.id===photo.target).geometry.eye)
     if(i===0){
       await click('magnify')

@@ -1,4 +1,4 @@
-import {viewpoints,bySource,interpretations,label,plan,routes,sources,typeName} from '../records'
+import {viewpoints,details,bySource,interpretations,label,plan,routes,sources,typeName} from '../records'
 import type {Evidence,Building,RecordMeta,Source} from '../types'
 import photos from '../../data/photos.json'
 import eras from '../../data/eras.json'
@@ -42,7 +42,7 @@ function quantityTable(){
     <tfoot><tr><th colspan="2">주거동 합계</th><td>${plan.inventory.totalBuildings}동</td><td>${plan.inventory.totalHouseholds.toLocaleString('ko')}</td></tr></tfoot></table>`
 }
 export function basisContent(){
-  const terms=['주거동과 창호','하늘과 태양','식재','포장과 배수','전선과 울타리','상점과 간판','쌀가마와 연탄','땅과 주변 경관','실내 평면']
+  const terms=['주거동과 창호','하늘과 태양','식재','포장과 배수','전선과 울타리','상점과 간판','쌀가마와 연탄','땅과 주변 경관','유리와 옥상 세부','실내 평면']
   return `<article class="story">
     <p class="kicker">1975년 계획 · 1976년 완공</p><h2>도면에서 거리까지</h2>
     <p>1975년 11월 6일, 미곡과 연탄 판매점 개점허가에 협조를 요청하는 문서가 작성됐습니다. 서울기록원은 이 문서와 함께 잠실단지배치도를 소개합니다. 도면의 정확한 제도일은 확인되지 않았습니다.</p>
@@ -113,7 +113,7 @@ const koglLicense='https://www.kogl.or.kr/info/licenseType1.do'
 export function photoFigure(index:number,enlarged=false){
   const p=photos[index],s=bySource.get(p.source_ids[0])!
   const img=`<img src="${import.meta.env.BASE_URL}records/${p.file}" alt="${p.alt}" width="900" height="${index===1?606:602}">`
-  return `<figure class="archive-photo">${enlarged?img:`<button class="magnify" aria-label="사진 확대" data-action="magnify">${img}<span>${icon('expand',17)}</span></button>`}
+  return `<figure class="archive-photo">${enlarged?img:`<button class="magnify" aria-label="사진 확대" data-action="magnify">${img}<i class="photo-point" hidden aria-hidden="true"></i><span>${icon('expand',17)}</span></button>`}
     <figcaption><strong>${p.date} · ${external(s.url,s.title,'',12)}</strong>
       <span>서울특별시 · 서울경관기록화 사업 ${p.era===1996?'1995/1996':'2004/2005'}<br>서울연구원 · 서울연구데이터서비스 제공 · 공개본 무변경</span>
       <span>${external(koglLicense,'공공누리 제1유형','',12)}　${external(byLicense,'CC BY 4.0','',12)}</span></figcaption>
@@ -139,6 +139,31 @@ function currentSummary(){
   <table class="data-table"><caption>기존 단지와 재건축 단지 규모</caption><thead><tr><th></th><th>주거동</th><th>층수</th><th>가구 수</th></tr></thead>
   <tbody><tr><th>옛 3단지</th><td>71동</td><td>5</td><td>3,280</td></tr><tr><th>트리지움</th><td>${g.buildings}동</td><td>${g.minFloors}~${g.maxFloors}</td><td>${g.households.toLocaleString('ko')}</td></tr></tbody></table>`
 }
+function detailsOf(photo:string){
+  const items=details.filter(r=>r.photo===photo)
+  if(!items.length)return ''
+  return `<div class="photo-clues" role="group" aria-label="사진 속 단서 살펴보기">
+    <strong>사진 속 단서</strong>
+    ${items.map(r=>`<button type="button" data-detail="${r.id}" aria-pressed="false" aria-controls="close-reading">${r.title}</button>`).join('')}
+  </div><div id="close-reading" aria-live="polite"></div>`
+}
+export function showClue(index:number,id?:string){
+  const reading=document.querySelector<HTMLElement>('#close-reading')
+  const circle=document.querySelector<HTMLElement>('.magnify .photo-point')
+  if(!reading||!circle||reading.dataset.active===(id??''))return
+  const item=details.find(r=>r.photo===photos[index].id&&r.id===id)
+  reading.dataset.active=item?.id??''
+  for(const b of document.querySelectorAll<HTMLElement>('[data-detail]')){
+    b.setAttribute('aria-pressed',String(b.dataset.detail===item?.id))
+  }
+  circle.hidden=!item
+  if(!item){reading.replaceChildren();return}
+  const [u,v]=item.geometry.point
+  circle.style.left=(100*u/900)+'%'
+  circle.style.top=(100*v/(index===1?606:602))+'%'
+  reading.innerHTML=`<div class="clue-copy"><p><b>1996년 사진</b> ${item.observation}</p>
+    <p><b>3D 연출</b> ${item.notes}${item.geometry.overlay?' 이 단서를 선택한 동안에만 보입니다.':''}</p></div>`
+}
 export function timeContent(era:number,index:number) {
   const item=eras[era],p=photos[index]
   const tabs=eras.map((e,i)=>`<button data-era="${i}" aria-pressed="${era===i}"><b>${e.label}</b><span>${e.name}</span></button>`).join('')
@@ -148,15 +173,15 @@ export function timeContent(era:number,index:number) {
     <p>서울기록원은 잠실 1~4단지가 1976년에 완공됐다고 설명합니다. 계획과 실제 공사 과정에는 차이가 있을 수 있습니다.</p>
     ${quantityTable()}<p class="fineprint">동 번호 범위와 평형별 동수는 제공된 도면 판독값입니다. 원도 표의 세부 검독은 남아 있습니다.</p>
     ${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
-    era===3?currentSummary()+'<p>재건축 전에는 단지 안쪽의 상가가 동네의 중심이었습니다. 재건축 뒤에는 상업시설이 대로변을 향하는 변화가 나타났다고 연구자들은 설명합니다.</p>':`${photoFigure(index)}
-    <p>${p.notes}</p>
+    era===3?currentSummary()+'<p>재건축 전에는 단지 안쪽의 상가가 동네의 중심이었습니다. 재건축 뒤에는 상업시설이 대로변을 향하는 변화가 나타났다고 연구자들은 설명합니다.</p>':`${photoFigure(index)}${detailsOf(p.id)}
     <button class="primary wide" data-viewpoint="${p.target}">${icon('camera',18)}${era===2?'1975년 조감도와 비교':'사진 구도로 비교'}</button>
+    <p class="photo-observation">${p.notes}</p>
     <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
   return `<div class="era-tabs">${tabs}</div>
     <article class="story time-story">
       <div class="row"><h2>${heading}</h2>${controls}</div>
       ${era===1?'':`<p>${item.notes}</p>`}${body}
-      <p class="callout">3D 장면은 1975년 계획을 유지합니다. ${era===1?'사진은 21년 뒤의 기록입니다.':'시대별 기록을 나란히 비교해 보세요.'}</p>
+      <p class="callout">3D 배치는 1975년 계획을 기준으로 합니다. ${era===1?'사진은 21년 뒤의 기록입니다.':'시대별 기록을 나란히 비교해 보세요.'}</p>
       ${era===1?'<h3>사진 속 집에 살던 사람들</h3><p>1996년 11월 송파구는 구의회에서 3단지 3,280가구 중 세입자 비율을 약 63%로 파악했다고 보고했습니다. 사진만으로는 알기 어려운, 당시 주거 생활의 한 단면입니다.</p>':''}
       ${reading(item.source_ids)}
     </article>`

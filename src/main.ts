@@ -1,14 +1,14 @@
 import './ui/style.css'
 import type {Museum,FrameInfo} from './scene/controller'
 import type {Quality,Building,XY} from './types'
-import {routes,viewpoints,byId,plan,label,region,type Route} from './records'
+import {routes,viewpoints,details,byId,plan,label,region,type Route} from './records'
 import {lengthOf} from './scene/movement'
 import {el,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
 import {mapMarkup,mapSelection,PlanViewer,updateMap,regionalInfo} from './ui/plan'
 import {titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
-  timeContent,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
+  timeContent,showClue,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
 
 const root=el('#museum')
 root.innerHTML=shell()
@@ -56,6 +56,7 @@ for(const {id,kind,geometry} of [...plan.areas,{id:'district-3',kind:'district',
 el('.regional-labels').innerHTML=[...regionAnchors.keys()].map(id=>`<button data-district="${id}">${id.at(-1)}단지</button>`).join('')
 function pickDistrict(id=''){
   if(panel!=='map')return
+  el('.map-content').classList.toggle('show-neighbors',id!=='reset')
   if(id==='reset'){
     if(scene?.regional&&ready)scene.overview()
     updateSelection();return
@@ -90,6 +91,13 @@ function redraw(info?:FrameInfo){
   const f=info??scene.info
   if(f.moving&&intro){intro=false;ui.viewer.classList.remove('intro-visible')}
   if(!clean){
+    const badge=el('.compact-location span')
+    const title=el('.compact-location b')
+    const year=f.detail?'1996':'1975'
+    if(title.textContent!==year)title.textContent=year
+    const text=f.detail?'사진 속 단서 · 연출':f.viewpoint?'사진 비교 시점 · 연출':'잠실주공 3단지'
+    if(panel==='time'&&era===1)showClue(index,f.detail)
+    if(badge.textContent!==text)badge.textContent=text
     markers.update(scene,f,!!panel,intro)
     if(f.regional)for(const btn of ui.viewer.querySelectorAll<HTMLElement>('[data-district]')){
       const id=btn.dataset.district!
@@ -166,6 +174,7 @@ function dialog(title:string,body:string,photo=false){
 function updateSelection(){
   if(panel==='map'){
     if(planViewer.neighbors&&selected)planViewer.action('map-fit')
+    el('.map-content').classList.toggle('show-neighbors',planViewer.neighbors)
     for(const n of ui.content.querySelectorAll('.selected-area'))n.classList.remove('selected-area')
     el('#map-selected').innerHTML=mapSelection(selected)
     const selection=el<HTMLSelectElement>('#place-list')
@@ -210,6 +219,7 @@ function select(b?:Building){
   scene.invalidate()
 }
 function closePanel(focus=true){
+  if(panel==='time')scene?.clearDetail()
   if(panel==='map'){
     planViewer.detach()
     if(scene?.regional&&ready)scene.overview()
@@ -225,6 +235,7 @@ function closePanel(focus=true){
 function openPanel(next:Panel,push=true){
   ui.settings.hidden=true;menu()
   if(next==='profile'&&!selected)return
+  if(panel==='time'&&next!=='time')scene?.clearDetail()
   if(panel==='map'){
     planViewer.detach()
     if(scene?.regional&&ready)scene.overview()
@@ -271,7 +282,7 @@ function search(){
   for(const btn of ui.content.querySelectorAll<HTMLElement>('[data-filter]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.filter)===filter))
 }
 function timeline(n:number,photo=0){
-  const matching=ready&&scene?.viewpoint
+  const matching=ready&&(scene?.viewpoint||scene?.detail)
   era=n;index=era===2?4:era===1?photo:0;openPanel('time')
   if(matching&&scene){
     const view=[1,2].includes(n)&&viewpoints.find(v=>v.id===photos[index].target)
@@ -366,6 +377,17 @@ root.addEventListener('click',e=>{
   if(d.district)pickDistrict(d.district)
   if(d.bid)select(byId.get(d.bid))
   if(d.route)visit(routes.find(r=>r.id===d.route))
+  if(d.detail){
+    if(!needsScene())return
+    const item=details.find(e=>e.id===d.detail&&e.photo===photos[index].id)
+    if(item){
+      intro=false;selected=undefined
+      scene!.compare(item)
+      const reading=el('#close-reading'),rect=ui.content.getBoundingClientRect()
+      const overflow=reading.getBoundingClientRect().bottom-rect.top-rect.height+8
+      ui.content.scrollTop=Math.max(0,ui.content.scrollTop+overflow)
+    }
+  }
   if(d.viewpoint){
     if(!needsScene())return
     ui.content.scrollTop=0
@@ -409,6 +431,7 @@ el<HTMLInputElement>('#map-mini').onchange=e=>{mini=(e.target as HTMLInputElemen
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||ui.modal.open)return
   if(e.code==='Escape'){
+    if(planViewer.marking){planViewer.action('survey-stop');return}
     if(clean)toggleClean()
     else if(!ui.settings.hidden)ui.settings.hidden=true
     else if(!ui.courses.hidden)menu()
@@ -416,7 +439,7 @@ document.addEventListener('keydown',e=>{
     else if(scene?.mode==='walk')scene.aerial()
     return
   }
-  if((e.target as Element).matches('input,textarea,select,[contenteditable]'))return
+  if(planViewer.marking||(e.target as Element).matches('input,textarea,select,[contenteditable]'))return
   if(e.code==='KeyH')action('hide')
   if(e.code==='Equal'||e.code==='NumpadAdd')action('plus')
   if(e.code==='Minus'||e.code==='NumpadSubtract')action('minus')
@@ -487,7 +510,7 @@ async function init(){
       Object.assign(window,{exhibitQA:{
         snapshot:()=>({...view.info,frame:view.frame,name:view.hardwareName,software:view.software,
           lens:view.camera.fov,orbit:{...view.orbit},pose:{...view.pose},
-          surface:panel,first,blocked:view.district.landscape.collision.blocked(view.pose.x,view.pose.z)}),
+          surface:panel,first,photoObject:view.district.activePhotoObject,closeShells:view.district.nearId,blocked:view.district.landscape.collision.blocked(view.pose.x,view.pose.z)}),
         read,projection:(x:number,y:number,z:number)=>view.project(x,y,z)
       }})
     }

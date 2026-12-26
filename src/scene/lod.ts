@@ -106,12 +106,14 @@ function compile(b:Building){
   for(let j=0;j<n/2;j++){
     const u=(j*2+1-n*.5)*span
     relief(coarse,'#cfc8b5',u,roofY+.895,back+1.52,2.54,1.84,2.80)
-    relief(coarse,'#5c5549',u+.43,high+.675,back+2.94,.8,1.28,.05)
+    relief(coarse,'#756959',u+.38,roofY+.95,back+2.94,.8,1.55,.068)
+    relief(medium,'#e6dbbf',u+.38,roofY+1.746,back+3,1.006,.076,.29)
     relief(medium,'#eee5d3',u,roofY+1.84,back+1.52,2.71,.108,2.95)
     relief(medium,'#9f957b',u,roofY+.174,back+1.52,2.69,.17,2.96)
     for(const k of [-1,1]){
       const x=u+span*k*.73
       relief(coarse,'#d4cdbb',x,roofY+.585,front-.81,.76,1.17,.52)
+      relief(medium,'#9d9382',x,roofY+.194,front-.81,.92,.195,.642)
       relief(medium,'#3a3933',x,roofY+1.029,front-.81,.705,.159,.528)
       relief(medium,'#f4eddf',x,roofY+1.18,front-.81,.86,.094,.61)
       relief(medium,'#d4cdbb',x,roofY+.32,back+.81,.76,.65,.52)

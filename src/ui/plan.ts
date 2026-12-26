@@ -1,4 +1,5 @@
 import {blocks,bySource,label,plan,routes,typeName,region} from '../records'
+import {fitAlignment,type Alignment} from '../alignment'
 import type {Building,XY} from '../types'
 import type {FrameInfo} from '../scene/controller'
 import {el,escape,external,icon,iconButton} from './icons'
@@ -50,7 +51,7 @@ export function mapFigure(format:'mini'|'figure'|'large'='large'){
       <text class="map-text road-text" transform="translate(-133,-289) rotate(-1.5)" text-anchor="middle">동 서 간 선 도 로</text>
       <polygon class="border-line" points="${area(plan.boundary)}"/>
     </g>
-    ${full?`<g class="anchor-points" visibility="hidden">${anchors}</g>`:''}
+    ${full?`<g class="anchor-points" visibility="hidden">${anchors}</g><g class="picked-points" pointer-events="none"></g>`:''}
     <polyline class="walk-line" fill="none"/>
     <g class="viewer-mark">
       <path d="M0 0 -59 -114 Q0 -138 59 -114Z" fill="#ac4427" opacity=".18"/>
@@ -83,6 +84,14 @@ export function mapMarkup(){
   return `<div class="map-content">
     <div class="row map-title"><span class="short-label">1975 · 자체 제작 도식</span>
     <button data-action="overview" class="link-button">${icon('layers',16)}3D 전체 보기</button></div>
+    <section id="survey" hidden>
+      <div aria-live="polite"><b id="survey-step"></b><strong id="survey-target"></strong><p id="survey-explain"></p></div>
+      <div class="survey-tools">
+        <button data-action="survey-full" class="ghost">도판 전체</button>
+        <button data-action="survey-back" class="ghost">이전 점</button>
+        <button data-action="survey-stop" class="ghost">취소</button>
+      </div>
+    </section>
     <div class="map-box">
       ${mapFigure()}
       <div class="map-tools">${iconButton('map-plus','plus','도식 확대',17)}${iconButton('map-minus','minus','도식 축소',17)}${iconButton('map-fit','locate','3단지 맞춤',18)}</div>
@@ -102,6 +111,8 @@ export function mapMarkup(){
       <input id="map-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       <div id="map-adjust" hidden>
         <div class="row"><label for="overlay">도식 농도</label><input id="overlay" type="range" min="0" max="100" step="5" value="65"><output for="overlay" id="density">65%</output></div>
+        <button class="register-start" data-action="survey-start">${icon('locate',17)}기준점 네 곳으로 맞추기</button>
+        <output id="fit-result" aria-live="polite" hidden></output>
         <label class="check"><input id="alignment" type="checkbox"> 원도만 이동·확대해서 맞추기</label>
         <div class="row small"><button data-action="sheet-fit" class="link-button">원도 위치 초기화</button>
         <button data-action="remove-sheet" class="link-button">원도 닫기</button></div>
@@ -146,6 +157,11 @@ export class PlanViewer {
   private wide=false
   get neighbors(){return this.wide}
   private anchorOpen=false
+  private picks?:XY[]
+  private savedFrame:number[]=[]
+  private alignment?:Alignment
+  private warning=''
+  get marking(){return !!this.picks}
   private svg!:SVGSVGElement
   private root!:HTMLElement
   private image?:SVGImageElement
@@ -165,6 +181,7 @@ export class PlanViewer {
     this.url=''
   }
   detach(){
+    if(this.picks)this.finishMarking(false)
     if(this.wide){this.frame=[...focus];this.wide=false}
     this.observer?.disconnect()
     this.pointers.clear()
@@ -229,7 +246,10 @@ export class PlanViewer {
       this.refresh()
     }
     svg.onpointerup=e=>{
-      if(!this.dragged&&!this.movingSheet&&this.pointers.has(e.pointerId)){
+      if(!this.dragged&&this.picks&&this.pointers.has(e.pointerId)){
+        const {x,y}=pos(e.clientX,e.clientY)
+        this.capture([x,y])
+      }else if(!this.dragged&&!this.movingSheet&&this.pointers.has(e.pointerId)){
         const hit=document.elementFromPoint(e.clientX,e.clientY)
         const target=hit?.closest<SVGElement>('[data-bid],[data-area]')
         if(target?.dataset.bid)this.choose(target.dataset.bid)
@@ -238,6 +258,23 @@ export class PlanViewer {
       this.pointers.delete(e.pointerId)
     }
     svg.onpointercancel=svg.onlostpointercapture=e=>{this.pointers.delete(e.pointerId)}
+    svg.onkeydown=e=>{
+      if(!this.picks)return
+      const delta=e.shiftKey?15:1
+      const [x,y,w,h]=this.frame
+      switch(e.code){
+        case 'ArrowLeft':this.frame[0]-=delta;break
+        case 'ArrowRight':this.frame[0]+=delta;break
+        case 'ArrowUp':this.frame[1]-=delta;break
+        case 'ArrowDown':this.frame[1]+=delta;break
+        case 'NumpadAdd':case 'Equal':this.zoom(.8);break
+        case 'NumpadSubtract':case 'Minus':this.zoom(1.25);break
+        case 'Enter':case 'Space':this.capture([x+w*.5,y+h*.5]);break
+        default:return
+      }
+      e.stopPropagation();e.preventDefault()
+      this.refresh()
+    }
     this.refresh()
   }
   private refresh(){
@@ -254,12 +291,15 @@ export class PlanViewer {
       if(this.url){
         if(this.image.getAttribute('href')!==this.url)this.image.setAttribute('href',this.url)
         for(const [i,k] of ['x','y','width','height'].entries())this.image.setAttribute(k,String(this.bounds[i]))
+        if(!this.picks&&this.alignment)this.image.setAttribute('transform',this.alignment.matrix)
+        else this.image.removeAttribute('transform')
       }else{this.image.remove();this.image=undefined}
     }
     this.svg.classList.toggle('tracing',!!this.url)
     this.svg.setAttribute('viewBox',this.frame.join(' '))
-    this.svg.querySelector('.map-ink')!.setAttribute('opacity',this.url?String(this.ink/100):'1')
-    this.svg.querySelector('.anchor-points')!.setAttribute('visibility',this.anchorOpen||this.movingSheet?'visible':'hidden')
+    this.svg.querySelector('.map-ink')!.setAttribute('opacity',this.picks?'.16':this.url?String(this.ink/100):'1')
+    this.svg.querySelector('.anchor-points')!.setAttribute('visibility',this.anchorOpen||this.movingSheet||this.picks?'visible':'hidden')
+    this.refreshControlPoints()
     el('#map-adjust',this.root).hidden=!this.url
     el('#density',this.root).textContent=this.ink+'%'
     el('#load-text',this.root).textContent=this.url?'원도 바꾸기':'내 원도 겹치기'
@@ -268,6 +308,72 @@ export class PlanViewer {
     const m=width>1.4?25:width<.28?250:100
     const scale=el('.map-scale',this.root)
     scale.style.width=m*width+'px';scale.textContent='약 '+m+' m'
+  }
+  private capture(point:XY){
+    if(!this.picks)return
+    const [x,y,w,h]=this.bounds
+    if(point[0]<x||point[0]>x+w||point[1]<y||point[1]>y+h){
+      this.warning='이미지 바깥입니다. 도판 위를 선택하세요.'
+      this.refresh();return
+    }
+    if(this.picks.some(p=>Math.hypot(p[0]-point[0],p[1]-point[1])<1.2)){
+      this.warning='이미 찍은 점과 겹칩니다. 위치를 다시 확인하세요.'
+      this.refresh();return
+    }
+    this.warning=''
+    this.picks.push(point)
+    if(this.picks.length===4){
+      try{
+        this.alignment=fitAlignment(this.picks,t.anchors.map(a=>a.world))
+        this.finishMarking(true)
+      }catch(error){
+        this.picks=[]
+        this.warning=error instanceof Error?error.message:'다시 시도하세요.'
+      }
+    }
+    this.refresh()
+  }
+  private finishMarking(applied:boolean){
+    this.picks=undefined
+    this.frame=applied?[...focus]:this.savedFrame
+    this.warning=''
+    this.root.closest('#panel')?.classList.remove('calibrating')
+    this.svg.removeAttribute('tabindex')
+    this.refresh()
+    if(applied){
+      this.root.scrollTop=0
+      el('#map-result',this.root).textContent='기준점 맞춤을 적용했습니다. 도식 농도를 조절해 비교하세요.'
+    }
+  }
+  private refreshControlPoints(){
+    const picks=this.picks,f=this.alignment
+    el('#survey',this.root).hidden=!picks
+    if(picks){
+      const n=picks.length
+      el('#survey-step',this.root).textContent=`${n+1} / 4${n===3?' · 검산점':''}`
+      el('#survey-target',this.root).textContent=t.anchors[n].name
+      el('#survey-explain',this.root).textContent=this.warning||'원도에서 해당 지점을 찍으세요. 드래그와 휠로 확대·이동하거나 방향키로 중앙 십자선을 맞춘 뒤 Enter를 누릅니다.'
+      el<HTMLButtonElement>('[data-action=survey-back]',this.root).disabled=!n
+      this.svg.querySelectorAll('.anchor-points g').forEach((g,i)=>g.classList.toggle('pending',i===n))
+    }
+    const active=f&&!picks
+    const stamp=el('#fit-result',this.root)
+    stamp.hidden=!active
+    if(active){
+      stamp.innerHTML=`<b>축척 보정 ${f.scale.toFixed(3)}배 · 회전 ${f.angle.toFixed(1)}°</b>
+        <span>1~3번 평균제곱근 오차 ${f.rms.toFixed(1)}m · 4번 차이 ${f.check.toFixed(1)}m</span>
+        <span>도식과 맞춘 모형 안의 차이입니다. 실제 지상 오차는 알 수 없습니다.</span>`
+    }
+    el<HTMLInputElement>('#alignment',this.root).closest<HTMLElement>('label')!.hidden=!!active
+    el('[data-action=survey-start]',this.root).setAttribute('aria-pressed',String(!!active))
+    const set=picks||f?.points||[]
+    const marks=this.svg.querySelector('.picked-points')!
+    const unit=this.frame[2]/740
+    marks.innerHTML=set.map(([x,y],i)=>{
+      const [u,v]=t.anchors[i].world
+      return `<path d="M${x},${y} L${u},${v}" stroke="#9d361a" stroke-width="${unit*1.3}" stroke-dasharray="${unit*4} ${unit*3}"/>
+      <g transform="translate(${x},${y}) scale(${unit})"><circle r="7" fill="#fcfaf1aa" stroke="#a73b1d" stroke-width="2"/><path d="M0,-11 V11 M-11,0 H11" stroke="#a73b1d" stroke-width="2"/></g>`
+    }).join('')
   }
   private async load(file:File){
     const count=++this.nextImage
@@ -282,6 +388,7 @@ export class PlanViewer {
       await preview.decode()
       if(count!==this.nextImage){URL.revokeObjectURL(url);return}
       this.revoke()
+      this.alignment=undefined
       this.url=url
       this.bounds=[...sheet]
       const hadRegion=this.wide
@@ -312,9 +419,26 @@ export class PlanViewer {
       case 'map-minus':this.zoom(1/.78);break
       case 'map-fit':this.reset();break
       case 'neighbors':this.reset(!this.wide);break
-      case 'sheet-fit':this.bounds=[...sheet];this.refresh();break
+      case 'survey-start':
+        if(!this.url)break
+        if(this.wide){this.reset();this.area('reset')}
+        this.savedFrame=[...this.frame]
+        this.picks=[];this.warning='';this.movingSheet=false
+        this.frame=[...focus]
+        el<HTMLInputElement>('#alignment',this.root).checked=false
+        this.root.closest('#panel')!.classList.add('calibrating')
+        this.svg.setAttribute('tabindex','0')
+        this.root.scrollTop=0
+        this.refresh()
+        this.svg.focus({preventScroll:true})
+        break
+      case 'survey-full':this.frame=[...this.bounds];this.refresh();break
+      case 'survey-back':this.picks?.pop();this.warning='';this.refresh();this.svg.focus({preventScroll:true});break
+      case 'survey-stop':this.finishMarking(false);break
+      case 'sheet-fit':this.alignment=undefined;this.bounds=[...sheet];this.refresh();break
       case 'remove-sheet':
-        this.nextImage++;this.revoke();this.movingSheet=false
+        this.nextImage++;this.revoke();this.alignment=undefined;this.movingSheet=false
+        el<HTMLInputElement>('#alignment',this.root).checked=false
         el<HTMLInputElement>('#alignment').checked=false
         el('#map-result').textContent='메모리에서 원도를 닫았습니다.'
         this.refresh();break
