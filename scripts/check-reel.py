@@ -35,6 +35,22 @@ assert all(len(series[key]) == report['frames'] for key in ['YAVG','YMIN','YMAX'
 ranges = [b-a for a,b in zip(series['YMIN'],series['YMAX'])]
 assert min(ranges) > 110
 assert all(20 < m < 230 for m in series['YAVG'])
+# Save camera poses without bundling hundreds of megabytes of intermediate PNGs.
+frame_dir=root/'.work'/('reel-'+str(report['width'])+'-'+str(report['fps']))
+trajectory_file=root/'docs/bench/reel-path.json'
+if (frame_dir / '00000.json').exists():
+    poses=[]
+    for i in range(report['frames']):
+        state=json.loads((frame_dir/(str(i).zfill(5)+'.json')).read_text())
+        assert state['i']==i
+        poses.append([i,state['id'],*[round(state[k],7) for k in ['x','y','z','yaw','pitch']]])
+    fields=['frame','shot','xMetres','heightMetres','zMetres','yawRadians','pitchRadians']
+    body='{"columns":'+json.dumps(fields)+',"fps":'+str(report['fps'])+',"poses":[\n'
+    trajectory_file.write_text(body+',\n'.join(json.dumps(r) for r in poses)+'\n]}\n')
+path_data=json.loads(trajectory_file.read_text())
+assert path_data['fps']==report['fps']
+poses=path_data['poses']
+assert len(poses)==report['frames']
 cuts = []
 summary = []
 expected = 0
@@ -54,6 +70,19 @@ for scene in report['shots']:
           'lumaDeltaMedian':round(statistics.median(delta),2),'lumaDeltaMax':round(max(delta),2)}
     if first['id']!='aerial':
         assert first['y']==last['y']==1.6 and .95<dist/scene['seconds']<1.5
+    samples=poses[first['i']:expected]
+    assert all(row[0]==j and row[1]==scene['id'] for j,row in enumerate(samples,first['i']))
+    speeds=[]
+    pan=[]
+    for left,right in zip(samples,samples[1:]):
+        speeds.append(math.hypot(right[2]-left[2],right[4]-left[4])*report['fps'])
+        pan.append(abs(math.degrees(right[5]-left[5]))*report['fps'])
+    if scene['id']!='aerial':
+        assert all(row[3]==1.6 for row in samples)
+        assert min(speeds)>.95 and max(speeds)<1.5
+    assert max(pan)<5.1
+    item.update(minSpeedMetresSec=round(min(speeds),3),maxSpeedMetresSec=round(max(speeds),3),
+                maxPanDegSec=round(max(pan),3))
     summary.append(item)
 assert expected == report['frames']
 largest = sorted(sorted(range(1,expected),key=series['YDIF'].__getitem__,reverse=True)[:len(cuts)])

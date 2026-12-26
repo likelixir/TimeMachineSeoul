@@ -132,3 +132,21 @@
 - [x] `node scripts/evidence-index.mjs --write` 후 검산과 양방향 자료 탐색을 확인했다. 210개 행의 상태는 확인 23, 추정 57, 연출 94, 미확인 36이다. 사진이나 시대별 자료의 확인 표시는 개별 동을 검증했다는 뜻과 구별한다. 신규 사료 수정 절차는 RECONSTRUCTION.md와 대장에 남겼다.
 - [x] `95dd704`를 임시 압축해 ZIP 439개 파일의 일치를 확인했다. 문서 변경 뒤 이전 ZIP을 대조했을 때 수정된 RECONSTRUCTION.md를 검출했다. 최종 대조에는 `scripts/check-source.py`를 사용한다.
 - `npm run test:e2e -- --config scripts/playwright-player.config.mjs`로 별도 폴더에 푼 최종 실행용 ZIP에서 전체 검사를 진행 중이다. 재생 성능은 이 검사와 보행 영상 렌더를 동시에 돌리기 전에 별도로 계측했다.
+
+## 돌아볼 로컬 커밋
+
+단계별 도판과 측정치는 [QA.md](QA.md), 독립 검토는 [별도 기록](docs/INDEPENDENT_REVIEW.md), 이후 교정 방법은 [복원 문서](RECONSTRUCTION.md)에 있다. 작업 폴더의 `git log --oneline --reverse`에서 아래 커밋을 확인할 수 있다. 전달용 ZIP에는 Git 이력과 계정 설정, 중간 작업 폴더를 포함하지 않았다.
+
+| 작업 | 커밋 | 확인할 결과 |
+|---|---|---|
+| 환경·두 동 원형 | `e7b6cff`, `60dcad5` | [01 골목](docs/iterations/01/street.png) |
+| 사료·사진과 두 번째 조명 | `bf3c85f`, `6513cf7` | [02 골목](docs/iterations/02/street.png) |
+| 7개 묶음·49개 길과 당시 물가 | `54e9b32`, `7190d83` | [도식 근거](docs/PLAN.md), [사료](SOURCES.md) |
+| 접촉 음영·거리별 상세도·전체 단지 확장 | `0a69f57`, `321b828` | [03](docs/iterations/03/street.png), [04](docs/iterations/04/street.png) |
+| 지평선·한국어 전시·터치 | `50217a8`, `9a8f9ac`, `cce8c83` | [초기 단지](docs/iterations/qa02/aerial.png) |
+| 주변 공간·원도 맞춤·시대 단서 | `a7be6a8`, `324ebd5` | [인접지](docs/iterations/qa04/area.png) |
+| 64샘플 비교·분양 공고·패널 복귀 | `74498c6`, `54cb24e` | [05 기준 렌더](docs/iterations/05/cycles.png), [웹](docs/screenshots/pilot-1920.png) |
+| 해설·정원·조감도·도식 읽기 | `d684bb2`, `93928ed`, `2b15299` | [상가 해설](docs/screenshots/guide.png), [위치 읽기](docs/screenshots/ledger.png) |
+| 거리 소품과 사진 시선·교차로 | `3a1f4d6`, `317719f` | [연탄점](docs/screenshots/objects/coal.png), [도로 경계](docs/iterations/qa12/curbs.jpg) |
+| 소형 화면·실행본·복구 | `ae0299e`, `5583554` | [작은 화면](docs/iterations/qa13/sizes-after.json), [클린 빌드](docs/bench/final-clean.txt) |
+| 일반 URL과 세 차례 성능·연결 대장 | `95dd704`, `b783cdb` | [세 번의 통계](docs/bench/summary.json), [연결 대장](docs/EVIDENCE.md) |
