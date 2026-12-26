@@ -10,7 +10,13 @@
 
 ## 빠른 시작
 
-Node.js 22.12 이상인 22 계열 또는 24 이상과 npm을 사용합니다. 검증 환경은 Node 24.22.3, npm 11.19.1, Linux x86-64입니다. 소스를 풀고 `package.json`이 있는 폴더에서 실행합니다.
+**바로 관람하기**. 실행본 `TimeMachineSeoul-web.zip`을 풀고 `dist`와 `scripts`가 있는 폴더에서 아래 명령을 실행합니다. npm 설치가 필요 없습니다. [로컬 전시 열기](http://127.0.0.1:4173/) · [Python 및 Windows 실행법](docs/LOCAL.txt)
+
+```sh
+node scripts/serve.mjs
+```
+
+**소스에서 시작하기**. Node.js 22.12 이상인 22 계열 또는 24 이상과 npm을 사용합니다. 검증 환경은 Node 24.22.3, npm 11.19.1, Linux x86-64입니다. 소스를 풀고 `package.json`이 있는 폴더에서 실행합니다.
 
 ```sh
 npm ci
@@ -31,11 +37,13 @@ npm run build
 npm run preview -- --strictPort
 ```
 
-[빌드된 전시](http://127.0.0.1:4173/)는 `dist/`를 루트로 제공합니다. 비교용 실험 페이지와 원본 크기의 렌더, 검사 스크립트는 소스 묶음에 따로 둡니다. 이미 빌드된 실행본을 받았다면 `dist/`의 상위 폴더에서 다음 한 줄로도 열 수 있습니다.
+[빌드된 전시](http://127.0.0.1:4173/)는 `dist/`를 루트로 제공합니다. 비교용 실험 페이지와 원본 크기의 렌더, 검사 스크립트는 소스 묶음에 따로 둡니다. 빌드 후에는 `node scripts/serve.mjs` 또는 아래 Python 명령을 써도 됩니다. `npm run preview`와 동시에 4173을 쓰는 경우 먼저 앞 서버를 종료합니다.
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
+
+`python3 scripts/package-local.py`로 실행 파일, 사료 안내, 라이선스와 해설을 함께 압축합니다. `.work/TimeMachineSeoul-web.zip`에 저장합니다. 소스의 `docs/visual.html`과 `scripts/slice.html`은 개발 서버에서 엽니다.
 
 ## 첫 탐험 추천 순서
 

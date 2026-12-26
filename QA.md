@@ -113,3 +113,10 @@ Blender 4.5.18 CPU에서 885부품×6면에 AO 및 확산 간접광만 14샘플�
 - **1996년 사진의 방향**. `node scripts/compare.mjs stand01`에서 높은 시점과 눈높이 비교 4쌍, 도식 두 곳과 2005년 개요를 확인했다. [대로의 두 시점](docs/iterations/qa12/avenue-direction.png)은 보행 경계 밖의 시선을 평면상 약 199m 옮겨 안내한다. 나머지 3개는 모형 내 x와 z를 유지한다. 1.6m 눈높이에서 모두 수평 방향이 같고 앞쪽 10m에 걸림이 없다.
 - **거리와 조감도의 교차부**. [같은 위치의 수정 전후](docs/iterations/qa12/curbs.jpg) 위쪽의 보도와 연석이 차로·중앙분리대를 덮었다. 교차하는 도로의 윤곽과 보도 띠를 구간별로 계산해 연석과 배수로, 차선을 잘랐다. [수정한 보행 시점](docs/iterations/qa12/alley-ground.png)과 `node scripts/compare.mjs stand02` 재검사 통과. 새 단위 검사에서 T자·사선·중복 교차, 가시 영역 이동, 36m 간선도로 진입부, 전체 도로망의 13,960개 연석과 다른 차로의 교차 여부를 살폈다. 이 물량은 검사용 전 구간 생성 수다. 실시간에는 근처 구간만 올린다.
 - `npm run validate` 50건 통과. `node scripts/export.mjs`의 시험 구간 부품은 7,713개, 모듈의 베이크 슬롯 885개를 유지한다. `node scripts/poster.mjs`로 첫 화면을 다시 뽑았다.
+
+## 단지 화면 13 · 04:26~04:35 UTC
+
+- [프로덕션 통합 검사 15건](docs/iterations/qa13/e2e-before.txt)이 5분에 모두 통과했다. 이어서 `python3 scripts/package-local.py`로 묶은 전시 단독본을 별도 폴더에 풀고 `diff -qr`로 빌드 폴더를 대조한 뒤 `node scripts/serve.mjs`로 열었다.
+- **화면 크기 검증**. 처음 [43개 조합](docs/iterations/qa13/sizes-before.json)에서 568×320 [상단과 나침반](docs/iterations/qa13/home-568x320-before.jpg), [도보 버튼](docs/iterations/qa13/shops-568x320-before.jpg), [배치도 옆 확대 버튼](docs/iterations/qa13/plan-568x320-before.jpg)의 경계가 겹쳤다. 320×568 [첫 장면](docs/iterations/qa13/home-320x568-before.jpg)에서는 글자 아래 여백이 포함된 직사각형이 검사에 잡혔다. 글 줄별로 검사 범위를 나누고, 가로 480px 이상 짧은 화면에서 상단을 한 줄로 줄였다. 작은 도보 화면의 조이스틱과 도구 영역은 별도 간격을 뒀다.
+- [재검사에서 추가로 발견한 2건](docs/iterations/qa13/sizes-small.json)은 320×480에서 [하단 메뉴와 홈 버튼](docs/iterations/qa13/home-320x480-before.jpg)이 겹치고, 480×320에서 [눈높이 비교 창의 홈 버튼](docs/iterations/qa13/photo-480x320-before.jpg)이 가려지는 경우였다. 배치도와 사진 패널을 열었을 때와 닫았을 때 버튼 위치를 분리했다.
+- **수정 후**. `node scripts/sizes.mjs widths03 small` [7종 × 4장면 = 28건](docs/iterations/qa13/sizes-after.json) 모두 통과. [가로](docs/iterations/qa13/home-568x320-after.jpg) · [도보](docs/iterations/qa13/shops-568x320-after.jpg) · [패널](docs/iterations/qa13/plan-568x320-after.jpg) · [가장 작은 세로](docs/iterations/qa13/home-320x480-after.jpg) · [작은 가로에서 사진 비교](docs/iterations/qa13/photo-480x320-after.jpg). 더 작은 기기와 모든 OS의 글자 확대 조합까지 보장하지는 않는다.

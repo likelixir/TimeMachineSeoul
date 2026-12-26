@@ -63,6 +63,7 @@ h1,h2,h3,p,figure{margin:0}
     linear-gradient(to bottom,#ede9dd46,transparent 30%),linear-gradient(to top,#13191191,transparent 24%)
 }
 .intro{position:absolute;top:clamp(30px,5.6cqh,62px);left:clamp(32px,3.65vw,78px);color:#202c26;width:max-content;pointer-events:none}
+.intro .eyebrow,.intro h1{width:max-content}
 .intro .eyebrow{color:#a23a1d;display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.025em;font-size:14px}
 .eyebrow i{display:block;background:currentColor;width:26px;height:2px}
 h1{font:700 clamp(39px,3.5vw,64px)/1.38 var(--serif);letter-spacing:-.075em;margin:7px 0 13px -2px}
@@ -294,7 +295,7 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
  .utilities [data-action=fullscreen]{display:none}
  .brand{font-size:20px}
 }
-@media(max-height:510px) and (min-width:580px){
+@media(max-height:510px) and (min-width:480px){
  :root{--head:52px;--lower:12px;--edge:14px;--dock:47px}
  .topbar{display:flex;justify-content:space-between;align-items:center;padding:0 12px}
  .topbar .brand>span{display:none}
@@ -306,6 +307,18 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
  .panel-open #panel{height:100%;width:min(49%,390px);border-radius:0}
  .panel-open .corner .zoom-set{display:none}
  .dock button{padding:0 12px;font-size:13px}
+}
+@media(max-height:510px) and (480px <= width < 600px){
+ .view.walk .joystick{bottom:12px;left:12px;width:78px;height:78px}
+ .view.walk .joystick i{width:34px;height:34px;margin:-17px}
+ .view .dock button,.view .dock button:last-child{padding-inline:10px}
+}
+@media(max-height:510px) and (480px <= width < 560px){
+ #exhibit{flex-direction:column}
+ .panel-open #panel{height:58%;width:100%}
+ .view .dock button,.view .dock button:last-child{padding-inline:8px}
+ .view .dock i{margin-inline:1px}
+ .view .dock .caret{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:after{transition:none!important;animation:none!important}}
 
@@ -339,7 +352,12 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 .touch #close-items kbd{display:none}
 @container (max-height:444px) and (max-width:485px){
  .walk .joystick{width:75px;height:75px;left:12px;bottom:calc(var(--lower) + var(--dock) + 54px)}
- .walk .corner{bottom:calc(var(--lower) + var(--dock) + 54px)}
+ .view.walk .corner{bottom:calc(var(--lower) + var(--dock) + 54px)}
+ .panel-open .view .corner{bottom:10px}
  .walk .joystick i{width:32px;height:32px;margin:-16px}
+}
+@container (max-height:444px) and (width < 480px){
+ .view:not(.walk) .corner{bottom:calc(var(--lower) + var(--dock) + 12px)}
+ .panel-open .view:not(.walk) .corner{bottom:10px}
 }
 @container (height < 350px){#close-items{gap:5px}#close-items button{height:32px;font-size:12px}}
