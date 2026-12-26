@@ -1,5 +1,7 @@
 # TimeMachineSeoul 작업 기록
 
+**마지막 상태** · [실행과 전달 검사](#실행과-전달-검사)에서 재개한다. 아래 진행 중 표시는 해당 시점의 기록이다. 설치와 조작은 [README](README.md), 연구 보완점은 [다음 조사 순서](RECONSTRUCTION.md#다음-조사-순서)를 본다.
+
 모든 시각은 UTC. 2026-12-26 01:12 착수, 최대 05:12 종료. 이 저장소의 work 브랜치에서만 작업한다. 기존 /workspace/ts3d는 도구와 이전 기기 점검 기록으로 보존한다.
 
 ## 01:14 환경 및 사료 조사
@@ -150,3 +152,16 @@
 | 거리 소품과 사진 시선·교차로 | `3a1f4d6`, `317719f` | [연탄점](docs/screenshots/objects/coal.png), [도로 경계](docs/iterations/qa12/curbs.jpg) |
 | 소형 화면·실행본·복구 | `ae0299e`, `5583554` | [작은 화면](docs/iterations/qa13/sizes-after.json), [클린 빌드](docs/bench/final-clean.txt) |
 | 일반 URL과 세 차례 성능·연결 대장 | `95dd704`, `b783cdb` | [세 번의 통계](docs/bench/summary.json), [연결 대장](docs/EVIDENCE.md) |
+
+## 실행과 전달 검사
+
+2026-12-26 05:09 UTC
+
+- [x] `b9daf92` 시점의 내보내기 444개 파일을 작업 폴더와 대조해 통과했다. 이어 최종 영상과 검사 기록을 추가했다.
+- [x] 설치 없이 실행할 수 있는 로컬 ZIP을 따로 풀어 `npm run test:e2e -- --config scripts/playwright-player.config.mjs`로 전체 15개를 다시 통과했다. [7.4분 실행 로그](docs/bench/e2e-player.txt)
+- [x] `node scripts/reel.mjs render 1280 20`으로 조감도와 다섯 보행 구간을 촬영했다. `python3 scripts/check-reel.py docs/walk.mp4`로 520개 프레임과 카메라 경로 검증을 마쳤다. [영상](docs/walk.mp4) · [검사](docs/bench/reel-validation.json)
+- 작업을 이어 갈 때는 `npm ci`, `npm run validate`, `npm run dev` 순으로 소스를 시작한다. 전시장만 보려면 실행용 ZIP을 풀고 `node scripts/serve.mjs`로 연다. `docs/bench`에서 사진첩·실행·성능·영상 검사를 확인할 수 있다.
+- 다음 연구 과제는 고해상도 원표 독립 검독, 1975년 개별 번호와 구간별 배치 교정, 입주 전 입면 자료 확보다. 다음 실기 검사는 하드웨어 GPU와 실제 휴대전화에서 이동 중 세부 표현을 비교하는 일이다. 원격 저장소나 배포 환경은 사용하지 않았다.
+
+- [x] `python3 scripts/check-delivery.py --zip /workspace/TimeMachineSeoul-web.zip --live --album /workspace/TimeMachineSeoul-gallery.html` 검사를 통과했다. 49개 응답과 원본 빌드, 사진첩 19장과 원본 PNG를 각각 바이트 단위로 대조했다. [최종 대조 기록](docs/bench/delivery.txt)
+- 마지막 커밋을 `git archive --format=zip --prefix=TimeMachineSeoul/ -o /workspace/TimeMachineSeoul-source.zip HEAD`로 묶고 `python3 scripts/check-source.py /workspace/TimeMachineSeoul-source.zip`으로 검증한다. 외부에 둔 네 파일의 무결성은 `/workspace`에서 `sha256sum --check TimeMachineSeoul-SHA256.txt`로 확인할 수 있다.

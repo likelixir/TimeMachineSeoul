@@ -1,0 +1,96 @@
+{
+  "framesDecoded": 520,
+  "codec": "h264",
+  "format": "yuv420p",
+  "fps": "20/1",
+  "audioTracks": 0,
+  "minFrameLumaRange": 216.0,
+  "plannedCuts": [
+    80,
+    180,
+    260,
+    360,
+    440
+  ],
+  "largestLumaChanges": [
+    80,
+    180,
+    260,
+    360,
+    440
+  ],
+  "shots": [
+    {
+      "id": "aerial",
+      "first": 0,
+      "frames": 80,
+      "horizontalDisplacementM": 40.232,
+      "lumaDeltaMin": 5.03,
+      "lumaDeltaMedian": 5.3,
+      "lumaDeltaMax": 5.71,
+      "minSpeedMetresSec": 10.167,
+      "maxSpeedMetresSec": 10.237,
+      "maxPanDegSec": 2.031
+    },
+    {
+      "id": "lane",
+      "first": 80,
+      "frames": 100,
+      "horizontalDisplacementM": 6.8,
+      "lumaDeltaMin": 7.41,
+      "lumaDeltaMedian": 8.38,
+      "lumaDeltaMax": 8.88,
+      "minSpeedMetresSec": 1.374,
+      "maxSpeedMetresSec": 1.374,
+      "maxPanDegSec": 1.331
+    },
+    {
+      "id": "center",
+      "first": 180,
+      "frames": 80,
+      "horizontalDisplacementM": 5.4,
+      "lumaDeltaMin": 3.28,
+      "lumaDeltaMedian": 3.55,
+      "lumaDeltaMax": 3.8,
+      "minSpeedMetresSec": 1.367,
+      "maxSpeedMetresSec": 1.367,
+      "maxPanDegSec": 3.917
+    },
+    {
+      "id": "shops",
+      "first": 260,
+      "frames": 100,
+      "horizontalDisplacementM": 6.0,
+      "lumaDeltaMin": 3.97,
+      "lumaDeltaMedian": 4.1,
+      "lumaDeltaMax": 4.4,
+      "minSpeedMetresSec": 1.212,
+      "maxSpeedMetresSec": 1.212,
+      "maxPanDegSec": 4.746
+    },
+    {
+      "id": "garden",
+      "first": 360,
+      "frames": 80,
+      "horizontalDisplacementM": 4.5,
+      "lumaDeltaMin": 8.78,
+      "lumaDeltaMedian": 9.25,
+      "lumaDeltaMax": 11.27,
+      "minSpeedMetresSec": 1.139,
+      "maxSpeedMetresSec": 1.139,
+      "maxPanDegSec": 3.467
+    },
+    {
+      "id": "dusk",
+      "first": 440,
+      "frames": 80,
+      "horizontalDisplacementM": 5.1,
+      "lumaDeltaMin": 4.97,
+      "lumaDeltaMedian": 5.46,
+      "lumaDeltaMax": 6.16,
+      "minSpeedMetresSec": 1.291,
+      "maxSpeedMetresSec": 1.291,
+      "maxPanDegSec": 3.336
+    }
+  ]
+}

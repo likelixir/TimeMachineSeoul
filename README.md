@@ -47,6 +47,8 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 ### 3D를 열기 전 살펴보기
 
+- **[26초 보행 영상](docs/walk.mp4)**은 조감도에서 출발해 주거동 사이, 상가, 판매점, 정원, 해질녘 골목을 지납니다. 전시의 3D 카메라로 한 프레임씩 렌더링했습니다. 무음이며 1280×720, 초당 20프레임입니다. 재생 속도와 개별 기기의 실제 탐험 속도는 다릅니다.
+
 - [단지와 생활 공간 19장](docs/gallery.html)은 화살표 키, 좌우 쓸기, 원본 크기 확대를 지원합니다. 1~3장은 단지 규모와 길, 4~9장은 거리와 생활, 10~14장은 가격과 사진·도식, 15~17장은 모바일 화면, 18~19장은 같은 시점의 웹 렌더와 Cycles입니다. **`TimeMachineSeoul-gallery.html`**은 이를 한 파일로 묶었습니다. HTML을 내려받아 브라우저에서 엽니다.
 - 고해상도 화면은 [조감도](docs/screenshots/stills/aerial.png), [거리](docs/screenshots/stills/lane.png), [상가](docs/screenshots/stills/center.png), [판매점](docs/screenshots/stills/shops.png), [벤치](docs/screenshots/stills/garden.png), [해질녘](docs/screenshots/stills/dusk.png) 순으로 볼 수 있습니다. 모두 전시 엔진으로 그린 모형입니다.
 

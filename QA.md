@@ -185,3 +185,10 @@ CPU 할당 4개, 메모리 한도 16GiB, Intel Xeon Platinum 8573C, Linux x64, C
 - `node scripts/gallery-check.mjs`로 [원본과 단독 HTML 4개 환경](docs/bench/gallery.json)의 장 번호와 원본 가로·세로 크기, 제목, 탭, 출처 링크, 키보드·드래그·터치, 원본 크기와 Esc 닫기를 검사했다. [데스크톱](docs/screenshots/album.png)과 [모바일](docs/screenshots/mobile-album.png)에서 단독 HTML은 파일 자체 1회 외 요청이 없었다. 브라우저의 로컬 HTTP 환경에서 확인했다. 모든 운영체제의 파일 미리보기 앱에서 스크립트를 실행할 수 있다는 보장은 없다.
 - `python3 scripts/check-delivery.py --zip .work/TimeMachineSeoul-web.zip --live --album .work/TimeMachineSeoul-gallery.html`로 문서 상대 경로, 캡처 PNG의 무결성과 해독, 정지 화면·공개 사진·로그·압축 내용, 단독 서버에서 모든 파일의 실제 응답을 대조한다. 먼저 두 패키지 스크립트와 `node scripts/serve.mjs`를 실행한다. 단독 서버를 시작하지 않은 경우 `--live`를 생략한다.
 - 최종 실행용 ZIP은 54개 파일, 5,755,416바이트다. **설치할 npm 패키지는 없다.** 소스와 비교용 렌더, 최종 실행용 압축 파일을 구분했다. [완성한 전시의 실제 조감도](docs/screenshots/aerial.png), [1인칭](docs/screenshots/walk.png), [상가](docs/screenshots/mall.png), [미곡과 연탄 판매점](docs/screenshots/shops.png), [지도](docs/screenshots/plan.png), [사진](docs/screenshots/compare.png), [터치](docs/screenshots/mobile-walk.png), [복원 근거와 신뢰도](docs/screenshots/record.png).
+
+## 전달한 실행본과 보행 영상
+
+- 최종 ZIP에서 별도 폴더로 푼 실행본을 `node scripts/serve.mjs`로 열고 소스에서 `npm run test:e2e -- --config scripts/playwright-player.config.mjs`를 실행했다. **15개 모두 통과, 7.4분**. 새로 빌드하는 단계 없이 압축을 푼 바로 그 파일을 검사했다. [실행본 검사 로그](docs/bench/e2e-player.txt)에서 11번의 오류 메시지는 WebGL 2를 의도적으로 끈 환경이다. 도식과 사진을 볼 수 있음을 확인했다. 영상 렌더와 동시에 검사를 진행했으므로 이 실행 시간을 인터랙션 성능 값에 섞지 않았다.
+- [26초 영상](docs/walk.mp4)은 1280×720 H.264, 20fps, 무음이다. [화면 여섯 장](docs/bench/reel-shots.jpg)에서 구도와 한국어 자막을 육안 확인했다. [렌더 기록](docs/bench/reel.json)에 크기와 SHA-256, 각 구간의 시작과 끝을 남겼다. [카메라 위치와 각도](docs/bench/reel-path.json)를 보존해 이동과 회전을 다시 계산할 수 있다.
+- `python3 scripts/check-reel.py docs/walk.mp4`로 520프레임을 해독했다. 각 장면 안에서 연속 프레임 간 휘도 변화가 0인 구간은 없었다. 휘도 변화가 가장 큰 다섯 프레임은 계획한 전환 지점 80·180·260·360·440과 일치했다. 조감도를 제외한 전 프레임의 높이는 1.6m, 보행 속도는 1.139~1.374m/s, 수평 시선의 최대 회전 속도는 초당 4.746도였다. [독립 해독과 경로 검사 결과](docs/bench/reel-validation.json)
+- [소스 검사 도구](scripts/check-source.py)는 ZIP 내부 경로와 각 파일 바이트를 검사하고 Git 작업 폴더에서 실행 시 추적 목록과 커밋도 대조한다. `python3 scripts/check-source.py /workspace/TimeMachineSeoul-source.zip`으로 반복할 수 있다.

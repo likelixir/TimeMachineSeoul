@@ -1,0 +1,7 @@
+Checked 367 relative paths across 8 research and operating documents
+PNG signatures, chunk lengths and CRC verified 99 {(1440, 900): 52, (390, 844): 28, (1440, 1000): 1, (1920, 1080): 8, (640, 360): 5, (390, 1165): 1, (780, 1688): 3, (1688, 780): 1}
+Decoded all captured PNGs, minimum per-channel standard deviation 23.6
+E2E, clean build, size sweep, evidence gallery, and motion logs verified
+ZIP 54 files 5755416 bytes 416c86eb58ab608079ac4168d1c2dbbc7d989660b04ab7653164fcd28f94606e
+Local GET and body equality for 49 production files
+Standalone album contains 19 byte-identical PNGs and is 44174707 bytes

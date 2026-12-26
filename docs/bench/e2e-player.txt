@@ -1,0 +1,18 @@
+Running 15 tests using 1 worker
+  ✓   1 tests/museum.e2e.mjs:70:1 › 조감도 · 드래그, 휠, 핀과 캔버스 광선 선택, 복원 근거 (18.4s)
+  ✓   2 tests/museum.e2e.mjs:107:1 › 배치도 · 71개 주거동과 9개 시설, 양방향 선택, 인접지와 원도 대조 (24.1s)
+  ✓   3 tests/museum.e2e.mjs:235:1 › 도보 · WASD, 시점 회전과 벽 충돌, 정지 후 해상도 복귀 (30.5s)
+  ✓   4 tests/museum.e2e.mjs:276:1 › 6개 출발 지점, 자동 걷기 시작과 중지, 생활시설 선택, 조명, 렌더 단계 (59.7s)
+  ✓   5 tests/museum.e2e.mjs:319:1 › 탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시 걷기 (40.0s)
+  ✓   6 tests/museum.e2e.mjs:354:1 › 사진 속 단서 · 초점과 사진 위치, 연출물은 비교 중에만 표시 (49.0s)
+  ✓   7 tests/museum.e2e.mjs:401:1 › 잠실지구 모집 공고 · 층별 가격을 비교하고 모형에서 높이 확인 (22.1s)
+  ✓   8 tests/museum.e2e.mjs:436:1 › 시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 자료 검색 (36.1s)
+  ✓   9 tests/museum.e2e.mjs:511:3 › 모바일 › 소품을 한 번 탭하면 뒤늦은 클릭이 대화상자의 물가 버튼까지 누르지 않는다 (10.3s)
+  ✓  10 tests/museum.e2e.mjs:530:3 › 모바일 › 터치 회전, 핀치 줌, 조이스틱, 작은 화면의 시점 비교 (28.1s)
+[Expected in test 11 with WebGL disabled] THREE.WebGLRenderer: Error creating WebGL context.
+  ✓  11 tests/museum.e2e.mjs:595:1 › WebGL 2가 없을 때도 도면과 사진 기록 이용 (1.9s)
+  ✓  12 tests/museum.e2e.mjs:613:1 › 장소 기록에서 공고·사진·인접지를 다녀와도 동 선택과 카메라를 복원 (24.7s)
+  ✓  13 tests/museum.e2e.mjs:635:1 › 사진과 공고의 수평 회전에서 첫 5px에 카메라가 뜨지 않음 (1.0m)
+  ✓  14 tests/museum.e2e.mjs:661:1 › 3D 로딩 동안에도 처음 보는 장면과 전시 해설을 이용 (10.7s)
+  ✓  15 tests/museum.e2e.mjs:686:1 › 거리 소품 · 실제 더미를 눌러 도식과 근거, 당시 생활 물가로 이동 (24.6s)
+  15 passed (7.4m)
