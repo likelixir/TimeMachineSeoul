@@ -94,7 +94,7 @@ export function shell(){
 }
 
 export function keys(walk:boolean,mobile:boolean){
-  if(mobile)return walk?'왼쪽으로 이동 · 오른쪽 드래그로 시선 돌리기':'드래그로 회전 · 두 손가락으로 확대'
+  if(mobile)return walk?'왼쪽 조이스틱으로 이동 · 드래그로 시선 돌리기':'드래그로 회전 · 두 손가락으로 확대'
   return walk?`<span class="keycaps">${['W','A','S','D'].map(key=>`<kbd>${key}</kbd>`).join('')}</span> 이동<i></i>드래그로 시선 돌리기<i></i>건물 선택`:
     `${icon('mouse',16)}드래그 회전<i></i>휠 확대·축소<i></i>건물 선택`
 }

@@ -60,7 +60,8 @@ export function storeParts(b:Building,detail:boolean) {
   const f=b.geometry,w=f.width,d=f.depth,front=d/2,parts:Part[]=[]
   const add=builder(parts,f),mall=b.kind==='mall',rice=b.kind==='rice'
   const h=mall?7.22:3.65
-  add('cement','#a29a85',0,.143,0,w,.28,d)
+  add('cement','#a29a85',0,.143,0,w+.046,.28,d+.026)
+  add('cement','#c9bda1',0,.013,front+2.68,w+.08,.055,3.72)
   add('plaster',mall?'#ebddc2':'#f0dfb9',0,h/2,-.35,w,h,d-.72)
   add('cement','#f6eacc',0,h+.083,0,w+.26,.25,d+.59)
   add('cement','#ccc5b5',0,h+.23,0,w-.51,.079,d-.41)
@@ -114,13 +115,15 @@ export function storeParts(b:Building,detail:boolean) {
 function addStock(group:T.Group,b:Building) {
   const f=b.geometry, rice=b.kind==='rice',rng=random(seedOf(b.id))
   const unit=rice?new T.SphereGeometry(.5,15,9):new T.CylinderGeometry(.074,.075,.142,20)
-  const m=new T.MeshLambertMaterial({color:rice?stock:'#292726'})
+  const m=new T.MeshLambertMaterial({color:rice?stock:'#4b4947'})
   const goods=new T.InstancedMesh(unit,m,144)
   const ties=new T.InstancedMesh(new T.TorusGeometry(.266,.012,5,28),new T.MeshLambertMaterial({color:0x87673e}),30)
   const holes=new T.InstancedMesh(new T.CircleGeometry(.008,8).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x0e0c09}),456)
   let q=0,tw=0,hole=0
   // Reference dimensions for common household briquettes, not a stock inventory.
   for(let layer=0;layer<(rice?3:6);layer++)for(let j=0;j<(rice?2:8);j++)for(let k=0;k<(rice?1:3);k++){
+    const top=!rice?(j<3?5:k===2?2:4):2
+    if(layer>top)continue
     const flat=rice?.335:.142
     const y=.508+(layer+.5)*flat
     const u=rice?-2.165+j*.85:-2.283+j*.155
@@ -135,7 +138,7 @@ function addStock(group:T.Group,b:Building) {
         const [px,pz]=world(f,u+side*.194,f.depth*.5+.439)
         ties.setMatrixAt(tw++,new T.Matrix4().makeRotationY(a+Math.PI/2).scale(new T.Vector3(1.1,.72,1)).setPosition(px,y,pz))
       }
-    }else if(layer===5){
+    }else if(layer===top){
       for(const n of [1,6,12]){
         for(let i=0;i<n;i++){
           const r=n===1?0:n===6?.03:.055
@@ -156,9 +159,17 @@ function addStock(group:T.Group,b:Building) {
 export function shops(buildings:Building[],surfaces:Surfaces){
   const group=new T.Group(),near=new Map<Building,T.Group>()
   const signs=new Map<string,T.Texture>()
+  const lowParts=(b:Building)=>storeParts(b,false).map(part=>{
+    // One program and instancing batch for all nine stores outside the pedestrian view.
+    part[0]='matte'
+    return part
+  })
+  const overview=batches(buildings.flatMap(lowParts),surfaces,true)
+  group.add(overview)
+  const entrances:{b:Building;sign:T.Mesh}[]=[]
   for(const b of buildings){
     const f=b.geometry, mall=b.kind==='mall',rice=b.kind==='rice'
-    const lo=batches(storeParts(b,false),surfaces,true)
+    const lo=batches(lowParts(b),surfaces,true)
     const hi=new T.Group()
     hi.visible=false
     group.add(lo,hi)
@@ -171,11 +182,17 @@ export function shops(buildings:Building[],surfaces:Surfaces){
     sign.position.set(x,mall?6.732:3.27,z)
     sign.rotation.y=-f.angle*deg;sign.receiveShadow=true
     group.add(sign)
+    entrances.push({b,sign})
   }
   function update(cam:T.Camera,moving:boolean){
-    for(const [b,hi] of near){
-      const d=cam.position.distanceTo(new T.Vector3(b.geometry.x,3,b.geometry.z))
-      const show=d<(b.kind==='mall'?61:40)&&!moving
+    const {x,y,z}=cam.position
+    const layered=!moving&&y<46
+    overview.visible=!layered
+    for(const {b,sign} of entrances){
+      const hi=near.get(b)!
+      const d=Math.hypot(b.geometry.x-x,3-y,b.geometry.z-z)
+      sign.visible=d<(moving?54:117)
+      const show=layered&&d<(b.kind==='mall'?61:40)
       if(show&&hi.userData.quality!==surfaces.quality){
         if(hi.userData.structure)releaseInstances(hi.userData.structure)
         else if(b.kind==='rice'||b.kind==='coal')addStock(hi,b)
@@ -183,7 +200,7 @@ export function shops(buildings:Building[],surfaces:Surfaces){
         hi.userData.structure=batches(storeParts(b,true),surfaces,surfaces.quality==='low')
         hi.add(hi.userData.structure)
       }
-      hi.visible=show;hi.userData.proxy.visible=!show
+      hi.visible=show;hi.userData.proxy.visible=layered&&!show
     }
   }
   return {group,update}

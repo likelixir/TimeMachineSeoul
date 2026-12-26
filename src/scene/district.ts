@@ -51,7 +51,7 @@ export class District {
   nearId=''
   roadCenter=''
   prevShadows=false
-  fixtures:{x:number;z:number;r:number;mesh:T.Group}[]=[]
+  fixtures:{x:number;z:number;r:number;mesh:T.Group;simple:T.Group}[]=[]
   contact=softContact(blocks)
   ray=new T.Raycaster()
   proxy:T.Mesh[]=[]
@@ -78,8 +78,16 @@ export class District {
     scene.add(this.field.mesh,this.housing.group,this.stores.group,this.veg.group,this.backdrop,this.contact)
     for(const o of this.landscape.objects){
       const mesh=batches(o.parts,surfaces,true)
-      scene.add(mesh)
-      this.fixtures.push({...o,mesh})
+      const simple=batches(o.parts.flatMap((p):Part[]=>{
+        // Retain the silhouettes and the collision boundaries. Wire and spindle detail
+        // are well under a pixel at reduced resolution.
+        if(p[0]==='trim'||p[5]<.025||p[7]<.025)return []
+        if(p[9]==='tube'&&p[6]<2.5)return []
+        const simple:Part=[...p];simple[0]='matte';simple[9]='box'
+        return [simple]
+      }),surfaces,true)
+      scene.add(mesh,simple)
+      this.fixtures.push({...o,mesh,simple})
     }
     this.highlight.visible=false
     scene.add(this.highlight)
@@ -162,10 +170,17 @@ export class District {
     renderer.shadowMap.enabled=shadows
     this.prevShadows=shadows
     for(const o of [this.ground,this.roadGroup,this.details])if(o)o.visible=detailed
-    this.field.mesh.visible=!detailed
+    // Continue the road network beyond the detailed walkable patch.
+    this.field.inner.value=detailed?64:0
+    this.field.mesh.position.y=detailed?.115:.001
     this.contact.visible=!motion
     this.highlight.visible=!!this.selected&&y>9
-    for(const it of this.fixtures)it.mesh.visible=y<70&&Math.hypot(it.x-x,it.z-z)<it.r+(motion?58:113)
+    for(const it of this.fixtures){
+      const show=y<65&&Math.hypot(it.x-x,it.z-z)<it.r+(motion?47:113)
+      const far=motion||y>36
+      it.mesh.visible=show&&!far
+      it.simple.visible=show&&far&&y<52
+    }
     this.housing.update(camera,hidden,motion,light.dusk)
     this.veg.update(camera,motion,light.dusk,q)
     this.stores.update(camera,motion)

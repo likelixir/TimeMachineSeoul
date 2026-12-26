@@ -1,4 +1,4 @@
-import {bySource,interpretations,label,plan,routes,sources,typeName} from '../records'
+import {viewpoints,bySource,interpretations,label,plan,routes,sources,typeName} from '../records'
 import type {Evidence,Building,RecordMeta,Source} from '../types'
 import photos from '../../data/photos.json'
 import eras from '../../data/eras.json'
@@ -58,17 +58,17 @@ export function basisContent(){
     <h3>모형의 세부 표현</h3>
     ${interpretations.map((r,i)=>`<details class="detail"><summary>${terms[i]}${badge(r.evidence_status)}${icon('down',16)}</summary><p>${escape(r.notes)}</p>${proof(r)}${r.source_ids.length?reading(r.source_ids):''}</details>`).join('')}
     ${statusInfo}
-    ${reading(['plan75','seoul','seoul76','press99','case06'])}
+    ${reading(['plan75','seoul','seoul76','press99','case06','heating','press00'])}
   </article>`
 }
 export function profileContent(b:Building){
   const home=b.kind==='residential',mall=b.kind==='mall'
   const group=plan.clusters.find(g=>g.group===b.group)
   const role=home?`${label(b)} · ${group?.count}개 모형`:mall?'중앙부 · 상업시설':'분산 점포 · 생활시설'
-  const desc=home?`5층짜리 주거동입니다. 1996년 사진을 참고해 난간이 돌출된 창과 반대쪽 계단 출입구를 구분했습니다.`:mall?'아파트와 떨어진 상가를 단지 안쪽에 두었습니다. 오늘날 길가에 길게 늘어선 상가와 다른 배치입니다.':
-  '서울기록원에는 쌀·연탄 판매점 개점허가 협조 요청이 남아 있습니다. 판매점은 업종마다 네 곳씩 계획된 것으로 읽히며 실제 개점 여부는 확인되지 않았습니다.'
+  const desc=home?`철근콘크리트 기둥과 보로 뼈대를 이룬 5층 주거동입니다. 1996년 사진을 참고해 난간이 돌출된 창과 반대쪽 계단 출입구를 구분했습니다.`:mall?'아파트와 떨어진 상가를 단지 안쪽에 두었습니다. 1970년대 후반 일부 단지에서는 상가가 길가로 옮겨갑니다.':
+  '서울기록원에는 쌀·연탄 판매점 개점허가 협조 요청이 남아 있습니다. 제공된 배치도 판독값은 업종마다 네 곳입니다. 실제 개점 여부는 확인되지 않았습니다.'
   const assumption=b.type===17?'긴 주거동 네 곳에 17평형을 배정한 것은 비교용 연출입니다.':home?'15평형은 주거열을 기준으로 추정했습니다.':'건물 높이와 가림막, 간판 색은 체험용입니다.'
-  const extra=home?['photo96alley','photo96end','press99']:mall?['seoul']:['seoul',b.kind==='rice'?'daily03':'energy02']
+  const extra=home?['photo96alley','photo96end','press99','heating']:mall?['seoul']:['seoul',b.kind==='rice'?'daily03':'energy02']
   const other=plan.facilities.find(p=>p.id!==b.id&&p.group===b.group)
   return `<article class="story profile">
     <div class="kicker">1975년 계획 · ${role}</div>
@@ -98,12 +98,13 @@ export function lifeContent(){
   <div class="price"><span>쌀 8kg <small>정미 중품 · 10L</small></span><strong>2,025.7원</strong></div>
   <p>서울연구원의 2003년판 자료에 실린 1975년 수치입니다. 1975년 문화영화 《쌀》에는 잡곡밥을 권하며 쌀을 아끼자는 당시 정책도 담겼습니다.</p>
   <div class="price"><span>연탄 한 장 <small>3.6kg · 가정도</small></span><strong>35원</strong></div>
+  <p>서울연구원의 건축 현황표에는 잠실 3단지의 난방 연료가 연탄으로 나옵니다. 세대 안에서 보일러가 어디에 있었는지는 확인되지 않았습니다.</p>
   <p>1975년 4월 2일 서울 기준으로 공장에서 28.2원, 판매소에서 31.2원, 가정에 도착한 가격은 35원이었습니다.</p>
   <p class="callout">두 가격은 서울의 통계입니다. 이 점포들의 실제 거래 내역과 당시 아파트 분양가는 확인되지 않았습니다.</p>
   <button data-route="shops" class="primary wide">${icon('walk',18)}가게 앞까지 가기</button>
   <h3>가게에서 시장까지</h3>
   <p>2004년의 새마을시장 보도는 재건축으로 주민들이 이주한 뒤의 상인과 3단지 입구를 기록했습니다. 1975년의 시장 경계와 상점 위치는 판단을 보류했습니다.</p>
-  ${reading(['daily03','energy02','seoul','rice75','coal74','market04','coalSpec','coalHoles','sackSpec'])}
+  ${reading(['daily03','energy02','heating','seoul','rice75','coal74','market04','coalSpec','coalHoles','sackSpec'])}
   </article>`
 }
 const byLicense='https://creativecommons.org/licenses/by/4.0/deed.ko'
@@ -148,8 +149,8 @@ export function timeContent(era:number,index:number) {
     ${rowButton('life','basket','당시 서울의 생활 물가')}${rowButton('basis','book','복원 근거와 한계')}`:
     era===3?currentSummary():`${photoFigure(index)}
     <p>${p.notes}</p>
-    <button class="primary wide" data-viewpoint="${p.target}">${icon(p.target==='aerial'?'layers':'walk',18)}${p.target==='aerial'?'1975년 조감도와 비교':'비슷한 시점에서 비교'}</button>
-    <p class="fineprint">이동 지점은 구도 비교를 위한 연출입니다. 촬영 좌표와 렌즈는 미확인입니다.</p>`
+    <button class="primary wide" data-viewpoint="${p.target}">${icon('camera',18)}${era===2?'1975년 조감도와 비교':'사진 구도로 비교'}</button>
+    <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
   return `<div class="era-tabs">${tabs}</div>
     <article class="story time-story">
       <div class="row"><h2>${heading}</h2>${controls}</div>
@@ -184,7 +185,7 @@ export function archiveResults(query='',filter=0){
     const category=s.id.startsWith('photo')?2:lifeSourceIds.includes(s.id)?3:1
     return (!filter||filter===category)&&(!match||clean([s.year,s.publisher,s.summary,s.title].join(' ')).includes(match))
   })
-  return `<p class="result-count" role="status">자료 ${records.length}건</p>${records.length?records.map(sourceRow).join(''):'<p class="empty">이 검색어와 일치하는 기록이 없습니다.</p>'}`
+  return `<p class="result-count" role="status">링크 ${records.length}건 · 자료 계열 ${new Set(records.map(r=>r.group)).size}개</p>${records.length?records.map(sourceRow).join(''):'<p class="empty">이 검색어와 일치하는 기록이 없습니다.</p>'}`
 }
 export function routeList(current?:string){
   return routes.map((r,i)=>`<button class="route-row" data-route="${r.id}" aria-pressed="${current===r.id}">

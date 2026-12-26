@@ -22,13 +22,15 @@ export function mapFigure(format:'mini'|'figure'|'large'='large'){
     const x=pts.reduce((n,p)=>n+p[0],0)/pts.length
     const y=pts.reduce((n,p)=>n+p[1],0)/pts.length
     return `<g class="region ${a.kind}" ${full?`data-area="${a.id}"`:''}><polygon points="${area(pts)}"/>
-      <text x="${x}" y="${y}" text-anchor="middle">${a.kind==='school'?'학교?':a.name}</text></g>`
+      <text x="${x}" y="${y}" text-anchor="middle">${a.kind==='school'?'학교 후보':a.name}</text></g>`
   }).join('')
   const road=(extra:number)=>
     plan.roads.map(r=>`<polyline class="${r.role}" points="${area(r.geometry.points)}" stroke-width="${r.geometry.width+extra}"/>`).join('')
   const anchors=t.anchors.map((a,i)=>`<g transform="translate(${a.world})"><circle r="13"/><text y="6">${i+1}</text><title>${a.name}</title></g>`).join('')
   const stops=full?plan.facilities.filter(b=>b.kind!=='coal').map(b=>`<g class="shop-dot" data-bid="${b.id}" transform="translate(${b.geometry.x+(b.kind==='rice'?3:0)},${b.geometry.z})">
-    <circle r="${b.kind==='mall'?14:10}"/><circle r="4"/>
+    ${b.kind==='mall'?'<circle r="14"/><circle r="4"/>':
+      `<path transform="rotate(${b.geometry.angle})" d="M0 -13a13 13 0 1 0 0 26Z" data-bid="${b.id}"/>
+       <path transform="rotate(${b.geometry.angle})" d="M0 -13a13 13 0 1 1 0 26Z" class="fuel-half" data-bid="${b.id.replace('rice','coal')}"/>`}
     <title>${b.kind==='mall'?'종합상가':'쌀점과 연탄점'} · 자리 추정</title></g>`).join(''):''
   return `<svg class="paper ${format}" viewBox="${view.join(' ')}" role="img" aria-label="1975년 계획에 근거해 그린 3단지 추정 배치도" preserveAspectRatio="xMidYMid ${mini?'slice':'meet'}">
     <defs>
@@ -64,9 +66,17 @@ export function updateMap(view:Element,frame:FrameInfo,point:XY){
   const route=frame.route&&routes.find(r=>r.id===frame.route)
   const line=view.querySelector('.walk-line')!
   line.setAttribute('points',route?area(route.geometry.path):'')
+  const label=view.querySelector('.view-label')
+  if(label)label.textContent=frame.mode==='walk'?'내 위치':'조감도 중심'
   const next=frame.selected&&view.querySelector(`[data-shape="${frame.selected}"]`)
   for(const b of view.querySelectorAll('.chosen'))if(b!==next)b.classList.remove('chosen')
   if(next)next.classList.add('chosen')
+  const group=frame.selected&&plan.buildings.find(b=>b.id===frame.selected)?.group
+  if(view.getAttribute('data-highlighted')!==(group||'')){
+    view.setAttribute('data-highlighted',group||'')
+    for(const node of view.querySelectorAll('.focus-group'))node.classList.remove('focus-group')
+    if(group)for(const b of plan.buildings)if(b.group===group)view.querySelector('[data-shape="'+b.id+'"]')?.classList.add('focus-group')
+  }
 }
 
 export function mapMarkup(){
@@ -77,9 +87,13 @@ export function mapMarkup(){
       ${mapFigure()}
       <div class="map-tools">${iconButton('map-plus','plus','도식 확대',17)}${iconButton('map-minus','minus','도식 축소',17)}${iconButton('map-fit','locate','3단지 맞춤',18)}</div>
       <button data-action="neighbors" class="neighbor-btn">1~4단지 보기</button>
-      <span class="map-scale" aria-label="모형 거리 100미터">약 100 m</span>
+      <span class="map-scale">약 100 m</span>
     </div>
-    <div class="swatches"><span>15평형</span><span>17평형</span><span>생활시설</span><span>${icon('direction',15)}시점</span></div>
+    <div class="swatches"><span>15평형</span><span>17평형</span><span>생활시설</span><span>${icon('direction',15)}<b class="view-label">조감도 중심</b></span></div>
+    <label class="find-place"><span>장소 찾기</span><select id="place-list" aria-label="주거열 또는 생활시설 선택"><option value="">주거열 · 생활시설</option>
+      <optgroup label="주거동 묶음">${plan.clusters.map(c=>`<option value="${plan.buildings.find(b=>b.group===c.group)!.id}">${c.group} · ${c.name}</option>`).join('')}</optgroup>
+      <optgroup label="생활시설">${plan.facilities.map(f=>`<option value="${f.id}">${label(f)}${f.group==='M'?'':' · 후보 '+f.group?.slice(1)}</option>`).join('')}</optgroup>
+    </select></label>
     <div id="map-selected"></div>
     <details class="inset" id="original" open><summary>원본 배치도 대조${icon('down',17)}</summary>
       <p>서울기록원 원도를 새 창에서 열거나 이용 권한이 있는 전체 도판을 겹쳐 볼 수 있습니다. 파일은 이 기기에서만 열립니다.</p>
@@ -149,6 +163,8 @@ export class PlanViewer {
     this.image=undefined
     this.observer=new ResizeObserver(()=>this.refresh())
     this.observer.observe(svg)
+    const choice=el<HTMLSelectElement>('#place-list',root)
+    choice.onchange=()=>{if(choice.value)this.choose(choice.value)}
     const field=el<HTMLInputElement>('#map-file')
     field.onchange=()=>{
       if(field.files?.length)this.load(field.files[0])
@@ -213,6 +229,8 @@ export class PlanViewer {
   }
   private refresh(){
     if(!this.svg?.isConnected)return
+    this.frame[0]=bounded(this.frame[0],-2070-this.frame[2]*.75,1260-this.frame[2]*.25)
+    this.frame[1]=bounded(this.frame[1],-1550-this.frame[3]*.75,750-this.frame[3]*.25)
     if(this.url&&!this.image){
       const image=this.image=document.createElementNS('http://www.w3.org/2000/svg','image')
       image.setAttribute('preserveAspectRatio','none')

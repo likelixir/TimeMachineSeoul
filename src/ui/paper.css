@@ -79,3 +79,12 @@
  .map-box{height:clamp(229px,32dvh,315px)}
  .map-tools .icon-btn{width:30px;height:30px}
 }
+.paper.figure .viewer-mark{display:none}
+.paper .focus-group:not(.chosen){stroke:#bf633f;stroke-width:2.4;fill:#bc8667}
+.paper .shop-dot path{fill:#af4825;stroke:#fffaf2;stroke-width:1.75}
+.paper .shop-dot .fuel-half{fill:#443e35}
+.paper .shop-dot path:hover{stroke-width:3}
+.swatches .view-label{font-weight:400}
+.find-place{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700}
+.find-place select{font-size:13px;padding:6px 8px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:7px;max-width:75%;cursor:pointer}
+@media(max-width:388px){.swatches{gap:8px;font-size:11px}}

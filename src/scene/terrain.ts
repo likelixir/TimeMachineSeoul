@@ -40,6 +40,7 @@ export class GroundAtlas {
   canvas=document.createElement('canvas')
   base=document.createElement('canvas')
   texture:T.CanvasTexture
+  inner={value:0}
   mesh:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>
   blocks:Building[]
   size:number
@@ -52,6 +53,17 @@ export class GroundAtlas {
     this.texture.colorSpace=T.SRGBColorSpace
     this.texture.anisotropy=4
     this.mesh=new T.Mesh(new T.PlaneGeometry(span,span).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:this.texture,toneMapped:false}))
+    this.mesh.material.onBeforeCompile=shader=>{
+      shader.uniforms.inner=this.inner
+      shader.vertexShader='varying vec2 offsetXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\noffsetXZ=(modelMatrix*vec4(position,1.)).xz-cameraPosition.xz;')
+      shader.fragmentShader='varying vec2 offsetXZ; uniform float inner;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        if(inner>1.) {
+          float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));
+          if(length(offsetXZ)<inner+grain*23.) discard;
+        }
+        #include <map_fragment>`)
+    }
     this.mesh.name='조감도 지면'
     this.mesh.position.set(offset[0],.001,offset[1])
     const ctx=this.base.getContext('2d')!

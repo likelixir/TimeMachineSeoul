@@ -170,7 +170,7 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 #offline{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:20px;border-radius:18px;background:var(--ivory);z-index:3;max-width:min(90%,380px);width:100%;box-shadow:var(--shade)}
 #offline b{display:block;margin-bottom:9px}
 #offline .row{margin-top:16px}
-.panel-open .miniature,.panel-open .daylight,.panel-open .dock-area,.panel-open .joystick{display:none}
+.panel-open .miniature,.panel-open .daylight,.panel-open .dock-area,.panel-open .view.touch.walk .joystick{display:none}
 .panel-open .compact-location{display:inline-flex}
 .panel-open .corner{right:18px;bottom:22px}
 @media(max-width:1050px){

@@ -55,7 +55,7 @@ for(const mobile of [false,true]){
     await action('home')
     await action('map');await shot('plan')
     await action('time');await click('[data-era="1"]');await shot('photo')
-    await click('[data-viewpoint="lane"]');await shot('compare')
+    await click('[data-viewpoint="look-alley"]');await shot('compare')
     if(!mobile){
       await click('[data-era="3"]');await shot('today')
       await action('archive');await shot('archive')

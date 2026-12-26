@@ -1,0 +1,32 @@
+[
+  {
+    "id":"look-alley","era":"1975 / 1996","source_ids":["photo96alley","plan75"],
+    "geometry":{"eye":[-270,12.4,-216.8],"look":[-195,8.7,-215.8],"fov":42},
+    "evidence_status":"illustrative","confidence":0.26,
+    "notes":"301동과 304동 후보 사이를 향한 높은 시선입니다. 도식에서는 두 동이 평행해 실제 사진보다 간격이 넓게 보입니다."
+  },
+  {
+    "id":"look-avenue","era":"1975 / 1996","source_ids":["photo96","plan75"],
+    "geometry":{"eye":[-389,33,-286],"look":[-54,9,-269],"fov":28},
+    "evidence_status":"illustrative","confidence":0.32,
+    "notes":"넓은 도로를 따라 오른쪽에 301동 후보를 둔 방향입니다. 맞은편 단지 건물은 복원 범위에서 제외했습니다."
+  },
+  {
+    "id":"look-end","era":"1975 / 1996","source_ids":["photo96end","plan75"],
+    "geometry":{"eye":[-54,22,-208],"look":[-111,15,-161],"fov":22},
+    "evidence_status":"illustrative","confidence":0.18,
+    "notes":"15평형 추정 주거열의 측벽을 비스듬히 봅니다. 사진 속 349동을 특정한 자리는 아닙니다."
+  },
+  {
+    "id":"look-roof","era":"1975 / 1996","source_ids":["photo96yard","plan75"],
+    "geometry":{"eye":[-129,20,44],"look":[-98,13,-74],"fov":17},
+    "evidence_status":"illustrative","confidence":0.18,
+    "notes":"일렬로 이어지는 옥상 돌출부를 살필 수 있도록 높은 곳에서 내려다봅니다."
+  },
+  {
+    "id":"look-site","era":"1975 / 2005","source_ids":["photo05","plan75"],
+    "geometry":{"eye":[77,245,479],"look":[-51,5,-46],"fov":45},
+    "evidence_status":"illustrative","confidence":0.11,
+    "notes":"재건축 이전 건물의 규모를 보기 위한 조감도입니다. 광역 사진과 모델의 시야 범위가 다릅니다."
+  }
+]

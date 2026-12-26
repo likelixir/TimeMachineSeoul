@@ -1,13 +1,13 @@
 import './ui/style.css'
 import type {Museum,FrameInfo} from './scene/controller'
 import type {Quality,Building,XY} from './types'
-import {routes,byId,plan,label,type Route} from './records'
+import {routes,viewpoints,byId,plan,label,type Route} from './records'
 import {lengthOf} from './scene/movement'
 import {el,icon,escape,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
 import {mapMarkup,mapSelection,PlanViewer,updateMap} from './ui/plan'
-import {titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
+import {titles,photos,badge,helpContent,profileContent,photoFigure,basisContent,lifeContent,
   timeContent,archiveContent,archiveResults,routeList,type Panel} from './ui/exhibits'
 
 const root=el('#museum')
@@ -52,7 +52,7 @@ const planViewer=new PlanViewer(id=>{
   updateSelection()
 },id=>{
   const a=plan.areas.find(a=>a.id===id)
-  if(a)el('#map-selected').innerHTML=`<p class="map-help"><b>${escape(a.name)} · 추정</b> ${escape(a.notes)}</p>`
+  if(a)el('#map-selected').innerHTML=`<p class="map-help"><b>${escape(a.name)} ${badge(a.evidence_status)}</b> ${escape(a.notes)}</p>`
 })
 
 function prompt(){
@@ -67,7 +67,7 @@ function redraw(info?:FrameInfo){
     markers.update(scene,f,!!panel,intro)
     const position:XY=f.mode==='aerial'?[scene.orbit.x,scene.orbit.z]:[f.x,f.z]
     if(!panel&&mini)updateMap(ui.mini,f,position)
-    if(panel==='map')updateMap(el('.map-box'),f,position)
+    if(panel==='map')updateMap(el('.map-content'),f,position)
     ui.needle.setAttribute('transform',`rotate(${-f.yaw*180/Math.PI} 26 26)`)
     if(!ui.tour.hidden){
       const current=ui.tour.querySelector<HTMLElement>('.track i')
@@ -127,7 +127,11 @@ function dialog(title:string,body:string,photo=false){
   ui.modal.showModal()
 }
 function updateSelection(){
-  if(panel==='map')el('#map-selected').innerHTML=mapSelection(selected)
+  if(panel==='map'){
+    el('#map-selected').innerHTML=mapSelection(selected)
+    const selection=el<HTMLSelectElement>('#place-list')
+    selection.value=(selected?.kind==='residential'?plan.buildings.find(b=>b.group===selected?.group):selected)?.id??''
+  }
   redraw()
 }
 function visit(route?:Route,b?:Building,keepPanel=false){
@@ -267,7 +271,7 @@ function action(key:string){
     case 'plus':case 'minus':scene!.zoom(key==='plus'?.77:1/.77);break
     case 'north':
       if(scene!.mode==='walk'){scene!.manual();scene!.pose.yaw=0}
-      else scene!.orbit.yaw=0
+      else {scene!.viewpoint=undefined;scene!.orbit.yaw=0}
       scene!.invalidate(true);break
     case 'day':case 'dusk':
       if(twilight===(key==='dusk'))break
@@ -290,8 +294,9 @@ root.addEventListener('click',e=>{
   if(d.route)visit(routes.find(r=>r.id===d.route))
   if(d.viewpoint){
     if(!needsScene())return
-    if(d.viewpoint==='aerial'){intro=false;scene!.aerial(true)}
-    else visit(routes.find(r=>r.id===d.viewpoint),undefined,true)
+    ui.content.scrollTop=0
+    const view=viewpoints.find(v=>v.id===d.viewpoint)
+    if(view){intro=false;selected=undefined;scene!.compare(view)}
   }
   if(d.era)timeline(Number(d.era))
   if(d.photo)timeline(Number(d.photo)===4?2:1,Number(d.photo))
@@ -316,6 +321,9 @@ document.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'&&!inputTouch){inputTouch=true;state()}
   if(!t.closest('.course-menu,[data-action="routes"]')&&!ui.courses.hidden)menu()
   if(!t.closest('#settings,[data-action="settings"]'))ui.settings.hidden=true
+})
+ui.modal.addEventListener('close',()=>{
+  if(!ui.modal.open)el('#modal-body').replaceChildren()
 })
 ui.modal.addEventListener('click',e=>{
   if(e.target!==ui.modal)return
@@ -372,6 +380,7 @@ window.addEventListener('blur',releaseStick)
 ui.canvas.addEventListener('webglcontextlost',e=>{
   e.preventDefault()
   scene?.stop();ready=false;failed=true
+  clean=false;state()
   el('#offline').hidden=false
   el('#offline').innerHTML='3D 화면 연결이 끊겼습니다. <button class="ghost" data-action="retry">다시 열기</button>'
 })

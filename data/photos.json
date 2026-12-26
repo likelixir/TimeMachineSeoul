@@ -1,32 +1,82 @@
 [
   {
-    "id":"alley","era":1996,"geometry":null,"target":"lane","file":"01R03803Da3000.jpg","source_ids":["photo96alley"],
-    "evidence_status":"verified","confidence":0.95,"title":"301동과 304동 사이","date":"1996년 8월",
-    "alt":"301동과 304동 측벽 사이의 좁은 길 저편으로 롯데월드가 보인다.",
-    "notes":"왼쪽 301동과 오른쪽 304동을 단서로 골목 폭과 창을 비교해 보세요. 두 건물의 실제 각도와 거리는 이 사진 한 장으로 정할 수 없습니다."
+    "id": "alley",
+    "era": 1996,
+    "geometry": null,
+    "target": "look-alley",
+    "file": "01R03803Da3000.jpg",
+    "source_ids": [
+      "photo96alley"
+    ],
+    "evidence_status": "verified",
+    "confidence": 0.95,
+    "title": "301동과 304동 사이",
+    "date": "1996년 8월",
+    "alt": "301동과 304동 측벽 사이의 좁은 길 저편으로 롯데월드가 보인다.",
+    "notes": "왼쪽 301동과 오른쪽 304동을 단서로 골목 폭과 창을 비교해 보세요. 두 건물의 실제 각도와 거리는 이 사진 한 장으로 정할 수 없습니다."
   },
   {
-    "id":"avenue","era":1996,"geometry":null,"target":"gate","file":"01R03801Da3000.jpg","source_ids":["photo96"],
-    "evidence_status":"verified","confidence":0.95,"title":"큰길에서 본 3단지","date":"1996년 5월",
-    "alt":"넓은 차도 오른편에 가로수가 늘어서 있고, 그 너머로 301동 표식이 보인다.",
-    "notes":"큰길 쪽 301동의 위치를 살펴보세요. 도로 시설과 자란 나무, 멀리 보이는 롯데월드는 1996년 풍경의 일부입니다."
+    "id": "avenue",
+    "era": 1996,
+    "geometry": null,
+    "target": "look-avenue",
+    "file": "01R03801Da3000.jpg",
+    "source_ids": [
+      "photo96"
+    ],
+    "evidence_status": "verified",
+    "confidence": 0.95,
+    "title": "큰길에서 본 3단지",
+    "date": "1996년 5월",
+    "alt": "넓은 차도 오른편에 가로수가 늘어서 있고, 그 너머로 301동 표식이 보인다.",
+    "notes": "큰길 쪽 301동의 위치를 살펴보세요. 도로 시설과 자란 나무, 멀리 보이는 롯데월드는 1996년 풍경의 일부입니다."
   },
   {
-    "id":"end","era":1996,"geometry":null,"target":"long","file":"01R03415Da0000.jpg","source_ids":["photo96end"],
-    "evidence_status":"verified","confidence":0.95,"title":"349동의 측벽","date":"1996년 10월",
-    "alt":"349동 번호가 적힌 측벽과 층마다 반복되는 창을 가까이에서 본 모습.",
-    "notes":"옆벽과 평지붕, 옥상의 돌출부를 보세요. 여기서 이동하는 옆길은 비슷한 구도를 보기 위한 곳입니다. 349동의 위치는 미확인입니다."
+    "id": "end",
+    "era": 1996,
+    "geometry": null,
+    "target": "look-end",
+    "file": "01R03415Da0000.jpg",
+    "source_ids": [
+      "photo96end"
+    ],
+    "evidence_status": "verified",
+    "confidence": 0.95,
+    "title": "349동의 측벽",
+    "date": "1996년 10월",
+    "alt": "349동 번호가 적힌 측벽과 층마다 반복되는 창을 가까이에서 본 모습.",
+    "notes": "옆벽의 이음매와 평지붕, 옥상 돌출부를 보세요. 349동은 제공된 표의 15평형 범위에 들지만 도면에서 정확한 위치를 확인하지 못했습니다."
   },
   {
-    "id":"roof","era":1996,"geometry":null,"target":"aerial","file":"01R03802Da7000.jpg","source_ids":["photo96yard"],
-    "evidence_status":"verified","confidence":0.95,"title":"지붕 너머로 본 잠실","date":"1996년 8월",
-    "alt":"낮은 난간과 옥상 돌출부가 반복되며 저 멀리 경기장이 보인다.",
-    "notes":"평평한 지붕에 둘러친 낮은 턱과 지붕 위에 반복되는 작은 구조물을 비교하세요. 경기장은 1975년 모델에서 제외했습니다."
+    "id": "roof",
+    "era": 1996,
+    "geometry": null,
+    "target": "look-roof",
+    "file": "01R03802Da7000.jpg",
+    "source_ids": [
+      "photo96yard"
+    ],
+    "evidence_status": "verified",
+    "confidence": 0.95,
+    "title": "지붕 너머로 본 잠실",
+    "date": "1996년 8월",
+    "alt": "낮은 난간과 옥상 돌출부가 반복되며 저 멀리 경기장이 보인다.",
+    "notes": "평평한 지붕에 둘러친 낮은 턱과 지붕 위에 반복되는 작은 구조물을 비교하세요. 경기장은 1975년 모델에서 제외했습니다."
   },
   {
-    "id":"site","era":2005,"geometry":null,"target":"aerial","file":"03R00609Da8000.jpg","source_ids":["photo05"],
-    "evidence_status":"verified","confidence":0.94,"title":"재건축이 진행된 잠실","date":"2005년 10월",
-    "alt":"경기장과 한강, 공사 중인 여러 구역을 함께 내려다본 잠실.",
-    "notes":"사진의 범위는 여러 단지에 걸칩니다. 한강과 경기장, 롯데월드 사이에 넓은 공사 구역이 보입니다."
+    "id": "site",
+    "era": 2005,
+    "geometry": null,
+    "target": "look-site",
+    "file": "03R00609Da8000.jpg",
+    "source_ids": [
+      "photo05"
+    ],
+    "evidence_status": "verified",
+    "confidence": 0.94,
+    "title": "재건축이 진행된 잠실",
+    "date": "2005년 10월",
+    "alt": "경기장과 한강, 공사 중인 여러 구역을 함께 내려다본 잠실.",
+    "notes": "사진의 범위는 여러 단지에 걸칩니다. 한강과 경기장, 롯데월드 사이에 넓은 공사 구역이 보입니다."
   }
 ]

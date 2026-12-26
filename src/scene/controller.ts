@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type {Building,Mode,Quality,WalkPose,XY} from '../types'
-import {routes,startPose,type Route} from '../records'
+import {routes,startPose,type Route,type Viewpoint} from '../records'
 import {District} from './district'
 import {setupRenderer} from './light'
 import {along,eyeHeight,lengthOf} from './movement'
@@ -10,7 +10,7 @@ interface Orbit {x:number;z:number;yaw:number;tilt:number;distance:number}
 const reset=(small=false):Orbit=>({x:small?-36:-69,z:small?-80:-90,yaw:.645,tilt:small?.296:.285,distance:small?280:187})
 export interface FrameInfo {
   x:number;z:number;y:number;yaw:number;pitch:number
-  mode:Mode;quality:Quality;dusk:boolean;moving:boolean;calls:number;triangles:number
+  mode:Mode;quality:Quality;dusk:boolean;moving:boolean;calls:number;triangles:number;viewpoint?:string
   width:number;height:number;selected?:string;route?:string;progress:number;playing:boolean
 }
 export class Museum {
@@ -22,6 +22,7 @@ export class Museum {
   orbit=reset()
   pose:WalkPose=startPose(routes[0])
   route?:Route
+  viewpoint?:Viewpoint
   progress=0
   autoplay=false
   keys=new Set<string>()
@@ -73,20 +74,31 @@ export class Museum {
     const {position:p,rotation:r}=this.camera
     const stats=this.renderer.info.render
     return {x:p.x,z:p.z,y:p.y,yaw:this.heading,pitch:r.x,mode:this.mode,quality:this.quality,
-      dusk:this.dusk,moving:this.quick,calls:stats.calls,triangles:stats.triangles,width:this.canvas.width,height:this.canvas.height,
+      dusk:this.dusk,moving:this.quick,viewpoint:this.viewpoint?.id,calls:stats.calls,triangles:stats.triangles,width:this.canvas.width,height:this.canvas.height,
       selected:this.district.selected?.id,route:this.route?.id,progress:this.progress,playing:this.autoplay}
   }
   draw(quick:boolean){
     const {canvas,camera,renderer,mode,pose,orbit}=this
     const w=this.width=Math.max(1,canvas.clientWidth),h=this.height=Math.max(1,canvas.clientHeight)
-    const ratio=this.quality==='high'?Math.min(1.6,devicePixelRatio):
-      this.quality==='low'?(w<720?Math.min(1.25,devicePixelRatio):.72):Math.min(1.20,devicePixelRatio)
+    // Resolve fine edges by extra samples only at rest. The context has no
+    // multisampling cost during a walk, including software-only WebGL.
+    const ideal=this.quality==='high'?Math.max(1.5,Math.min(2,devicePixelRatio)):
+      this.quality==='low'?(w<720?1.2:.82):Math.max(1,Math.min(1.32,devicePixelRatio))
+    const budget=this.quality==='high'?3800000:this.quality==='balanced'?2110000:960000
+    const ratio=Math.min(ideal,Math.sqrt(budget/(w*h)))
     const dpr=quick?(this.software?Math.min(.75,360/Math.max(w,h)):Math.min(1,ratio)) :ratio
     const rw=Math.round(w*dpr),rh=Math.round(h*dpr)
     if(canvas.width!==rw||canvas.height!==rh)renderer.setSize(rw,rh,false)
     camera.aspect=w/h
     camera.fov=mode==='walk'?(w<h?68:57):w<h?57:43
-    if(mode==='walk'){
+    if(this.viewpoint&&mode==='aerial'){
+      const {eye,look,fov}=this.viewpoint.geometry
+      camera.fov=fov
+      camera.position.fromArray(eye)
+      camera.rotation.order='YXZ'
+      camera.lookAt(look[0],look[1],look[2])
+      camera.near=.3
+    }else if(mode==='walk'){
       camera.position.set(pose.x,eyeHeight,pose.z)
       camera.rotation.set(pose.pitch,-pose.yaw,0,'YXZ')
       camera.near=.062
@@ -136,6 +148,7 @@ export class Museum {
     const dr=k('ArrowRight')-k('ArrowLeft')
     const dv=k('ArrowUp')-k('ArrowDown')
     if(this.mode==='aerial'){
+      this.viewpoint=undefined
       this.orbit.yaw+=dr*dt
       this.orbit.tilt=clamp(this.orbit.tilt+dv*dt,.145,1.545)
       if(dx||dy)this.pan(-dx*dt*380,dy*dt*380)
@@ -166,10 +179,11 @@ export class Museum {
     }
   }
   startWalk(route?:Route,block?:Building){
-    this.stop();this.mode='walk'
+    this.stop();this.mode='walk';this.viewpoint=undefined
     this.route=route
     this.progress=0
     this.pose=block?this.district.landscape.collision.near(block):startPose(route??routes[0])
+    if(route?.id==='center'&&this.width<this.height)this.pose.yaw+=.135
     this.district.select(undefined)
     this.canvas.focus({preventScroll:true})
     this.invalidate()
@@ -184,10 +198,21 @@ export class Museum {
   aerial(home=false){
     this.stop()
     this.mode='aerial'
+    this.viewpoint=undefined
     this.route=undefined
     this.progress=0
     if(home){this.orbit=reset(this.canvas.clientWidth<720);this.district.select(undefined)}
     this.invalidate();this.stateListener()
+  }
+  compare(view:Viewpoint){
+    this.aerial()
+    this.viewpoint=view
+    const {eye:[x,y,z],look:[u,v,w],fov}=view.geometry
+    const range=Math.hypot(x-u,y-v,z-w)
+    this.orbit={x:u,z:w,yaw:Math.atan2(u-x,z-w),tilt:Math.max(.155,Math.asin((y-v)/range)),distance:Math.max(46,range*fov/43)}
+    this.district.select()
+    this.invalidate()
+    this.stateListener()
   }
   focus(b:Building){
     this.aerial()
@@ -202,10 +227,12 @@ export class Museum {
   }
   zoom(amount:number){
     if(this.mode==='walk')return
+    this.viewpoint=undefined
     this.orbit.distance=clamp(this.orbit.distance*amount,41,1310)
     this.invalidate(true)
   }
   private pan(dx:number,dy:number){
+    this.viewpoint=undefined
     const factor=this.orbit.distance/this.height*.71,yaw=this.orbit.yaw
     this.orbit.x=clamp(this.orbit.x+(-dx*Math.cos(yaw)+dy*Math.sin(yaw))*factor,-285,270)
     this.orbit.z=clamp(this.orbit.z+(-dx*Math.sin(yaw)-dy*Math.cos(yaw))*factor,-295,275)
@@ -224,6 +251,7 @@ export class Museum {
       this.manual()
       this.pose.yaw+=dx*.00365;this.pose.pitch=clamp(this.pose.pitch-dy*.00365,-1.28,1.35)
     }else{
+      this.viewpoint=undefined
       this.orbit.yaw-=dx*.005
       this.orbit.tilt=clamp(this.orbit.tilt+dy*.0037,.145,1.55)
     }

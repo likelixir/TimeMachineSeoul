@@ -2,6 +2,7 @@ import planData from '../data/plan.json'
 import sourceData from '../data/sources.json'
 import routesData from '../data/routes.json'
 import architecture from '../data/architecture.json'
+import sightlines from '../data/viewpoints.json'
 import judgments from '../data/interpretations.json'
 import type {Building,Plan,RecordMeta,Source,XY,WalkPose} from './types'
 
@@ -15,6 +16,8 @@ export const plan=planData as unknown as Plan & {
   areas: (RecordMeta & {name:string;geometry:{points:XY[]};kind:'school'|'district'})[]
 }
 export const routes=routesData as Route[]
+export const viewpoints=sightlines
+export type Viewpoint=typeof sightlines[number]
 export const blocks=[...plan.buildings,...plan.facilities]
 export const byId=new Map(blocks.map(b=>[b.id,b]))
 export const sources=sourceData as Source[]
