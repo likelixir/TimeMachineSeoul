@@ -93,3 +93,8 @@
 - [x] 모형별 도식과 3D 좌표, 같은 묶음 선택, 사료 번호 확인 절차를 추가했다. `npm run plan:apply`, `npm run validate`, 6개 코스, 배치도 키보드 재검사, `node scripts/learning.mjs ledger01`을 통과했다.
 - [x] `node scripts/stills.mjs pilot`으로 1920×1080 같은 시점 WebGL 캡처를 추가했다. `node scripts/visual-check.mjs dev`로 검증한 비교 페이지는 5173의 `/docs/visual.html`이다.
 - 다음은 거리에서 생활 소품과 해설을 바로 연결한 뒤, 문서·사용성·성능·전체 검증으로 이어간다.
+
+## 04:13 생활 소품 35곳과 시작 안내
+
+- [x] 체험 소품 네 유형에 자체 설명도와 출처를 붙였다. 터치 한 번에 두 동작이 실행되는 문제와 1px 조작 영역 겹침을 수정했다. `npm run test:e2e -- --grep "소품|조감도 · 드래그"` 3건, `node scripts/items.mjs items04 mobile`을 통과했다. README의 설치·탐험·자료 대조 안내를 작성했다.
+- 다음은 복원 설계·재생성 문서, 최종 화면 품질 검토, 성능·실행본 및 자동검사 전체 확인이다. 개발 서버는 계속 5173에서 실행 중이다.

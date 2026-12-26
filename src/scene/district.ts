@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {Building,Quality,XY} from '../types'
 import {blocks,byId,plan,type Viewpoint} from '../records'
 import {photographicObject} from './photo-objects'
+import {buildStreetItems,type StreetItem} from './objects'
 import {flowerBeds} from './gardens'
 import {makeLandscape} from './landscape'
 import {createVegetation} from './vegetation'
@@ -68,6 +69,8 @@ export class District {
   contact=softContact(blocks)
   ray=new T.Raycaster()
   proxy:T.Mesh[]=[]
+  items=buildStreetItems()
+  private visitorTargets:T.Mesh[]=[]
   highlight=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry()),new T.LineBasicMaterial({color:0xd66c31,transparent:true,opacity:.99}))
   selected?:Building
   quality:Quality
@@ -133,6 +136,17 @@ export class District {
       mesh.updateMatrixWorld()
       this.proxy.push(mesh)
     }
+    this.visitorTargets=[...this.proxy]
+    for(const item of this.items){
+      const mesh=new T.Mesh(proxyShape,material)
+      const g=item.geometry
+      mesh.scale.set(g.width,g.height,g.depth)
+      mesh.position.set(g.x,g.bottom+g.height*.5,g.z)
+      mesh.rotation.y=-g.angle*deg
+      mesh.userData={item}
+      mesh.updateMatrixWorld()
+      this.visitorTargets.push(mesh)
+    }
     performance.mark('seoul-geometry-ready')
   }
   setQuality(quality:Quality){
@@ -160,6 +174,11 @@ export class District {
   pick(camera:T.PerspectiveCamera,u:number,v:number){
     this.ray.setFromCamera(new T.Vector2(u*2-1,1-2*v),camera)
     return this.ray.intersectObjects(this.proxy,false)[0]?.object.userData.block as Building|undefined
+  }
+  streetItemAt(camera:T.PerspectiveCamera,u:number,v:number):StreetItem|undefined{
+    this.ray.setFromCamera(new T.Vector2(u*2-1,1-2*v),camera)
+    const hit=this.ray.intersectObjects(this.visitorTargets,false)[0]
+    if(hit&&hit.distance<16)return hit.object.userData.item
   }
   private photograph(view?:Viewpoint){
     const study=view&&'photo' in view?view.geometry:undefined

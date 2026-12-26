@@ -150,7 +150,7 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 .tour-head>.icon-btn:last-child{width:28px;height:28px;color:var(--secondary)}
 .track{height:3px;background:#e6e2d8}
 .track i{display:block;width:0;background:var(--rust);height:100%}
-.joystick{width:118px;height:118px;border-radius:50%;position:absolute;left:22px;bottom:calc(var(--lower) + var(--dock) + 48px);touch-action:none;pointer-events:auto;background:rgba(38,44,36,.49);border:1.5px solid #fff9;box-shadow:0 1px 5px #0002,inset 0 1px 11px #0002;display:none}
+.joystick{width:118px;height:118px;border-radius:50%;position:absolute;left:22px;bottom:calc(var(--lower) + var(--dock) + 61px);touch-action:none;pointer-events:auto;background:rgba(38,44,36,.49);border:1.5px solid #fff9;box-shadow:0 1px 5px #0002,inset 0 1px 11px #0002;display:none}
 .joystick span .icon{color:#fff;position:absolute}
 .joystick .icon:nth-child(1){left:50%;top:7px;transform:translateX(-50%)}
 .joystick .icon:nth-child(2){top:50%;right:7px;transform:translateY(-50%)}
@@ -235,7 +235,7 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
  .daylight{right:15px;top:20px;padding:3px;gap:0}
  .daylight button{width:31px;padding:0;height:30px}
  .daylight button span{display:none}
- .corner{bottom:calc(var(--lower) + var(--dock) + 44px);gap:8px;right:14px}
+ .corner{bottom:calc(var(--lower) + var(--dock) + 61px);gap:8px;right:14px}
  .corner .icon-btn{height:39px;width:39px}.north{width:42px;height:42px}
  .dock-area{gap:12px}.dock{padding:5px;border-radius:17px;gap:1px}
  .dock button,.dock button:last-child{font-size:13px;padding-inline:clamp(8px,2.9cqw,17px);gap:6px;border-radius:12px}
@@ -329,3 +329,17 @@ input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--rust)}
 @container(max-height:440px){
  #guide-caption{top:83px;bottom:auto;left:14px;transform:none;width:min(390px,100cqw - 28px);padding:8px 13px;font-size:13px}
 }
+
+#close-items{display:flex;gap:7px;pointer-events:auto}
+#close-items:not([hidden])+#keys{display:none}
+#close-items button{color:#fffef5;border:1px solid #fff8;gap:7px;background:#273029e8;border-radius:20px;height:37px;font-size:13px;font-weight:700;padding:2px 13px;box-shadow:0 2px 9px #17161229}
+#close-items button:hover{background:#993819}
+#close-items button>.icon:first-child{color:#ffd6aa}
+#close-items kbd{min-width:19px;background:#394235}
+.touch #close-items kbd{display:none}
+@container (max-height:444px) and (max-width:485px){
+ .walk .joystick{width:75px;height:75px;left:12px;bottom:calc(var(--lower) + var(--dock) + 54px)}
+ .walk .corner{bottom:calc(var(--lower) + var(--dock) + 54px)}
+ .walk .joystick i{width:32px;height:32px;margin:-16px}
+}
+@container (height < 350px){#close-items{gap:5px}#close-items button{height:32px;font-size:12px}}

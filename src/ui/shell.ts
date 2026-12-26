@@ -64,6 +64,7 @@ export function shell(){
         ${iconButton('home','home','처음 시점으로',20,'home-btn')}
       </div>
       <div class="dock-area">
+        <div id="close-items" role="group" aria-label="가까운 생활 소품" hidden></div>
         <div id="keys"></div>
         <div class="dock" role="group" aria-label="탐험 방식">
           <button data-action="aerial" aria-pressed="true">${icon('layers',20)}조감도</button>
@@ -91,7 +92,7 @@ export function shell(){
       <button data-quality="high">높음<small>High</small></button>
     </div>
     <p id="quality-note"></p>
-    <label class="check"><input type="checkbox" id="markers" checked>조감도 장소 표시</label>
+    <label class="check"><input type="checkbox" id="markers" checked>장소와 생활 소품 이름표</label>
     <label class="check"><input type="checkbox" id="map-mini" checked>작은 배치도 표시</label>
     <button class="link-row" data-action="hide">${icon('eye',18)}<span>도구 숨기기</span><kbd>H</kbd></button>
   </section>

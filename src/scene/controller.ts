@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type {Building,Mode,Quality,WalkPose,XY} from '../types'
 import {blocks,routes,startPose,region,type Route,type Viewpoint,type Detail} from '../records'
+import type {StreetItem} from './objects'
 import {District} from './district'
 import {setupRenderer} from './light'
 import {along,eyeHeight,lengthOf} from './movement'
@@ -40,6 +41,7 @@ export class Museum {
   resizeObserver?:ResizeObserver
   screenListener=(info:FrameInfo)=>{}
   selectListener=(block?:Building)=>{}
+  itemListener=(item:StreetItem)=>false
   stateListener=()=>{}
   allowKeys=()=>true
   private fast=false
@@ -352,7 +354,9 @@ export class Museum {
       const scale=e.deltaMode===1?17:1
       this.zoom(Math.exp(clamp(e.deltaY*scale*.00115,-.5,.5)))
     },{passive:false})
+    let maySelect=false
     canvas.addEventListener('pointerdown',e=>{
+      maySelect=false
       canvas.focus({preventScroll:true})
       canvas.setPointerCapture(e.pointerId)
       this.ptrs.set(e.pointerId,[e.clientX,e.clientY]);this.down=[e.clientX,e.clientY]
@@ -375,11 +379,18 @@ export class Museum {
       else this.rotate(dx,dy)
       this.invalidate(true)
     })
+    // Opening a dialog on pointerup lets the follow-up touch click activate
+    // a newly inserted button underneath the finger. Commit the pick on click.
+    canvas.addEventListener('click',e=>{
+      if(!maySelect||e.button!==0)return
+      maySelect=false
+      const rect=canvas.getBoundingClientRect()
+      const u=(e.clientX-rect.left)/rect.width,v=(e.clientY-rect.top)/rect.height
+      const item=this.mode==='walk'&&this.district.streetItemAt(this.camera,u,v)
+      if(!item||!this.itemListener(item))this.selectListener(this.district.pick(this.camera,u,v))
+    })
     const release=(e:PointerEvent)=>{
-      if(e.type==='pointerup'&&!this.moved&&this.ptrs.has(e.pointerId)){
-        const rect=canvas.getBoundingClientRect()
-        this.selectListener(this.district.pick(this.camera,(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height))
-      }
+      maySelect=e.type==='pointerup'&&!this.moved&&this.ptrs.has(e.pointerId)
       this.ptrs.delete(e.pointerId)
       if(!this.ptrs.size)this.down=undefined
     }

@@ -493,6 +493,25 @@ test('시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 
 
 test.describe('모바일',()=>{
   test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  test('소품을 한 번 탭하면 뒤늦은 클릭이 대화상자의 물가 버튼까지 누르지 않는다',async({gallery:g})=>{
+    const {page:p,click,go,snap,frame}=g
+    await go('shops')
+    const stick=await p.locator('.joystick').boundingBox()
+    const names=await p.locator('#close-items').boundingBox()
+    expect(stick.y+stick.height).toBeLessThan(names.y)
+    await p.touchscreen.tap(...await point(p,-150.74,1,-11.561))
+    await frame()
+    await expect(p.locator('#modal .object-study')).toBeVisible()
+    await expect(p.locator('#modal-title')).toContainText('가마니')
+    expect((await snap()).surface).toBeUndefined()
+    await click('dialog-close')
+    await p.touchscreen.tap(...await point(p,-144.74,.93,-11.405))
+    await frame()
+    await expect(p.locator('#modal .object-note')).toBeVisible()
+    await expect(p.locator('#modal-title')).toContainText('열아홉')
+    await click('dialog-close')
+    await checkPage(p)
+  })
   test('터치 회전, 핀치 줌, 조이스틱, 작은 화면의 시점 비교',async({gallery:g})=>{
     const {page:p,click,settled,snap}=g
     const first=await snap()
@@ -647,4 +666,29 @@ test('3D 로딩 동안에도 처음 보는 장면과 전시 해설을 이용',as
   await expect(p.locator('#floor-band')).toBeVisible()
   await expect(p.locator('#city')).toHaveCSS('opacity','1')
   expect(errors).toEqual([])
+})
+
+test('거리 소품 · 실제 더미를 눌러 도식과 근거, 당시 생활 물가로 이동',async({gallery:g})=>{
+  const {page:p,go,click,snap}=g
+  await go('shops')
+  const chips=p.locator('#close-items button')
+  await expect(chips).toHaveCount(2)
+  await p.keyboard.press('e')
+  await expect(p.locator('#modal-title')).toContainText('가마니')
+  await expect(p.locator('.object-study')).toContainText('84.84 cm')
+  await expect(p.locator('.object-note .badge')).toHaveText('체험용 연출')
+  await p.keyboard.press('Escape')
+  await p.mouse.click(...await point(p,-144.74,.93,-11.405))
+  await expect(p.locator('#modal-title')).toContainText('열아홉')
+  await expect(p.locator('#modal .item-sketch [data-hole]')).toHaveCount(19)
+  await expect(p.locator('#modal .reading a')).toHaveCount(4)
+  await expect(p.locator('#modal .object-note')).toContainText('미확인')
+  const pos=await snap()
+  await p.locator('#modal [data-action=life]').click()
+  await expect(p.locator('#panel-body')).toContainText('35원')
+  expect((await snap()).surface).toBe('life')
+  await click('close')
+  await expect(p.locator('#close-items')).toBeVisible()
+  expect((await snap()).pose).toEqual(pos.pose)
+  await checkPage(p)
 })

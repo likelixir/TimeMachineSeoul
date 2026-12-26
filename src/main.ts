@@ -6,6 +6,8 @@ import {lengthOf} from './scene/movement'
 import {el,escape,icon,iconButton} from './ui/icons'
 import {shell,keys} from './ui/shell'
 import {Markers} from './ui/markers'
+import type {StreetItem} from './scene/objects'
+import {itemContent,itemButtons} from './ui/objects'
 import {priceDifference,projectFloor} from './ui/prices'
 import {mapMarkup,mapSelection,PlanViewer,updateMap,regionalInfo} from './ui/plan'
 import {badge,reading,titles,photos,helpContent,profileContent,photoFigure,basisContent,lifeContent,
@@ -16,7 +18,7 @@ root.innerHTML=shell()
 const ui={
   viewer:el('#viewer'),canvas:el<HTMLCanvasElement>('#city'),
   aside:el('#panel'),content:el('#panel-body'),back:el('#panel-back'),title:el('#panel-title'),
-  guide:el('#guide-caption'),tour:el('.tour'),courses:el('.course-menu'),info:el('#keys'),needle:el('#needle'),
+  items:el('#close-items'),guide:el('#guide-caption'),tour:el('.tour'),courses:el('.course-menu'),info:el('#keys'),needle:el('#needle'),
   settings:el('#settings'),modal:el<HTMLDialogElement>('#modal'),toast:el('#toast'),
   mini:el('.miniature'),stick:el('.joystick'),knob:el('.joystick i'),
   floorBand:el('#floor-band'),loading:el('#loading')
@@ -104,6 +106,7 @@ function redraw(info?:FrameInfo){
     if(panel==='time'&&era===1)showClue(index,f.detail)
     if(badge.textContent!==text)badge.textContent=text
     markers.update(scene,f,!!panel,intro)
+    itemButtons(ui.items,scene,f,!panel&&markers.enabled)
     if(f.regional)for(const btn of ui.viewer.querySelectorAll<HTMLElement>('[data-district]')){
       const id=btn.dataset.district!
       const [x,z]=regionAnchors.get(id)!
@@ -188,6 +191,12 @@ function dialog(title:string,body:string,photo=false){
   el('#modal-body').innerHTML=body
   ui.modal.classList.toggle('zoom-photo',photo)
   ui.modal.showModal()
+  ui.modal.scrollTop=0
+}
+function openStreetItem(item:StreetItem){
+  if(panel||clean||ui.modal.open)return false
+  dialog(item.title,itemContent(item))
+  return true
 }
 function updateSelection(){
   if(panel==='map'){
@@ -415,6 +424,10 @@ root.addEventListener('click',e=>{
   if(!ui.settings.contains(btn)&&d.action!=='settings')ui.settings.hidden=true
   if(d.district)pickDistrict(d.district)
   if(d.bid)select(byId.get(d.bid))
+  if(d.item){
+    const item=scene?.district.items.find(i=>i.id===d.item)
+    if(item)openStreetItem(item)
+  }
   if(d.route)visit(routes.find(r=>r.id===d.route))
   if(d.floor&&panel==='offer'){
     floor=Number(d.floor)
@@ -490,6 +503,9 @@ document.addEventListener('keydown',e=>{
     return
   }
   if(planViewer.marking||(e.target as Element).matches('input,textarea,select,[contenteditable]'))return
+  if(e.code==='KeyE'&&!clean&&!panel&&!ui.items.hidden&&ui.courses.hidden&&ui.settings.hidden){
+    ui.items.querySelector('button')?.click()
+  }
   if(e.code==='KeyH')action('hide')
   if(e.code==='Equal'||e.code==='NumpadAdd')action('plus')
   if(e.code==='Minus'||e.code==='NumpadSubtract')action('minus')
@@ -540,6 +556,7 @@ async function init(){
     scene=new Museum(ui.canvas,quality)
     scene.allowKeys=()=>!planViewer.marking
     scene.selectListener=select
+    scene.itemListener=openStreetItem
     scene.screenListener=redraw
     scene.stateListener=state
     await scene.start()

@@ -100,3 +100,9 @@ Blender 4.5.18 CPU에서 885부품×6면에 AO 및 확산 간접광만 14샘플�
 - **브라우저**. `npm run test:e2e -- --grep "배치도|6개 출발"` 중 여섯 길은 통과했다. [목록 검사](docs/iterations/qa10/ledger-keyboard.jpg)에서는 프로그래밍 방식으로 항목을 선택한 뒤 초점을 기대해 실패했다. 선택기에 초점을 두고 방향키를 세 번 눌러 A1→A4로 전환하게 바꿨고, 매번 다시 만든 목록에서 초점과 항목이 유지되는 것을 확인했다. 해당 검사 재실행 1/1 통과(17.9초).
 - **1920×1080 동일 구도**. `node scripts/stills.mjs pilot`. [Three.js](docs/screenshots/pilot-1920.png) 30회·175,566삼각형, [기록](docs/screenshots/pilot-1920.json) GL 오류 0, 첫 측정까지 11.335초. [Cycles 05](docs/iterations/05/cycles.png)의 좌표, 높이, 화각, 부품·식재 개수까지 일치한다. 같은 크기 RGB의 절대차 평균 19.539/255. 하늘 색과 유리·나무 음영이 달라 생기는 차이로, 역사 정확성이나 우열을 나타내지 않는다.
 - **[두 렌더와 변경 단계 대조](docs/visual.html)**. 이 환경의 Chromium에서 file 스킴은 차단됐다. 개발 서버 첫 확인 중 페이지 갱신으로 검사가 중단돼, 파일 목록을 제한한 별도 로컬 서버에서 `node scripts/visual-check.mjs`를 실행했다. 이어 `node scripts/visual-check.mjs dev`도 통과했다. [1440×900](docs/screenshots/visual.png), [390×844](docs/screenshots/mobile-visual.png), 320×680에서 5단계 렌더 대조·4가지 전후 대조, 네트워크 대상, 원본 크기, 가로 넘침, 숫자, 포인터·터치·방향키와 초기화를 검사했다.
+
+## 단지 화면 11 · 04:05~04:13 UTC
+
+- **직접 누를 수 있는 소품**. 각 점포 앞의 쌀가마니·연탄 묶음 8개, 벤치 8개, 화단 19개에 도보 전용 선택 범위를 만들었다. 앞을 가리는 건물도 같은 광선으로 검사한다. `npm run validate`에서 자료 210건, 사료 34건·24계열, 오류 주입 14개와 단위·통합 검사 45개를 확인했다.
+- **터치 결함 두 가지**. [첫 화면](docs/iterations/qa11/joystick-before.png)에서 조이스틱 경계와 이름표가 1px 겹쳤다. 간격을 13px 늘렸다. [한 번의 터치가 두 곳에 전달된 화면](docs/iterations/qa11/double-activation.png)은 이벤트를 기록해 원인을 확인했다. 캔버스의 pointerup에서 대화상자가 열리면서 같은 좌표의 후속 click이 물가 버튼에 전달됐다. 포인터 이동 판정만 pointerup에 남기고 실제 선택은 일치하는 click에서 처리하도록 바꿨다.
+- **재검증**. `node scripts/items.mjs items04 mobile`로 [세로](docs/iterations/qa11/mobile-stock.png), [가로](docs/iterations/qa11/wide-stock.png)에서 주요 조작과 겹침 0건, [가마니](docs/iterations/qa11/mobile-rice.png), [연탄](docs/iterations/qa11/mobile-coal.png), [벤치](docs/iterations/qa11/mobile-bench.png) 및 화단 기록을 확인했다. `npm run test:e2e -- --grep "소품|조감도 · 드래그"` 3/3 통과(34.4초). 모바일 터치 중복 회귀와 키보드 E, 점포 선택, 생활 물가, 조감도 광선 선택을 포함한다.
