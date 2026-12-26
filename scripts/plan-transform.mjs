@@ -109,6 +109,18 @@ export function validatePlan(p, sources) {
     for (const b of boxes.slice(i+1)) assert(!overlap(a.geometry,b.geometry), a.id+' overlaps '+b.id)
     for (const b of strips) assert(!overlap(a.geometry,b), a.id+' in roadway '+b.id)
   }
+  // A continuous path should exist from the northern arterial to every road.
+  // Polylines are internally connected, even when two consecutive strips just touch.
+  const links=new Map(p.roads.map(r=>[r.id,new Set()]))
+  for (const [i,a] of strips.entries()) for (const b of strips.slice(i+1)) {
+    if (a.id!==b.id && overlap(a,b)) {
+      links.get(a.id).add(b.id)
+      links.get(b.id).add(a.id)
+    }
+  }
+  const connected=new Set(['road-north'])
+  for (const id of connected) for (const next of links.get(id)) connected.add(next)
+  for (const id of links.keys()) assert(connected.has(id), 'Disconnected roadway '+id)
   const inv=p.inventory
   // Baseline transcription. Update these only alongside a documented source correction.
   assert.deepEqual(inv.groups.map(r=>[r.type,r.min,r.max,r.buildings,r.households]),
@@ -142,6 +154,7 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
     const faults=[
       ['coordinate drift',p=>p.buildings[0].geometry.x++,false],
       ['road overlapping a house',p=>{p.roads[4].pixels.points=[[825,584],[925,584]]}],
+      ['disconnected path',p=>{p.roads.find(r=>r.id==='footway-9').pixels.points=[[980,627],[993,623]]}],
       ['two coincident houses',p=>{p.buildings[0].pixels=p.buildings[1].pixels}],
       ['type count',p=>{p.buildings[0].type=17}],
       ['unknown source',p=>p.buildings[0].source_ids.push('absent')],
