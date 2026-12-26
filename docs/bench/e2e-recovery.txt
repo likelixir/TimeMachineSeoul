@@ -1,0 +1,5 @@
+Running 2 tests using 1 worker
+[Expected in test 1 with WebGL disabled] THREE.WebGLRenderer: Error creating WebGL context.
+  ✓  1 tests/museum.e2e.mjs:595:1 › WebGL 2가 없을 때도 도면과 사진 기록 이용 (1.6s)
+  ✓  2 tests/museum.e2e.mjs:661:1 › 3D 로딩 동안에도 처음 보는 장면과 전시 해설을 이용 (9.4s)
+  2 passed (17.0s)

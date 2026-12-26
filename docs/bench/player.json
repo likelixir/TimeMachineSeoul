@@ -1,0 +1,99 @@
+{
+  "name": "156.0.8078.79",
+  "origin": "http://127.0.0.1:4173",
+  "tests": [
+    {
+      "initial": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": [
+          1440,
+          826
+        ],
+        "css": [
+          1440,
+          826
+        ],
+        "needle": "rotate(-36.9557777859381 26 26)",
+        "fcp": 472,
+        "ready": 3054.5,
+        "now": 5839.5999999996275,
+        "instrumented": false,
+        "query": ""
+      },
+      "errors": [],
+      "outbound": [],
+      "glLoss": "triggered",
+      "restored": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": [
+          1440,
+          826
+        ],
+        "css": [
+          1440,
+          826
+        ],
+        "needle": "rotate(-36.9557777859381 26 26)",
+        "fcp": 468,
+        "ready": 3290.5,
+        "now": 6860.9000000003725,
+        "instrumented": false,
+        "query": ""
+      }
+    },
+    {
+      "initial": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 2,
+        "canvas": [
+          468,
+          883
+        ],
+        "css": [
+          390,
+          736
+        ],
+        "needle": "rotate(-36.9557777859381 26 26)",
+        "fcp": 340,
+        "ready": 2827.2000000011176,
+        "now": 4976.200000001118,
+        "instrumented": false,
+        "query": ""
+      },
+      "errors": [],
+      "outbound": [],
+      "landscape": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 2,
+        "canvas": [
+          692,
+          277
+        ],
+        "css": [
+          844,
+          338
+        ],
+        "needle": "rotate(-69.90085100596043 26 26)",
+        "fcp": 340,
+        "ready": 2827.2000000011176,
+        "now": 10593.700000001118,
+        "instrumented": false,
+        "query": ""
+      }
+    }
+  ]
+}

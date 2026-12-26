@@ -1,5 +1,9 @@
 # 검증 기록
 
+**빠르게 확인할 항목** · [깨끗한 설치](docs/bench/final-clean.txt) · [브라우저 통합 15건](docs/bench/e2e.txt) · [화면 크기 63건](docs/bench/sizes.json) · [일반 접속과 복구](docs/bench/player.json) · [세 번의 성능 측정](#프로덕션-속도와-측정-한계) · [단독 실행본의 대표 화면](docs/screenshots) · [제작 전후 같은 구도 비교](docs/visual.html)
+
+이 문서는 시험 구간부터 시간순으로 작성했다. 앞부분의 오류와 초기 버전의 수치는 당시의 결과다. 마지막 프로덕션 수치와 복구 검증은 하단에 있다. 모든 이미지가 전시 화면 또는 직접 만든 렌더다. 전시 화면에 보이는 서울경관기록화 사진 5개는 [연도별 제공 기관과 이용 조건](SOURCES.md)에 따라 표기했다. 지도 정합 실험에 등장하는 별도 도판은 직접 그린 시험용 도형이다.
+
 ## 골목 원형 01 · 01:23 UTC
 
 시스템 Chromium 156.0.8078.79, Linux, CPU SwiftShader, 1440×810, DPR 1, High. 시선 높이 1.60m. 2동의 형상만 생성한 단계다. `node scripts/slice.mjs 01 front rear` 실행. 오류 0건. 첫 동기식 픽셀 확인까지 약 12.1초. 다음 시점 2.92·2.56초. 정지 이미지 품질을 이동 중 그대로 유지하기에는 느리다.
@@ -128,3 +132,56 @@ Blender 4.5.18 CPU에서 885부품×6면에 AO 및 확산 간접광만 14샘플�
 - **전체 통합 검사**. 4173에 남아 있던 임시 단독 서버가 첫 검사를 막아 직접 시작한 해당 프로세스를 종료한 뒤 다시 실행했다. `npm run test:e2e` 한 워커로 15/15 통과(6.2분). 11번은 WebGL 생성을 막아 도면과 사진만으로도 열람할 수 있는지 확인한다. 이 검사 안의 초기화 오류 출력은 예상한 결과다.
 - **실행본 열람**. ZIP을 별도 폴더에 풀어 `node scripts/serve.mjs`로 열었다. `LOCAL_PREVIEW=1 node scripts/capture.mjs final both`의 [데스크톱 16장과 터치 에뮬레이션 10장](docs/screenshots/captures.json)에서 로컬 외부 연결 차단, 콘솔·페이지·GL 오류 0건, 문서 너비 일치를 확인했다. WebGL 기본 프레임 버퍼는 화면을 합성한 뒤 지워질 수 있다. 첫 그리기 직후의 불투명 픽셀과 실제 PNG 캡처를 구분해 확인했다.
 - **전체 화면 크기 검사**. [19종·63개 조합](docs/bench/sizes.json). 모바일 12종에서 네 장면, 데스크톱 7종에서 첫 화면, 그중 작은 화면 3종에서 점포·사진을 보고 2종에서 배치도까지 확인했다. 지정한 컨트롤의 1px 초과 가림, 바깥 이탈, 문서·패널과 주요 버튼의 가로 넘침 및 GL 경고 0건이다. `node scripts/sizes.mjs widths04 preview`로 확인했다. 네이티브 기기에서의 수치나 장애인 사용성 전체를 인증하는 검사는 아니다.
+
+## 단지 화면 14 · 04:45~04:55 UTC
+
+### 일반 주소와 연결 복구
+
+`node scripts/player-check.mjs`는 계측용 쿼리 없이 단독 실행본의 `/`에서 시작한다. [처음 실행한 기록](docs/iterations/qa14/player-before.json)에서 `WEBGL_lose_context` 확장으로 연결을 끊고 사료실과 다시 열기를 검사했다. 복귀는 성공했지만 [흰 배경에 동작하지 않는 버튼](docs/iterations/qa14/context-lost-before.png)이 남았다.
+
+- `#offline`이 실제 보이는 경우에만 캔버스와 3D 조작을 숨기고 [조감도 미리보기와 복구 버튼](docs/screenshots/player/context-lost.png)을 나타냈다. [다시 연 뒤](docs/screenshots/player/reloaded.png)에 조감도와 장소 표식을 확인했다. [일반 URL 검사](docs/bench/player.json)에서 도움말·설정·도구 숨기기와 복귀, 연결 중단 중 사료실 열기, 페이지 재시작을 포함했다. HTTP 외부 요청, 브라우저 예외, 콘솔 오류 0건이다.
+- **터치·DPR 2**. [첫 화면](docs/screenshots/player/retina-portrait.png) → [걷기](docs/screenshots/player/retina-walk.png) → [가로 전환](docs/screenshots/player/retina-rotated.png) → [사진 비교를 연 상태로 세로 전환](docs/screenshots/player/retina-compare.png). 390×844 CSS 픽셀에서 저장 파일은 780×1688이고 첫 3D 버퍼는 468×883이었다. 장치 화면 크기와 실제 3D 해상도에 차이가 있다.
+- **수정 후 재검사**. [이전 전체 15개](docs/bench/e2e.txt)를 통과한 뒤 CSS 이외의 앱 코드 변경은 없었다. 파일명의 빌드 식별자를 지우고 두 JS 묶음이 각각 일치함을 확인했다. 새 빌드에서 [초기 실패와 느린 로딩 2개](docs/bench/e2e-recovery.txt)를 선별해 17초에 통과했다. `5583554`를 새 폴더에 풀고 [캐시로 설치하고 50건 재검사](docs/bench/final-clean.txt) 후 생성한 49개 파일은 최종 실행본의 파일과 일치했다.
+
+### 나란히 비교한 장면
+
+| 검사 | 장면 | 확인한 점 |
+|---|---|---|
+| `compare.mjs` | [후대 사진과 높은 시점](docs/screenshots/comparison/alley.png) · [눈높이](docs/screenshots/comparison/alley-ground.png) · [대로 방향](docs/screenshots/comparison/avenue-direction.png) · [2005년](docs/screenshots/comparison/site.png) | 1996년 네 장의 시선 방향을 유지하고 도보 가능 구역에서 1.6m로 전환. 2005년은 광역 비교만 함 |
+| `details.mjs` | [발코니](docs/screenshots/details/detail-balcony.png) · [측벽 표지](docs/screenshots/details/detail-gable.png) · [이음선](docs/screenshots/details/detail-seam.png) · [옥상](docs/screenshots/details/detail-roof.png) | 단서 8개와 모바일 2개. 화분과 안테나는 해당 기록 비교 시에만 보임 |
+| `learning.mjs` | [물가](docs/screenshots/life.png) · [입주자 모집 가격](docs/screenshots/offer.png) · [도식 A4](docs/screenshots/ledger.png) · [네 점 실험](docs/screenshots/alignment-test.png) | 시험용으로 직접 그린 도판을 맞췄다. 배치도 원본을 사용한 오차 검사가 아니다 |
+| `guides.mjs` | [상가 안내](docs/screenshots/guide.png) · [가로](docs/screenshots/landscape-guide.png) · [해설](docs/screenshots/guide-reading.png) | 1440×900, 390×844, 640×360에서 안내와 다른 컨트롤의 겹침 0건 |
+| `items.mjs` | [쌀가마니](docs/screenshots/objects/rice.png) · [연탄](docs/screenshots/objects/coal.png) · [벤치](docs/screenshots/objects/bench.png) · [화단](docs/screenshots/objects/mobile-flower.png) | 가까운 소품 누르기, 이름표 겹침, 연탄 도식, 키보드와 터치 전환 |
+| `stills.mjs` | [조감도](docs/screenshots/stills/aerial.png) · [주거동](docs/screenshots/stills/lane.png) · [점포](docs/screenshots/stills/shops.png) · [해질녘](docs/screenshots/stills/dusk.png) | [고화질 6개 시점](docs/screenshots/stills/stills.json). 모두 정지 시 High, 실제 3D 버퍼 2599×1462에서 표시한 1920×1080. 웹 엔진이며 Cycles 렌더는 별도 |
+
+고화질 상가 앞에는 카메라에 보이는 건물이 많아 836,636개 삼각형과 125회 그리기 호출이 쓰였다. 고화질 단지 조감도는 71,358개와 17회, 고화질 골목은 301,548개와 67회였다. [해상도를 바꾸고 6개 코스와 사진 단서를 4회 반복](docs/bench/resources.json)했을 때 800×540 복귀 시마다 형상 138개, 텍스처 36개, GPU 프로그램 54개였다. 마지막 두 회차의 10개 상태별 개수도 서로 같았다. 전체 프로세스 메모리 누수 검사와 구별한다.
+
+## 프로덕션 속도와 측정 한계
+
+CPU 할당 4개, 메모리 한도 16GiB, Intel Xeon Platinum 8573C, Linux x64, Chromium 156.0.8078.79, ANGLE Vulkan SwiftShader, Node 24.22.3. 물리 GPU를 연결하지 않았다. 브라우저 자체 샌드박스를 유지하고 로컬 주소의 GET만 허용했다. 한 번에 브라우저 하나로 실행했다. 모바일은 같은 CPU에서 화면·터치 환경을 에뮬레이션했다. 그 기기에서 실제로 낼 수 있는 속도는 알 수 없다.
+
+[1회차](docs/bench/performance.json) · [2회차](docs/bench/performance-2.json) · [3회차](docs/bench/performance-3.json) · [세 번의 중앙값과 각 수치](docs/bench/summary.json)
+
+| 지표 · 세 번의 중앙값 | 1440×900 균형 | 390×844 낮음 |
+|---|---:|---:|
+| 첫 콘텐츠 표시 FCP | 0.400초 | 0.188초 |
+| 첫 3D 프레임 픽셀 확인 | 4.087초 | 2.942초 |
+| 첫 도보 전환 후 정지 화면 | 3.243초 | 1.964초 |
+| 조감도 회전 | 15.92 fps | 26.01 fps |
+| 처음 W 이동 | 20.97 fps | 26.62 fps |
+| 한 번 더 W 이동 | 21.19 fps | 25.45 fps |
+| 첫 이동 키를 놓은 뒤 정지 화면까지 | 1.724초 | 0.705초 |
+| 관측한 최초 자원 본문 합계 | 5,235,865바이트 | 5,010,824바이트 |
+
+- `performance.mjs`는 새 브라우저 페이지에서 `?qa`로 3D를 계측한다. FCP에는 조감도 미리보기와 문자가 포함될 수 있다. 화면 합성 완료 전 WebGL의 첫 픽셀을 동기적으로 읽은 시각을 3D 준비 지표로 사용했다. 실제 사용자에게 표시되는 시각과 차이가 있다. 최초 자원 합계는 이때까지 끝난 41개 리소스의 `encodedBodySize`다. HTML 문서 자체와 이후에 열어 보는 원사진은 제외된다.
+- 회전 3초, W 전진 4초와 3.5초 동안 키 입력부터 해제까지 경과한 전체 시간으로 활성 프레임 수를 나눈 `wholeFps`다. 모바일 역시 반복 비교를 위해 W로 계측했다. 터치·핀치·조이스틱은 별도의 E2E로 검증했다. 첫 보행은 약 8.4~8.5m 이동했다. 프레임이 실제 모니터에 도착한 시각을 따로 측정하지 않았다.
+- 3D 최초 확인은 데스크톱 4.02~4.97초, 모바일 2.76~3.03초였다. 첫 보행은 19.63~21.94, 21.98~28.27 fps였다. 모바일 두 번째 보행은 한 회차에서 14.15 fps까지 떨어졌다. 이 수치를 물리 GPU에서의 프레임 속도나 성능 보장으로 해석할 수 없다.
+- 이동 중 카메라 반응을 우선했다. 첫 도보 중 관측한 데스크톱 버퍼는 304×174 또는 320×184, 모바일은 208×392였다. 정지하면 각각 1440×826과 468×883으로 복구한다. 가느다란 난간·전선, 나뭇잎의 흔들리는 윤곽과 낮은 이동 해상도, 복구 대기 시간이 남아 있다. 1920×1080 캡처는 멈춘 장면의 결과다.
+- 세 번의 측정은 연결 중단 상태의 흰 배경을 수정하기 전이다. 마지막 변경은 정상 재생 중에 적용되지 않는 오류 표시용 CSS다. 일반 주소의 복구 실험 중에는 다른 렌더를 병행해 그 기록을 성능 통계에 넣지 않았다.
+
+## 관람 사진첩과 파일 확인
+
+- `python3 scripts/package-gallery.py`는 19장 PNG와 글꼴, 라이선스를 하나의 HTML에 넣는다. 소스에서는 [사진첩](docs/gallery.html)을 열 수 있다. 자동 검사 첫 두 시도에서 데스크톱은 직전 장 번호를 잘못 기대했고 터치 환경에서는 스크롤 후 고정 좌표를 눌렀다. 검사 대상 장을 명시하고 이미지 요소를 직접 눌러 검증했다.
+- `node scripts/gallery-check.mjs`로 [원본과 단독 HTML 4개 환경](docs/bench/gallery.json)의 장 번호와 원본 가로·세로 크기, 제목, 탭, 출처 링크, 키보드·드래그·터치, 원본 크기와 Esc 닫기를 검사했다. [데스크톱](docs/screenshots/album.png)과 [모바일](docs/screenshots/mobile-album.png)에서 단독 HTML은 파일 자체 1회 외 요청이 없었다. 브라우저의 로컬 HTTP 환경에서 확인했다. 모든 운영체제의 파일 미리보기 앱에서 스크립트를 실행할 수 있다는 보장은 없다.
+- `python3 scripts/check-delivery.py --zip .work/TimeMachineSeoul-web.zip --live --album .work/TimeMachineSeoul-gallery.html`로 문서 상대 경로, 캡처 PNG의 무결성과 해독, 정지 화면·공개 사진·로그·압축 내용, 단독 서버에서 모든 파일의 실제 응답을 대조한다. 먼저 두 패키지 스크립트와 `node scripts/serve.mjs`를 실행한다. 단독 서버를 시작하지 않은 경우 `--live`를 생략한다.
+- 최종 실행용 ZIP은 54개 파일, 5,755,416바이트다. **설치할 npm 패키지는 없다.** 소스와 비교용 렌더, 최종 실행용 압축 파일을 구분했다. [완성한 전시의 실제 조감도](docs/screenshots/aerial.png), [1인칭](docs/screenshots/walk.png), [상가](docs/screenshots/mall.png), [미곡과 연탄 판매점](docs/screenshots/shops.png), [지도](docs/screenshots/plan.png), [사진](docs/screenshots/compare.png), [터치](docs/screenshots/mobile-walk.png), [복원 근거와 신뢰도](docs/screenshots/record.png).

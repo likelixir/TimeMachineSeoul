@@ -120,3 +120,9 @@
 - [x] 단독 실행본의 사진 대조·8가지 외관 세부 단서·원도 맞춤·다른 크기의 보기·가게 앞 소품·상가 안내와 4회 반복 사용 검사에 성공했다. `node scripts/stills.mjs district preview`로 6장의 1920×1080 화면을 저장했다. `node scripts/gallery-check.mjs`로 원본 캡처 및 단독 사진첩 각 19장과 확대, 탐색을 확인했다.
 - [x] `node scripts/reel.mjs sample 1280 24`로 6곳의 대표 시점 18개를 점검했다. `node scripts/player-check.mjs`에서 강제로 WebGL 컨텍스트를 잃게 한 뒤 복구에 성공했다. 복구 전 흰 배경과 쓸 수 없는 버튼이 보인 문제를 `#offline`이 표시될 때만 적용되는 CSS로 수정하고 `npm run validate` 50건을 확인했다. 새 프로덕션 빌드의 두 JS 파일은 파일 이름을 정규화해 비교했을 때 수정 전과 동일하다.
 - 다음은 수정된 실행본의 연결 중단과 복구 재검사, 제어 코드와 영상·캡처 확인, 최종 파일 검사다.
+
+## 04:57 최종 실행본과 검증 자료
+
+- [x] 그래픽 컨텍스트를 잃은 뒤 미리보기와 다시 열기 버튼이 나타나고 조작이 복구되었다. `npm run test:e2e -- --grep "WebGL|3D 로딩"` 2/2와 `node scripts/player-check.mjs` 성공. 새 폴더에서 설치·검사·빌드한 `5583554`의 결과가 최종 실행용 ZIP의 49개 정적 파일과 같았다.
+- [x] 세 차례 프로덕션 계측, `node scripts/bench-summary.mjs`, `python3 scripts/check-delivery.py`, 실행본·로컬 응답·사진첩 대조를 통과했다. 최종 캡처 99장과 두 동 시험 구간부터 전체 단지까지의 반복 결과를 보존했다.
+- `node scripts/reel.mjs render 1280 20` 실행 중. 26초 분량, 520프레임 목표다. 개발 서버 5173의 `scripts/views.html`을 사용한다. `.work/reel-1280-20`에 각 프레임과 카메라 기록을 보존한다. 다음은 동영상과 전체 소스 압축 파일 검사다.
