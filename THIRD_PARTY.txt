@@ -52,3 +52,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+3단지 지리 비교의 현대 지도
+© OpenStreetMap contributors. Open Database License 1.0 (ODbL).
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+2025-06-07 저장소의 서울 발췌 자료
+https://github.com/maiego/osm-seoul/tree/325f3519cd521475353199ef00b152888e6a19ea
+좌표 발췌와 OSM에서 파생한 데이터베이스도 ODbL 1.0을 따른다.
+‘3단지와 옛 송파강 → 사료와 지도 데이터 → 좌표 자료 저장’에서 JSON을 받을 수 있다.
