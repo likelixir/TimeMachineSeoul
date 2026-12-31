@@ -1,0 +1,60 @@
+2026-12-31 · Chromium 156.0.8078.79 · SwiftShader
+명령별 결과 발췌. WebGL 2 차단 검사 두 건의 컨텍스트 생성 오류는 의도한 출력이다.
+
+$ npm run validate
+Detected 14 injected data errors and validated an alternative transform.
+{"clusters":7,"buildings":71,"households":3280,"confirmedNumbers":0,"facilities":9,"roads":49,"stripsChecked":120,"adjacentAreas":6}
+{"records":264,"sources":58,"groups":41,"photos":5,"resources":39}
+Test Files  10 passed (10)
+Tests  58 passed (58)
+Duration  7.29s (tests 80%, import 12%, transform 7%, worker 1%)
+
+$ npm run build
+✓ 69 modules transformed.
+dist/index.html                         1.26 kB │ gzip:   0.72 kB
+dist/assets/worker-gUXeYZUW.js         27.01 kB
+dist/assets/exhibit-BIua7NJP.css       12.38 kB │ gzip:   3.46 kB
+dist/assets/index-RkYE6TX4.css         53.25 kB │ gzip:  13.01 kB
+dist/assets/exhibit-BrOdI_iY.js        47.67 kB │ gzip:  17.40 kB
+dist/assets/controller-C782Bo4U.js    139.45 kB │ gzip:  52.39 kB
+dist/assets/index-Aat3l3Sn.js         227.73 kB │ gzip:  68.58 kB
+dist/assets/three.module-BYiOSUu-.js  596.69 kB │ gzip: 150.07 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 876ms
+
+$ RIVER_CAPTURE=1 npm run test:e2e
+물길 화면 열기부터 첫 그리기 확인까지 7120 ms ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+✓   1 tests/island.e2e.mjs:80:1 › 잠실섬 · 같은 카메라의 6개 시점과 지형별 출처, 독립 계획과 미정합 비교 (44.0s)
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+✓   2 tests/island.e2e.mjs:153:1 › 잠실섬 · WebGL이 없어도 2D 전환, 레이어, 좌표 선택, 반복 진입과 사진 복귀 (27.3s)
+물길 화면 열기부터 첫 그리기 확인까지 3407 ms ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+✓   3 tests/island.e2e.mjs:197:3 › 물길 터치 › 지형 확대, 조감과 사선, 작은 화면의 전후 전환 (21.1s)
+✓   4 tests/museum.e2e.mjs:70:1 › 조감도 · 드래그, 휠, 핀과 캔버스 광선 선택, 복원 근거 (16.3s)
+✓   5 tests/museum.e2e.mjs:107:1 › 배치도 · 71개 주거동과 9개 시설, 양방향 선택, 인접지와 원도 대조 (30.4s)
+✓   6 tests/museum.e2e.mjs:235:1 › 도보 · WASD, 시점 회전과 벽 충돌, 정지 후 해상도 복귀 (24.7s)
+✓   7 tests/museum.e2e.mjs:276:1 › 6개 출발 지점, 자동 걷기 시작과 중지, 생활시설 선택, 조명, 렌더 단계 (1.1m)
+✓   8 tests/museum.e2e.mjs:319:1 › 탐방 코스 · 정지, 재개, 점포 앞 도착 및 처음부터 다시 걷기 (48.4s)
+✓   9 tests/museum.e2e.mjs:354:1 › 사진 속 단서 · 초점과 사진 위치, 연출물은 비교 중에만 표시 (35.3s)
+✓  10 tests/museum.e2e.mjs:401:1 › 잠실지구 모집 공고 · 층별 가격을 비교하고 모형에서 높이 확인 (18.7s)
+✓  11 tests/museum.e2e.mjs:436:1 › 시간 여행 · 사진 5개의 출처와 이용 조건, 비교 시점과 자료 검색 (26.0s)
+✓  12 tests/museum.e2e.mjs:511:3 › 모바일 › 소품을 한 번 탭하면 뒤늦은 클릭이 대화상자의 물가 버튼까지 누르지 않는다 (9.2s)
+✓  13 tests/museum.e2e.mjs:530:3 › 모바일 › 터치 회전, 핀치 줌, 조이스틱, 작은 화면의 시점 비교 (16.0s)
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+✓  14 tests/museum.e2e.mjs:595:1 › WebGL 2가 없을 때도 도면과 사진 기록 이용 (2.8s)
+✓  15 tests/museum.e2e.mjs:613:1 › 장소 기록에서 공고·사진·인접지를 다녀와도 동 선택과 카메라를 복원 (18.6s)
+✓  16 tests/museum.e2e.mjs:635:1 › 사진과 공고의 수평 회전에서 첫 5px에 카메라가 뜨지 않음 (44.7s)
+✓  17 tests/museum.e2e.mjs:661:1 › 3D 로딩 동안에도 처음 보는 장면과 전시 해설을 이용 (11.9s)
+✓  18 tests/museum.e2e.mjs:686:1 › 거리 소품 · 실제 더미를 눌러 도식과 근거, 당시 생활 물가로 이동 (15.9s)
+18 passed (8.1m)
+
+$ node scripts/river-gallery.mjs --capture
+1970 500,307,1,0.79
+1971-before 500,307,1,0.79
+1971-after 500,307,1,0.79
+closure 766,340,2.35,0.79
+opening 766,340,2.35,0.79
+1972 500,307,1,0.79
+1973 500,307,1,0.79
+1974 500,307,1,0.79
+1974-plan 500,307,1,0.79
+비교용 화면 9 장 3536101 bytes

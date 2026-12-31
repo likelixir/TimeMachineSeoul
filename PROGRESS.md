@@ -192,3 +192,11 @@
 - 첫 통합 실행의 새 데스크톱 비교와 WebGL 2 차단 검사가 통과했다. 모바일은 신천강 표지에서 시작한 드래그에서 실패했다. 표지의 포인터 캡처를 유지하고 이동 거리에 따라 선택과 끌기를 구분했다. 표지 중앙에서 끌고 다시 탭하는 회귀 검사로 390×844, 360×740 및 844×390 전환까지 재검사해 통과했다.
 - 탄천과 성내천을 신천강과 구분해 선택할 수 있도록 조사 기록 2건과 표시 도형 2건을 추가했다. 후보와 관련 자료는 사료실에서 ‘물길’로 묶고 ID와 계열 검색을 연결했다. 모래톱·성토지·공사로 표지를 실제 해당 분류의 셀에 맞췄다. 물막이 전 표지만은 열려 있는 물의 틈을 가리킨다.
 - 검토 경로는 `node scripts/river-records.mjs`, `node scripts/evidence-index.mjs --write`, `npm run data:check`, `npm run validate` 순서다. 264항목·58자료·41계열과 단위 검사 58건을 확인했다. 한글 글꼴 부분집합도 새로 생성했다. 다음은 수정 후 전체 브라우저 검사와 묶음 검증이다.
+
+### 05:24 UTC · 최종 상태와 재개 방법
+
+- 원격에 쓰지 않고 `work`에 저장했다. `c8cdf11`은 사료·지형 분리와 대장, `5aba67e`는 전시·회귀 검사, `8dc1850`은 연도별 비교 HTML과 캡처다. UI와 문서의 시작점은 [README](README.md)와 [물길 조사](docs/RIVER.md)다.
+- 마지막 전체 검사 `RIVER_CAPTURE=1 npm run test:e2e`는 18건 전부 통과했다. `node scripts/evidence-index.mjs`, `npm run data:check`, `npm run validate`, `npm run build`도 성공했다. [검증 상세와 한계](QA.md#잠실섬과-물길의-변화)를 참고한다.
+- Chromium SwiftShader에서 표지를 끄고 같은 카메라로 찍은 1972년과 1973년 지형이 바이트 단위로 일치했다. 물막이 확대 전후, 1974년 계획 토글, 모바일, 2D, 배치도 비교를 포함한 캡처와 검토 HTML은 `docs/river/`에 있다. [입구](docs/river/entry.jpg)에서 시간 여행의 물길 카드를 선택한다.
+- `/workspace/TimeMachineSeoul-River-web.zip`을 새 폴더에 풀어 `node scripts/serve.mjs`로 두 번 진입한 뒤 1975년 복귀까지 확인했다. `/workspace/TimeMachineSeoul-River.html`은 비교 전용 파일이다. 마지막 커밋에서 `git archive --format=zip --prefix=TimeMachineSeoul/ -o /workspace/TimeMachineSeoul-River-source.zip HEAD`와 `python3 scripts/check-source.py /workspace/TimeMachineSeoul-River-source.zip`으로 소스 묶음을 재생성·확인한다. 기존 배포와 별도다.
+- 다음 작업은 1972년 항공사진 03~26의 색인도와 원판, FI83983 및 BB0281800의 현황도와 표고 기준, 1973년 독립 촬영 자료, 1974년 비교판의 원영상 순으로 조사한다. 이용 가능 범위와 검증점을 확보하기 전까지 중첩·거리·면적·수심과 동별 판정은 보류한다. 기관 신청이나 결제, 원격 푸시·PR·배포는 하지 않았다.
