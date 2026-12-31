@@ -83,6 +83,7 @@ export function updateMap(view:Element,frame:FrameInfo,point:XY){
   }
 }
 
+export const siteLink=()=>`<button class="site-link" data-action="site">${icon('layers',19)}3단지와 옛 송파강 <small>위치 추정</small>${icon('right',17)}</button>`
 export function mapMarkup(){
   return `<div class="map-content">
     <div class="row map-title"><span class="short-label">1975 · 자체 제작 도식</span>
@@ -102,6 +103,7 @@ export function mapMarkup(){
       <span class="map-scale">약 100 m</span>
     </div>
     <div class="swatches"><span>15평형</span><span>17평형</span><span>생활시설</span><span>${icon('direction',15)}<b class="view-label">조감도 중심</b></span></div>
+    ${siteLink()}
     <label class="find-place"><span>장소 찾기</span><select id="place-list" aria-label="주거열 또는 생활시설 선택"><option value="">주거열 · 생활시설</option>
       <optgroup label="주거동 묶음">${plan.clusters.map(c=>`<option value="row-${c.group}">${c.group} · ${c.name}</option>`).join('')}</optgroup>
       ${numbered.length?`<optgroup label="동 번호 확인">${numbered.map(b=>`<option value="${b.id}">${label(b)}</option>`).join('')}</optgroup>`:''}

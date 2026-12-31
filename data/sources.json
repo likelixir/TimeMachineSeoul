@@ -636,5 +636,38 @@
     "rights": "지명과 연혁만 참조. 도판 미수록.",
     "summary": "자양동과 신천동 사이를 잇는 다리로 1970년 10월에 공사를 시작했다.",
     "group": "sma-it7661"
+  },
+  {
+    "id": "siteCourse",
+    "title": "뽕밭이 ‘콘크리트숲’으로",
+    "year": "2005",
+    "publisher": "한겨레 · 네이트 재게시",
+    "url": "https://news.nate.com/view/20050213n05273",
+    "access": "2005년 2월 13일 기사 본문과 옛 주민 취재를 대조했다. 옛 신천역 남쪽이라는 설명에는 거리가 없다.",
+    "rights": "지명 관계만 요약한다. 기사·사진 복제 없음.",
+    "summary": "석촌호수와 신천역 남쪽, 종합운동장 일대의 탄천 합류를 연결한다. 부렴마을은 정신여중·아시아공원 부근으로 소개했다.",
+    "group": "hani-20050213"
+  },
+  {
+    "id": "siteOsm",
+    "title": "서울 도로·주거지·공원과 호수",
+    "year": "2025",
+    "publisher": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/relation/6114970",
+    "access": "2025년 6월 7일 저장소 스냅샷에서 트리지움과 주변 지형을 추출했다. 현행 지적도나 1975년 측량 자료로 쓰지 않는다.",
+    "rights": "© OpenStreetMap contributors · ODbL 1.0. 공개하는 OSM 발췌 데이터에도 같은 조건 적용.",
+    "summary": "현재 위치를 비교할 경도·위도 기준이다. 도식과 옛날 물길의 대응은 가설이다.",
+    "group": "osm-seoul"
+  },
+  {
+    "id": "siteCorona",
+    "title": "서울의 위성영상 비교 · 그림 3.8 및 3.11",
+    "year": "2004",
+    "publisher": "서울시정개발연구원",
+    "url": "https://www.si.re.kr/sites/default/files/2004-PR-04_0.pdf#page=32",
+    "access": "보고서 2004-PR-04 본문에서 1972년 4월 20일 촬영을 확인했다. 그림 3.8은 2000년 잠실, 3.11은 1996년 수역 경계와 대조한다. 보정 영상 및 기준점은 미확보.",
+    "rights": "본문 내용 요약과 링크만 제공. 영상·도판 미수록.",
+    "summary": "1972년에 이미 진행 중이던 매립을 설명한다. 1971년 이전 수면선의 근거로 쓰지 않았다.",
+    "group": "si-2004-pr04"
   }
 ]

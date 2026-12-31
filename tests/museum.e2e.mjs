@@ -564,6 +564,9 @@ test.describe('모바일',()=>{
     await settled()
     await expect(stick).toBeHidden()
     await expect(p.locator('.archive-photo img')).toBeInViewport({ratio:.55})
+    if(process.env.SITE_CAPTURE==='1'){
+      await p.screenshot({path:'docs/site/mobile-photo.jpg',type:'jpeg',quality:92,animations:'disabled'})
+    }
     for(const id of ['detail-balcony','detail-antenna']){
       await p.locator(`[data-detail="${id}"]`).tap()
       await settled()

@@ -146,7 +146,7 @@ export function flowerBeds(){
   mesh.receiveShadow=true
   mesh.frustumCulled=false
   const frustum=new T.Frustum(),vp=new T.Matrix4(),sphere=new T.Sphere(new T.Vector3(),1.45)
-  function update(camera:T.PerspectiveCamera,moving:boolean){
+  function update(camera:T.Camera,moving:boolean){
     const p=camera.position
     mesh.visible=false
     if(p.y>32)return

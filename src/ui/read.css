@@ -255,3 +255,7 @@ button.magnify{position:relative;display:block;width:100%;overflow:hidden;border
 .river-entry small{font:700 14px/1 var(--latin);letter-spacing:.05em}
 .river-entry .icon{margin-left:auto}
 @media(max-width:650px){.river-entry{padding:9px;gap:10px;margin-bottom:13px}.river-entry span{font-size:14px}.river-entry>svg:first-child{width:60px}}
+.site-link{display:flex;width:100%;padding:11px 13px;gap:9px;margin:0 0 11px;background:#215751;color:#fffdf4;border-radius:10px;font-weight:700;font-size:15px}
+.site-link:hover{background:#103d38}
+.site-link small{font-size:12px;font-weight:400;color:#d5e8d8;margin-left:auto}
+@media(max-width:420px){.site-link{font-size:14px;gap:5px;padding:10px}}

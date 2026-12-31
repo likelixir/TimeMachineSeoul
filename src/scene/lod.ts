@@ -191,7 +191,7 @@ export class HousingLOD {
     this.shells=blocks.map(compile)
     this.level.init(textures,this.shells)
   }
-  update(camera:T.PerspectiveCamera,exclude:Set<string>,motion=false,dusk=false,occlusion?:StreetVisibility){
+  update(camera:T.Camera,exclude:Set<string>,motion=false,dusk=false,occlusion?:StreetVisibility){
     const {x,y,z}=camera.position
     this.frustum.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     const visible=this.shells.flatMap((s,i)=>{

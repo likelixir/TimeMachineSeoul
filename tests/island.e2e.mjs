@@ -182,7 +182,7 @@ test('잠실섬 · WebGL이 없어도 2D 전환, 레이어, 좌표 선택, 반�
   await expect(p.locator('.archive-photo img')).toBeVisible()
   await p.locator('nav [data-action=archive]').click()
   await p.locator('[data-filter="4"]').click()
-  await expect(p.locator('.source-row')).toHaveCount(27)
+  await expect(p.locator('.source-row')).toHaveCount(30)
   await p.locator('#query').fill('songpa-air-1972')
   await expect(p.locator('.source-row')).toHaveCount(2)
   await p.locator('#query').fill('air72p22')

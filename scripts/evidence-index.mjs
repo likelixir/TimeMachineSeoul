@@ -8,7 +8,7 @@ const root=new URL('../',import.meta.url)
 const read=name=>JSON.parse(readFileSync(new URL('data/'+name+'.json',root),'utf8'))
 const refs=read('sources'), sources=new Map(refs.map(s=>[s.id,s]))
 const labels={verified:'확인',inferred:'추정',illustrative:'체험용 연출',unknown:'미확인'}
-const names={plan:'단지 배치',architecture:'주거동 유형',interpretations:'해석과 제외 범위',
+const names={site:'3단지 옛 물길 위치 비교',plan:'단지 배치',architecture:'주거동 유형',interpretations:'해석과 제외 범위',
  region:'인접지',routes:'탐방로',tour:'안내 해설',gardens:'정원', 'street-items':'소품 유형',
  photos:'후대 사진',viewpoints:'사진 비교 시점',details:'사진 속 단서',offer:'공고와 층 비교',eras:'시간 여행',
  'river-history':'잠실섬의 지형과 사건','river-display':'물길 표시 도형'}

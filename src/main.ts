@@ -375,10 +375,25 @@ function action(key:string){
     case 'map':case 'time':case 'archive':case 'basis':case 'life':case 'profile':case 'offer':
       if(panel===key)closePanel();else openPanel(key)
       break
+    case 'site':{
+      pauseInput()
+      const focus=selected?.geometry??(scene?.mode==='walk'?scene.pose:scene?.orbit)
+      void import('./site/exhibit').then(({openSite})=>{
+        if(panel!=='map'&&panel!=='time')return
+        openSite(focus?[focus.x,focus.z]:[0,0],()=>ready?scene:undefined,([x,z])=>{
+          closePanel()
+          intro=false
+          scene!.aerial()
+          scene!.orbit={x,z,yaw:0,tilt:1.22,distance:180}
+          scene!.invalidate()
+        })
+      }).catch(()=>notice('위치 비교를 열 수 없습니다. 다시 시도해 주세요.'))
+      break
+    }
     case 'river':
       pauseInput()
       void import('./river/exhibit').then(({openRiver})=>{
-        if(panel==='time')openRiver(()=>{if(ready)reset();else closePanel()})
+        if(panel==='time')openRiver(()=>{if(ready)reset();else closePanel()},()=>action('site'))
       }).catch(()=>notice('물길 전시를 불러오지 못했습니다. 다시 열어 주세요.'))
       break
     case 'photo-96':timeline(1);break
@@ -510,7 +525,7 @@ ui.modal.addEventListener('click',e=>{
 el<HTMLInputElement>('#markers').onchange=e=>{markers.enabled=(e.target as HTMLInputElement).checked;redraw()}
 el<HTMLInputElement>('#map-mini').onchange=e=>{mini=(e.target as HTMLInputElement).checked;state()}
 document.addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||ui.modal.open||document.querySelector('#river[open]'))return
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||ui.modal.open||document.querySelector('#river[open],#site[open]'))return
   if(e.code==='Escape'){
     if(planViewer.marking){planViewer.action('survey-stop');return}
     if(clean)toggleClean()
@@ -572,13 +587,14 @@ async function init(){
     const {Museum}=await import('./scene/controller')
     await document.fonts.load('700 22px "Seoul Exhibit Serif"','종합상가연탄쌀')
     scene=new Museum(ui.canvas,quality)
-    scene.allowKeys=()=>!planViewer.marking
+    scene.allowKeys=()=>!planViewer.marking&&!document.querySelector('#site[open]')
     scene.selectListener=select
     scene.itemListener=openStreetItem
     scene.screenListener=redraw
     scene.stateListener=state
     await scene.start()
     ready=true
+    window.dispatchEvent(new Event('district-ready'))
     if(quality!==scene.quality)scene.setQuality(quality)
     if(twilight!==scene.dusk)scene.setDusk(twilight)
     if(selected)scene.district.select(selected)

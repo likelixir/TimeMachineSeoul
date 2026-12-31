@@ -196,7 +196,7 @@ export class District {
     this.activePhotoObject=key
     this.prevShadows=false
   }
-  draw(camera:T.PerspectiveCamera,motion:boolean,walking:boolean,regional=false,view?:Viewpoint) {
+  draw(camera:T.PerspectiveCamera|T.OrthographicCamera,motion:boolean,walking:boolean,regional=false,view?:Viewpoint) {
     const {x,y,z}=camera.position
     camera.updateMatrixWorld()
     const q=this.quality
@@ -223,7 +223,7 @@ export class District {
     }
     if(detailed){
       // Select only close shells. Visibility of boundary candidates is conservative.
-      const examining=!walking&&(!!view||camera.fov<37)
+      const examining=!walking&&(!!view||('fov' in camera&&camera.fov<37))
       const pointsOfInterest=view&&'host' in view.geometry?[view.geometry.host]:
         view?.id==='look-end'?['unknown-A9']:view?.id==='look-alley'?['unknown-A1','unknown-A4']:[]
       const frustum=examining?new T.Frustum().setFromProjectionMatrix(

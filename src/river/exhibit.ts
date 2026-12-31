@@ -1,7 +1,7 @@
 import './river.css'
 import {badge,evidence} from '../ui/evidence'
 import {reading,legend} from '../ui/exhibits'
-import {mapFigure} from '../ui/plan'
+import {mapFigure,siteLink} from '../ui/plan'
 import {icon,escape} from '../ui/icons'
 import {drawings,frame,epochs,records,layers,stageFeatures,visible,comparison,type Feature,type Options} from './model'
 import {RiverView} from './view'
@@ -58,7 +58,7 @@ function markup(){
   </aside>`
 }
 
-export function openRiver(onReturn:()=>void){
+export function openRiver(onReturn:()=>void,onSite:()=>void){
   if(document.querySelector('#river'))return
   const modal=document.createElement('dialog')
   modal.id='river'
@@ -184,6 +184,8 @@ export function openRiver(onReturn:()=>void){
       paper.innerHTML=`<div class="row"><h3>1975년 3단지 계획</h3>${badge('inferred')}</div>
         ${options.hidden?'':mapFigure('figure').replaceAll('paper-figure','river-paper')}
         <p>두 도식의 좌표와 축척은 서로 다릅니다. 기준점이 없어 경계 중첩과 거리·면적 비교는 제공하지 않습니다.</p>
+        <p>도로와 지명으로 추정한 별도 위치 지도에서 두 물길 가설을 비교할 수 있습니다.</p>
+        ${siteLink()}
         ${reading(['plan75','grid75'],'두 도식의 출처')}`
     }else paper.replaceChildren()
   }
@@ -219,6 +221,7 @@ export function openRiver(onReturn:()=>void){
   modal.onclick=e=>{
     const node=(e.target as Element).closest('button')
     if(!node)return
+    if(node.dataset.action==='site'){modal.close('site');return}
     const {stage,spot,cmd:key,layer}=node.dataset
     if(stage){go(epochs.findIndex(t=>t.id===stage));return}
     if(spot){select(spot as Feature);get<HTMLButtonElement>(`[data-spot="${spot}"]`)?.focus({preventScroll:true});return}
@@ -251,6 +254,7 @@ export function openRiver(onReturn:()=>void){
   modal.onclose=()=>{
     view.dispose();modal.remove()
     if(modal.returnValue==='return')onReturn()
+    if(modal.returnValue==='site')onSite()
   }
   modal.showModal()
   refresh()

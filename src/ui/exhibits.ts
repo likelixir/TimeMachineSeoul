@@ -7,7 +7,7 @@ import photos from '../../data/photos.json'
 import eras from '../../data/eras.json'
 import riverReview from '../../data/river-review.json'
 import {icon,iconButton,external,escape} from './icons'
-import {mapFigure} from './plan'
+import {mapFigure,siteLink} from './plan'
 import {lengthOf} from '../scene/movement'
 import {offeredPrices} from './prices'
 
@@ -189,23 +189,26 @@ export function timeContent(era:number,index:number) {
     ${photoControls(viewpoints.find(v=>v.id===p.target)!)}
     <p class="photo-observation">${p.notes}</p>
     <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
-  return `<div class="era-tabs">${tabs}</div>
+  const photosFirst=era===1||era===2
+  const geographicLinks=`${siteLink()}
     <button class="river-entry" data-action="river"><svg viewBox="0 0 88 58" aria-hidden="true">
       <path fill="#bac492" d="M0 0h88v58H0z"/><path fill="#dfcc94" d="m10 22 43-8 25 4-19 26-15 1-27-12z"/>
       <path d="M-3 24C22 20 17 11 42 13S77 9 92 1M11 18Q20 33 40 35T78 7M16 25Q6 40 8 60" stroke="#3c7982" stroke-width="6" fill="none"/>
       <path d="M-3 24C22 20 17 11 42 13S77 9 92 1" stroke-width="10" stroke="#3c7982" fill="none"/>
       <path fill="#7a9151" d="m22 21 13-3 3 11-5 1zM42 20l22-6-9 17H44zM22 37l16 5-2 10-19-9z"/></svg>
-      <span><small>1970 – 1974</small>잠실섬과 물길의 변화</span>${icon('right',18)}</button>
+      <span><small>1970 – 1974</small>잠실섬과 물길의 변화</span>${icon('right',18)}</button>`
+  return `<div class="era-tabs">${tabs}</div>
+    ${photosFirst?'':geographicLinks}
     <article class="story time-story">
       <div class="row"><h2>${heading}</h2>${controls}</div>
       ${era===1?'':`<p>${item.notes}</p>`}${body}
       <p class="callout">3D 배치는 1975년 계획을 기준으로 합니다. ${era===1?'사진은 21년 뒤의 기록입니다.':'시대별 기록을 나란히 비교해 보세요.'}</p>
       ${era===1?'<h3>사진 속 집에 살던 사람들</h3><p>1996년 11월 송파구는 구의회에서 3단지 3,280가구 중 세입자 비율을 약 63%로 파악했다고 보고했습니다. 사진만으로는 알기 어려운, 당시 주거 생활의 한 단면입니다.</p>':''}
       ${reading(item.source_ids)}
-    </article>`
+    </article>${photosFirst?geographicLinks:''}`
 }
 
-const riverSourceIds=new Set([...riverReview.flatMap(r=>[r.id,...r.link]),'riverNames','bridgeAxis'])
+const riverSourceIds=new Set([...riverReview.flatMap(r=>[r.id,...r.link]),'riverNames','bridgeAxis','siteCourse','siteOsm','siteCorona'])
 const lifeSourceIds=['press77','garden','offer16','daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
 export function archiveContent(){
   return `<div class="archive-head">

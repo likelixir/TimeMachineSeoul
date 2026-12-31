@@ -159,6 +159,25 @@ export class Museum {
     this.frame++
     this.screenListener(this.info)
   }
+  /** Render the live district once per GIS view change. The walking camera and
+   * orbit stay untouched. A flat ground point (x,z) projects to (x,z*sin(tilt)). */
+  surveyPlate(target:HTMLCanvasElement,width:number,height:number,center:XY,tilt:number){
+    const [x,y]=center
+    const c=new T.OrthographicCamera(-width/2,width/2,height/2,-height/2,1,2200)
+    c.position.set(x,465*Math.sin(tilt),y/Math.sin(tilt)+465*Math.cos(tilt))
+    c.rotation.x=-tilt
+    const ctx=target.getContext('2d')
+    if(!ctx||this.renderer.getContext().isContextLost())throw Error('3D 표시 불가')
+    const {width:w,height:h}=this.canvas
+    try{
+      this.renderer.setSize(target.width,target.height,false)
+      this.district.draw(c,false,false)
+      ctx.drawImage(this.canvas,0,0)
+    }finally{
+      this.renderer.setSize(w,h,false)
+      this.invalidate()
+    }
+  }
   project(x:number,y:number,z:number){
     const v=new T.Vector3(x,y,z).project(this.camera)
     return {x:(v.x+1)*.5*this.width,y:(1-v.y)*.5*this.height,visible:v.z>-1&&v.z<1}

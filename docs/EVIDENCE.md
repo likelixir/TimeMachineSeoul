@@ -2,7 +2,7 @@
 
 이 대장은 전시의 [객체 데이터](../data)에서 생성했다. 같은 근거가 몇 곳에 쓰였는지, 새 사료를 입수하면 어떤 항목을 다시 살펴야 하는지 찾는 용도다. [사료별 권리와 대조 결과](../SOURCES.md) 및 [도식의 한계](PLAN.md)를 함께 읽는다.
 
-총 264개 항목과 58개 자료를 묶은 41개 계열을 추적한다. 한 계열의 여러 링크를 독립 자료로 세지 않는다. 연결 횟수는 각 사실의 입증 횟수가 아니다. 시각 해석이나 체험을 돕는 참고 자료도 포함한다. 같은 도면이 도로 49개에 반복 연결되어도 별도 측량점이 생기지는 않는다.
+총 269개 항목과 61개 자료를 묶은 44개 계열을 추적한다. 한 계열의 여러 링크를 독립 자료로 세지 않는다. 연결 횟수는 각 사실의 입증 횟수가 아니다. 시각 해석이나 체험을 돕는 참고 자료도 포함한다. 같은 도면이 도로 49개에 반복 연결되어도 별도 측량점이 생기지는 않는다.
 
 ## 어디가 미확인인가
 
@@ -10,6 +10,7 @@
 
 | 분류 | 확인 | 추정 | 연출 | 미확인 | 계 |
 |---|---:|---:|---:|---:|---:|
+| [3단지 옛 물길 위치 비교](../data/site.json) | 1 | 2 | 1 | 1 | 5 |
 | [단지 배치](../data/plan.json) | 0 | 53 | 48 | 35 | 136 |
 | [주거동 유형](../data/architecture.json) | 0 | 1 | 0 | 0 | 1 |
 | [해석과 제외 범위](../data/interpretations.json) | 0 | 0 | 8 | 1 | 9 |
@@ -25,7 +26,7 @@
 | [시간 여행](../data/eras.json) | 3 | 1 | 0 | 0 | 4 |
 | [잠실섬의 지형과 사건](../data/river-history.json) | 16 | 15 | 6 | 1 | 38 |
 | [물길 표시 도형](../data/river-display.json) | 0 | 0 | 16 | 0 | 16 |
-| **전체** | 39 | 72 | 116 | 37 | 264 |
+| **전체** | 40 | 74 | 117 | 38 | 269 |
 
 상태는 항목이 다루는 주장에 대한 판단이다. 예를 들어 사진의 촬영 연도는 확인할 수 있어도 1975년 건물의 색과 창틀 치수는 알 수 없다. 강도는 0~100의 편집 판단이다. 통계적 확률과 구별한다.
 
@@ -35,7 +36,7 @@
 
 | 계열 | 자료 | 생산·사건 연도 | 식별자 | 연결 수 |
 |---|---|---|---|---:|
-| `seoul-jamsil-1975` | S01 [잠실단지배치도](https://archives.seoul.go.kr/upload/contents/2021/1028/095236.jpg) | 1975 | `plan75` | 154 |
+| `seoul-jamsil-1975` | S01 [잠실단지배치도](https://archives.seoul.go.kr/upload/contents/2021/1028/095236.jpg) | 1975 | `plan75` | 155 |
 | `seoul-jamsil-1975` | S02 [전시 기록 이야기 #2 · 잠실주공아파트](https://archives.seoul.go.kr/post/1981) | 2021 | `seoul` | 15 |
 | `seoul-jamsil-1975` | S03 [잠실주공아파트 · 건축과 재건축](https://archives.seoul.go.kr/contents/jamsiljugong) | 1976 | `seoul76` | 75 |
 | `masterplan-1974` | S04 [잠실지구 종합개발 기본계획 · 아파트 지구 조감도](https://theme.archives.go.kr/next/images/olympic88/archive/mf1745-10084.png) | 1974 | `bird74` | 3 |
@@ -69,11 +70,11 @@
 | `donga-reconstruction-2001` | S32 [재건축 여기 15 · 잠실 주공3단지](https://www.donga.com/news/amp/all/20010606/7699338/1) | 2001 | `press01` | 0 |
 | `mk-field-report-1977` | S33 [부동산 패트롤 22 · 아파트단지 잠실](https://www.mk.co.kr/news/economy/356341) | 1977 | `press77` | 5 |
 | `son-jamsil-memoir` | S34 [서울 만들기 32 · 잠실 아파트단지 탄생](https://www.joongang.co.kr/article/244825) | 회고 | `garden` | 18 |
-| `ngii-jamsil-1969` | S35 [잠실섬 일대 항공사진](https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002870031&SRS_CD=0000015538) | 1969 | `air69` | 15 |
-| `sma-grid-1969` | S36 [서울특별시기본계획 가로망도](https://archives.seoul.go.kr/contents/mapthehan) | 1969 | `grid69` | 17 |
+| `ngii-jamsil-1969` | S35 [잠실섬 일대 항공사진](https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002870031&SRS_CD=0000015538) | 1969 | `air69` | 16 |
+| `sma-grid-1969` | S36 [서울특별시기본계획 가로망도](https://archives.seoul.go.kr/contents/mapthehan) | 1969 | `grid69` | 18 |
 | `sma-model-1970` | S37 [잠실지구 종합개발계획 모형](https://archives.seoul.go.kr/contents/environment) | 1970 | `model70` | 1 |
-| `sma-fi83983` | S38 [잠실지구공유수면매립(면허.실시계획인가) · FI83983](https://archives.seoul.go.kr/aggregation/83983) | 1970 | `permit70` | 1 |
-| `jamsil-block-197104` | S39 [잠실 하중도 물막이 공사](https://www.songpa.go.kr/child/contents.do?key=3614) | 1971 | `block71` | 13 |
+| `sma-fi83983` | S38 [잠실지구공유수면매립(면허.실시계획인가) · FI83983](https://archives.seoul.go.kr/aggregation/83983) | 1970 | `permit70` | 2 |
+| `jamsil-block-197104` | S39 [잠실 하중도 물막이 공사](https://www.songpa.go.kr/child/contents.do?key=3614) | 1971 | `block71` | 14 |
 | `jamsil-block-197104` | S40 [잠실섬이 육지가 되는 순간](https://archives.seoul.go.kr/contents/environment) | 1971 | `closure71` | 11 |
 | `nak-bb0281800` | S41 [공유수면매립면허(잠실지구) · BB0281800](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200801823426&rc_ritem_no=&sitePage=) | 1971 | `draw71` | 1 |
 | `sma-fi337` | S42 [공유수면매립면허실시계획인가에따른협의 · IT58695](https://archives.seoul.go.kr/item/58695) | 1971 | `consult71` | 1 |
@@ -85,14 +86,17 @@
 | `nak-ba0859669` | S47 [잠실토지구획정리사업계획인가신청](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200600082827&rc_ritem_no=000000000001&sitePage=0-0-0) | 1973 | `apply73` | 2 |
 | `nak-ba0859669` | S48 [잠실토지구획정리사업계획인가신청서보완](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200600082827&rc_ritem_no=000000000003&sitePage=0-0-0) | 1973 | `amend73` | 2 |
 | `nak-ba0859669` | S49 [서울잠실지구토지구획정리사업시행인가신청](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200600082827&rc_ritem_no=000000000009&sitePage=0-0-0) | 1973 | `request73` | 2 |
-| `ngii-jamsil-1974` | S50 [아파트, 대체되다 · 송파구 잠실동 1974 패널](https://www.arko.or.kr/pavilion/10pavilion/pdf/artist3.pdf#page=6) | 1974 | `view74` | 5 |
+| `ngii-jamsil-1974` | S50 [아파트, 대체되다 · 송파구 잠실동 1974 패널](https://www.arko.or.kr/pavilion/10pavilion/pdf/artist3.pdf#page=6) | 1974 | `view74` | 6 |
 | `yeongjin-seoul-1974` | S51 [개정서울특별시전도 · 서14466](https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY785&fileId=H-TRNS-67535-785&fileSn=300&type=C&upperNodeId=CTGRY785) | 1974 | `city74` | 6 |
 | `jamsil-approval-1974` | S52 [서울특별시잠실지구토지구획정리사업시행인가](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200600082873&rc_ritem_no=000000000006&sitePage=1-2-1) | 1974 | `approve74` | 1 |
 | `jamsil-approval-1974` | S53 [서울잠실지구토지구획정리사업시행인가 · 건설부공고 제125호](https://theme.archives.go.kr/next/gazette/viewGazetteDetail.do?actionType=keyword&gazetteEventId=0028069689) | 1974 | `gazette74` | 1 |
 | `jamsil-approval-1974` | S54 [잠실지구토지구획정리사업시행공고 · IT62876](https://archives.seoul.go.kr/item/62876) | 1974 | `notice74` | 1 |
 | `sma-rail-1975` | S55 [도시고속철도 시설결정요청 · 잠실 부분](https://archives.seoul.go.kr/contents/mapthehan) | 1975 | `grid75` | 1 |
 | `nak-ba0105800` | S56 [공유수면매립준공인가(잠실지구)](https://www.archives.go.kr/next/newsearch/showDetailPopup.do?rc_code=1310377&rc_rfile_no=200300873872&rc_ritem_no=000000000001&sitePage=1-2-1) | 1978 | `finish78` | 1 |
-| `heritage-seokchon` | S57 [석촌호수 · 북쪽과 남쪽 물길](https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=2565) | 1971 | `riverNames` | 7 |
+| `heritage-seokchon` | S57 [석촌호수 · 북쪽과 남쪽 물길](https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=2565) | 1971 | `riverNames` | 9 |
+| `hani-20050213` | S59 [뽕밭이 ‘콘크리트숲’으로](https://news.nate.com/view/20050213n05273) | 2005 | `siteCourse` | 2 |
+| `osm-seoul` | S60 [서울 도로·주거지·공원과 호수](https://www.openstreetmap.org/relation/6114970) | 2025 | `siteOsm` | 3 |
+| `si-2004-pr04` | S61 [서울의 위성영상 비교 · 그림 3.8 및 3.11](https://www.si.re.kr/sites/default/files/2004-PR-04_0.pdf#page=32) | 2004 | `siteCorona` | 1 |
 
 ## 물길 전시 후보 대조
 
@@ -130,6 +134,16 @@
 ## 항목별 판독 메모
 
 위 자료의 S번호로 대조한다. 계열은 해당 행에 연결된 서로 다른 자료 계열 수다. 형상과 도식 좌표는 각 분류에 링크한 JSON에서 확인할 수 있다.
+
+### [3단지 옛 물길 위치 비교](../data/site.json)
+
+| 모형·기록 ID | 시기 · 종류 | 상태 · 강도 | 자료 | 계열 | 메모 |
+|---|---|---|---|---:|---|
+| `site-fit` | 1975 / 2025 · 3단지 도식과 현대 도로의 임시 대응 | 추정 · 15 | S01 S60 | 2 | 도로의 연결 관계에 따른 가설이다. 현장 측량점은 없다. 검사용 두 지점은 계수 계산에서 제외한다. |
+| `site-modern` | 2025 · 트리지움 주거지와 현대 지물 | 확인 · 90 | S60 | 1 | OSM 수록 형상과 ID를 확인했다. 지적 경계와의 오차는 미확인이다. |
+| `site-course` | 물막이 이전 · 옛 송파강의 위치 단서 | 추정 · 35 | S59 S57 S35 S36 | 4 | 석촌호수에서 옛 신천역 남쪽을 지나 종합운동장 일대에 이른다는 기록이다. 섬은 남쪽 물길의 북측이다. 국지적인 선형은 알 수 없다. |
+| `site-lines` | 1969~1971.4 물막이 전 · 송파강 경로 가설 A와 B | 체험용 연출 · 0 | S59 S60 S57 | 3 | 현대 지물의 꼭짓점을 연결한 가정이다. 두 선의 간격은 경로 선택에 따른 차이만 나타낸다. 옛 물가, 강폭, 신뢰구간을 나타내지 않는다. |
+| `site-unknown` | 1969~1974 · 물가와 매립 진행선 | 미확인 · 0 | S38 S39 S61 S50 | 4 | 이 구간의 하폭, 물가, 매립선, 절대 위치 오차는 미확인이다. 매립기에는 물막이 전 경로를 참고선으로만 남긴다. |
 
 ### [단지 배치](../data/plan.json)
 

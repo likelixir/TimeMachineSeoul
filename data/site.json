@@ -1,0 +1,49 @@
+{
+  "origin": [127.0895, 37.5098],
+  "alignment": {
+    "id": "site-fit", "title": "3단지 도식과 현대 도로의 임시 대응", "era": "1975 / 2025",
+    "source_ids": ["plan75","siteOsm"], "evidence_status": "inferred", "confidence": 0.15,
+    "notes": "도로의 연결 관계에 따른 가설이다. 현장 측량점은 없다. 검사용 두 지점은 계수 계산에서 제외한다.",
+    "geometry": [
+      {"node":2957013438,"model":[-270,-294],"title":"올림픽로 · 석촌호수로","fit":true},
+      {"node":2957014636,"model":[128,-304],"title":"올림픽로 · 잠실로","fit":true},
+      {"node":3240699901,"model":[262,256],"title":"삼전로 · 석촌호수로","fit":true},
+      {"node":765257940,"model":[638,-156],"title":"잠실로 · 삼학사로","fit":true},
+      {"node":732439631,"model":[144,-140],"title":"삼전로 · 잠실로","fit":false},
+      {"node":765257944,"model":[652,242],"title":"석촌호수로 · 삼학사로","fit":false}
+    ]
+  },
+  "modern": {
+    "id":"site-modern","title":"트리지움 주거지와 현대 지물","era":2025,
+    "source_ids":["siteOsm"],"evidence_status":"verified","confidence":0.9,
+    "notes":"OSM 수록 형상과 ID를 확인했다. 지적 경계와의 오차는 미확인이다.",
+    "geometry":{
+      "block":[408473617,408473618,913545217],
+      "lake":[636500726,59170771,714737957],
+      "stadium":408436814,"park":73581553,"school":477689889,"stream":768407483,
+      "station":[1013477005,1013477006],
+      "roads":[70998360,476232891,476471361,1022445070,218899413,70998326,1022445071,476097962,1142111577,1022231186,61225073]
+    }
+  },
+  "course": {
+    "id":"site-course","title":"옛 송파강의 위치 단서","era":"물막이 이전",
+    "source_ids":["siteCourse","riverNames","air69","grid69"],"evidence_status":"inferred","confidence":0.35,
+    "notes":"석촌호수에서 옛 신천역 남쪽을 지나 종합운동장 일대에 이른다는 기록이다. 섬은 남쪽 물길의 북측이다. 국지적인 선형은 알 수 없다.",
+    "geometry":null
+  },
+  "hypotheses": {
+    "id":"site-lines","title":"송파강 경로 가설 A와 B","era":"1969~1971.4 물막이 전",
+    "source_ids":["siteCourse","siteOsm","riverNames"],"evidence_status":"illustrative","confidence":0,
+    "notes":"현대 지물의 꼭짓점을 연결한 가정이다. 두 선의 간격은 경로 선택에 따른 차이만 나타낸다. 옛 물가, 강폭, 신뢰구간을 나타내지 않는다.",
+    "geometry":{
+      "A":[[408436814,12],[636500726,50]],
+      "B":[[408436814,12],[477689889,1],[636500726,55]]
+    }
+  },
+  "missing": {
+    "id":"site-unknown","title":"물가와 매립 진행선","era":"1969~1974",
+    "source_ids":["permit70","block71","siteCorona","view74"],"evidence_status":"unknown","confidence":0,
+    "notes":"이 구간의 하폭, 물가, 매립선, 절대 위치 오차는 미확인이다. 매립기에는 물막이 전 경로를 참고선으로만 남긴다.",
+    "geometry":null
+  }
+}
