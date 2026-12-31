@@ -1,17 +1,16 @@
-# TimeMachineSeoul 인수인계 · 잠실주공 3단지
+# TimeMachineSeoul 인수인계 · 잠실섬과 잠실주공 3단지
 
-**2026-12-26 기준** · 다음 목표는 두 동 골목에서 GPU 렌더를 검증하고, 검증한 개선만 가벼운 WebGL 전시에 반영하는 것이다. 현재 GPU 렌더, RunPod 연결, 비용 발생 작업은 수행하지 않았다. 이 문서를 새 작업에 첨부하면 대화 이력 없이 재개할 수 있다. 문서의 상대 경로 기준은 저장소 루트다.
+**2026-12-31 기준** · 첫 화면은 1975년 계획 전시다. 시간 여행에서 1970~1974년 물길 전시를 열 수 있다. 두 장면 모두 외부 GPU 없이 작동한다. RunPod 실행·결과 회수 이력은 없다. 문서의 상대 경로는 저장소 루트 기준이다.
 
 ## 1. 출발점
 
 | 구분 | 확인한 내용 |
 |---|---|
-| 소스 | [likelixir/TimeMachineSeoul](https://github.com/likelixir/TimeMachineSeoul) 공개 저장소, 기본 브랜치 `main`, [기준 커밋 bbf79cf](https://github.com/likelixir/TimeMachineSeoul/commit/bbf79cf3f955b9607d5fc6e90673aea6e927d0e1) |
-| 전시 | [GitHub Pages](https://likelixir.github.io/TimeMachineSeoul/) · 정적 파일 브랜치 `gh-pages`, [48c0c31](https://github.com/likelixir/TimeMachineSeoul/commit/48c0c311317661913ac6abcbb12255090d768fa1) |
-| 확인 수준 | 사용자가 공개 전환 및 Pages 설정을 완료했다. GitHub API에서 공개·Pages 활성화, [배포 성공과 커밋](https://github.com/likelixir/TimeMachineSeoul/actions/runs/51909128563)을 확인했다. 하위 경로 빌드는 로컬 Chromium에서 로딩했다. 외부 주소의 실시간 화면은 이 환경에서 직접 확인하지 못했다. |
+| 소스 | [최신 main](https://github.com/likelixir/TimeMachineSeoul/tree/main)에서 시작한다. 지형 구현과 자동 배포를 함께 검증한 [5a840c3](https://github.com/likelixir/TimeMachineSeoul/commit/5a840c3)는 비교용 기준이다. |
+| 전시 | [GitHub Pages](https://likelixir.github.io/TimeMachineSeoul/) · [게시된 소스 SHA](https://likelixir.github.io/TimeMachineSeoul/version.txt) · [기준 실행 성공](https://github.com/likelixir/TimeMachineSeoul/actions/runs/52911998844) |
 | 후속 작업 | 새 작업의 저장소 루트에서 `git status -sb`, `git remote -v`, `git log -1 --oneline`, `git ls-remote --heads origin`을 확인한다. 민감한 원격 주소는 보고서에서 가린다. 최신 이력이 다르면 차이를 검토하고 보존한다. 기존 작업 공간의 `.work`, 설치 파일 및 실행 중인 서버는 승계되지 않을 수 있다. |
 
-이 문서와 [환경 설정 프롬프트](docs/prompts/01-RUNPOD.md), [개발 재개 프롬프트](docs/prompts/02-RESUME.md)는 위 기준 커밋 이후에 작성했다. 새 작업에서는 저장소 루트의 [통합 프롬프트](TimeMachineSeoul-START.txt)를 바로 읽거나 내용을 복사해 사용한다. 새 작업은 소스 브랜치에서 시작하며 `gh-pages`에는 배포 결과만 둔다. 기존 푸시·배포 승인을 다음 변경의 승인으로 간주하지 않는다.
+이 문서와 [환경 설정 프롬프트](docs/prompts/01-RUNPOD.md), [개발 재개 프롬프트](docs/prompts/02-RESUME.md)를 함께 참고한다. 새 작업에서는 저장소 루트의 [통합 프롬프트](TimeMachineSeoul-START.txt)를 바로 읽거나 내용을 복사해 사용한다. 새 작업은 소스 브랜치에서 시작하며 `gh-pages`에는 배포 결과만 둔다. 기존 푸시·배포 승인을 다음 변경의 승인으로 간주하지 않는다.
 
 ## 2. 전시에서 지켜야 할 사실
 
@@ -22,12 +21,29 @@
 - 도식과 원도 파일의 네 기준점 대조는 세 점으로 맞추고 한 점으로 검사한다. 측량 정확도는 미확인이다. 권리가 불분명한 원도는 링크만 제공하고 관람자 파일은 브라우저 메모리에서만 처리한다. 외부 GPU로 보내지 않는다. 이용 조건을 확인한 1996년 사진 네 장, 2005년 사진 한 장은 귀속 고지와 해시를 유지한다.
 - 객체에는 `id, era, geometry, source_ids, evidence_status, confidence, notes`를 유지한다. `verified / inferred / illustrative / unknown`을 구분하며 같은 기록의 재게시는 중복 집계하지 않는다. [자료·권리](SOURCES.md), [판독표](docs/PLAN.md), [연결 대장](docs/EVIDENCE.md), [수정 절차](RECONSTRUCTION.md)를 먼저 읽는다.
 
+### 1970~1974년 물길 전시
+
+**시간 여행 → 잠실섬과 물길의 변화**에서 시점을 바꾸면 카메라가 유지된다. 여섯 시점에 지형은 다섯 종류다. [같은 구도 비교](docs/river/index.html)와 [사료별 판독 근거](docs/RIVER.md)를 함께 확인한다.
+
+| 선택 | 화면과 해석의 한계 |
+|---|---|
+| 1970 봄~여름 | 1969년 가로망도와 항공사진 축소본을 참고해 북쪽 신천강과 남쪽 송파강 사이에 잠실섬을 배치했다. 모래톱과 밭의 경계는 추정이다. |
+| 1971 물막이 전·후 | 남동쪽을 막은 뒤에도 서쪽에 물이 남는다. 송파구 4월 15일과 서울기록원 16일 등 기록 차이로 4월 중순으로 표현했다. 6월 시행명령은 별도 사건이다. |
+| 1972 | 7월 1일 잠실대교 준공식 이후를 표현했다. 교각 위치와 매립 진행선은 미확인이다. |
+| 1973 | 신청·보완·시행인가 신청을 구별한다. 현장 형태는 미확인이므로 1972년 참조 화면을 명시한다. 중간 지형을 보간하거나 지형이 그대로였다고 단정하지 않는다. |
+| 1974 | 한국문화예술위원회 비교 도판 인쇄 80쪽의 어두운 만곡부는 잔존 수면 후보다. ‘현황 추정’과 ‘계획 가로’를 따로 전환한다. 계획선만으로 개통을 확정하지 않는다. |
+
+- 사건의 확인 여부와 위치·높이·시기의 근거를 따로 판단한다. ‘추정·연출 숨기기’로 도형을 가려도 기록을 읽을 수 있어야 한다. 광역 모형에 실측 좌표·수직기준이 없어 거리, 매립 면적, 수심, 동별 물·땅 판정을 제공하지 않는다. 1975년 3단지 도식은 나란히 비교한다. 앞서 설명한 단지 내부 네 기준점을 광역 정합에 재사용하지 않는다.
+- [후보 검토](data/river-review.json)는 22건·16계열이다. 기존 34자료에 후보 22건과 보조 2건을 더했다. [역사 데이터](data/river-history.json)의 사건 16건·지형 16건·시점 6개와 [표시 데이터](data/river-display.json)의 무단위 도형을 분리한다. 지형의 `geometry: null`을 유지하고 표시용 도형은 `recordId`로 연결한다.
+- 다음 조사에서는 1972년 항공사진 03~26의 색인도·촬영대장부터 확인한다. 22·25번도 원판과 대상지 포함 여부가 미확인이다. FI83983·BB0281800의 현황·면허·준공 도면, 1973년 부리도 촬영 방향과 1974년 원판을 대조한다. 이용 조건을 확인하고 독립 검증점의 잔차와 최대 오차를 기록한 뒤 중첩 여부를 판단한다. 권리 미확인 이미지는 링크와 판독 기록만 남긴다.
+
 ## 3. 실행과 검증
 
 Node 24.22.3, npm 11.19.1로 검증했다. 기본 웹 실행에는 Blender나 외부 GPU가 필요 없다.
 
 ```sh
 npm ci
+node scripts/river-records.mjs
 npm run validate
 node scripts/evidence-index.mjs
 npm run build
@@ -36,7 +52,7 @@ npm run dev -- --strictPort
 
 개발 서버는 127.0.0.1:5173이다. 테스트는 별도 터미널에서 `npm run test:e2e`로 실행한다. 이 명령은 4173이 비어 있어야 한다. Chromium이 없으면 Playwright 지원 브라우저를 준비하거나 `CHROMIUM_PATH`를 지정한다. 기존 서버를 임의로 종료하거나 브라우저 샌드박스를 끄지 않는다.
 
-- **이번 인수인계에서 재검증**한 값은 테스트 9파일 50개 통과, 오류 주입 14개 검출, 대장 210항목·34자료·24계열 일치다. **기존 배포 검증**은 [E2E 15개 통과](docs/bench/e2e-player.txt), [화면 크기 19종 63건](docs/bench/sizes.json), [단독 설치·빌드](docs/bench/final-clean.txt)다.
+- 기준 검증은 단위 테스트 10파일 58개, 오류 주입 14개, 대장 264항목·58자료·41계열, E2E 18개(기존 15개와 물길 3개)다. 물길만 재검사할 때는 `npm run test:e2e -- island`를 실행한다. 캡처를 갱신할 때만 앞에 `RIVER_CAPTURE=1`을 붙인다.
 - [CPU 성능 기록](docs/bench/summary.json)은 Chromium 156 SwiftShader, DPR 1, 세 번의 중앙값이다. 1440×900 균형은 첫 3D 4.087초와 첫 도보 20.97fps, 390×844 낮음은 2.942초와 26.62fps였다. 이동 중 해상도를 낮추며 정지 후 복구한다. 실제 휴대전화와 하드웨어 GPU 검증은 남았다.
 - [README](README.md), [작업 기록](PROGRESS.md), [검증 이력](QA.md), [독립 검토](docs/INDEPENDENT_REVIEW.md), [사진첩](docs/gallery.html), [26초 영상](docs/walk.mp4)을 참조한다. 영상은 고정 시간 간격으로 그린 520프레임이며 실시간 벤치마크와 분리한다.
 
@@ -48,7 +64,22 @@ npm run dev -- --strictPort
 | 3D | `src/scene/slice.ts`, `housing.ts`, `district.ts`, `surfaces.ts`, `light.ts`, `vegetation.ts`. 두 동으로 시험 후 확장한다. 근거리 창호와 난간, 중·원거리 LOD, 인스턴싱과 차폐를 구분한다. |
 | 이동·성능 | `src/scene/controller.ts`, `movement.ts`, `adaptive.ts`, `lod.ts`. WASD, 터치 조이스틱, 충돌, 조감도, 3단계 화질, 낮·해질녘을 보존한다. |
 | 해설 | `src/ui/`, `data/routes.json`, `tour.json`, `photos.json`, `offer.json`. 6코스·18해설·35개 선택 소품, 9개 시설, 49개 길, 1975·1996·2005·현재 비교를 확인한다. 주변 1·2·4단지는 개략 경계다. |
-| 배포 | `npm run build -- --base=/TimeMachineSeoul/ --outDir=.work/pages-root/TimeMachineSeoul` 후 출력 루트에 `.nojekyll`을 둔다. 상위 폴더에서 정적 서버를 열어 하위 경로의 글꼴, 사진, 텍스처와 도보 전환을 확인한다. `main` 변경이 자동으로 이 빌드를 게시한다고 가정하지 않는다. |
+| 물길 | `src/river/model.ts`, `terrain.ts`, `view.ts`, `worker.ts`, `exhibit.ts`, `river.css`. WebGL2와 2D 대체 화면, 가로 화면 표지와 조작부 간격, 1975년 복귀는 `tests/river.test.ts`, `tests/island.e2e.mjs`로 점검한다. |
+| 배포 | [pages.yml](.github/workflows/pages.yml)과 [실행 목록](https://github.com/likelixir/TimeMachineSeoul/actions/workflows/pages.yml)을 확인한다. |
+
+### main 푸시부터 공개 확인까지
+
+1. 문서만 바꿔도 `main` 푸시가 자동 배포를 시작한다. 수동 실행도 main에서 진행한다. 같은 그룹의 새 실행은 진행 중인 실행을 취소한다.
+2. Ubuntu 24.04와 Node 24에서 네 작업이 각각 `npm ci`, 근거 대장 대조, `npm run validate`를 실행한다. 샌드박스를 켠 Chrome으로 E2E를 4분할한다. 첫 작업이 `npm run build -- --base=/TimeMachineSeoul/`로 만든 dist를 site 아티팩트로 올린다. 네 작업이 모두 성공해야 배포 단계가 열린다.
+3. 배포 직전 원격 main SHA를 대조한다. Pages 설정은 **gh-pages 브랜치 루트**다. 워크플로가 .nojekyll과 기존 CNAME을 보존하며 결과물을 동기화하고 Pages 빌드 API를 호출한다. gh-pages를 직접 편집하거나 별도 배포를 병행하지 않는다.
+4. 공개 version.txt는 **main 소스 SHA**를 담는다. Pages 빌드의 커밋은 gh-pages의 게시 커밋이다. 배포 작업은 공개 SHA와 첫 페이지 HTML이 빌드와 일치해야 성공한다. 테스트 실패 시 게시 단계는 건너뛴다. 게시 도중 실패했다면 아래 명령으로 해당 실행과 Pages 상태를 확인하고 공개 버전도 대조한다.
+
+```sh
+git ls-remote origin refs/heads/main refs/heads/gh-pages
+gh run list --workflow pages.yml --commit "$(git rev-parse HEAD)"
+gh api repos/likelixir/TimeMachineSeoul/pages/builds/latest --jq '[.status,.commit]'
+curl -fsSL "https://likelixir.github.io/TimeMachineSeoul/version.txt?v=$(git rev-parse HEAD)"
+```
 
 ## 5. GPU 작업의 출발점
 
@@ -65,7 +96,7 @@ npm run dev -- --strictPort
 
 기본 추가 비용은 **0원**이다. 환경에 RunPod 도구가 보여도 실제 GPU 할당, 유료 사용, 외부 업로드를 허가한 것은 아니다. 별도 승인 전에는 생성·기동·과금·자료 전송·배포를 진행하지 않는다. 기존 Pod 역시 사용자 소유와 사용 허가를 확인한다. 비밀값은 채팅, 로그, 코드, Vite 공개 변수에 넣지 않는다. 승인받은 실행도 작업 종료와 잔여 스토리지 비용을 확인한다. 타인의 자원이나 기존 볼륨은 건드리지 않는다.
 
-추천 순서는 환경 진단 → CPU 호환 장치 선택과 테스트 → 승인 후 두 동 비교 → 검증한 베이크만 웹에 반영 → 실제 GPU·휴대전화 QA다. 역사 연구는 고해상도 원표 독립 판독, 주거열과 중정형 배치 검토, 초기 입면 사진 순으로 진행한다. 변경마다 `PROGRESS.md`, `QA.md`와 로컬 커밋을 남긴다.
+GPU 개선을 요청받은 경우 추천 순서는 환경 진단 → CPU 호환 장치 선택과 테스트 → 승인 후 두 동 비교 → 검증한 베이크만 웹에 반영 → 실제 GPU·휴대전화 QA다. 역사 연구는 고해상도 원표 독립 판독, 주거열과 중정형 배치 검토, 초기 입면 사진 순으로 진행한다. 변경마다 `PROGRESS.md`, `QA.md`와 로컬 커밋을 남긴다.
 
 ## 7. RunPod 데이터 저장 및 회수 정책
 
