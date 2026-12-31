@@ -16,7 +16,11 @@ jobs:
   test:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,26 +32,66 @@ jobs:
       - run: npm ci
       - run: node scripts/evidence-index.mjs
       - run: npm run validate
-      - run: npx playwright install --with-deps chromium
-      - name: Test the production build in Chromium
-        run: |
-          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
-          npm run test:e2e
+      - name: Check runner Chrome version
+        run: google-chrome --version
+      - name: Test the production build in sandboxed Chrome
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run test:e2e -- --fully-parallel --workers=1 --shard=${{ matrix.shard }}/4
       - name: Build with Pages project path
+        if: matrix.shard == 1
         run: npm run build -- --base=/TimeMachineSeoul/
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@v7
+        if: matrix.shard == 1
         with:
-          path: dist
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
     needs: test
     runs-on: ubuntu-24.04
+    timeout-minutes: 12
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish tested site
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: build
+      - name: Publish the verified build and check the public URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test -s build/index.html
+          test -f site/.nojekyll
+          touch build/.nojekyll
+          echo "$GITHUB_SHA" > build/version.txt
+          rsync -a --delete --exclude='.git' --exclude='CNAME' build/ site/
+          git -C site add -A
+          if ! git -C site diff --cached --quiet; then
+            git -C site -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish main $GITHUB_SHA"
+            git -C site push origin HEAD:gh-pages
+          fi
+          # GITHUB_TOKEN pushes do not themselves trigger a Pages build.
+          gh api --method POST "$repo/pages/builds"
+          url="https://likelixir.github.io/TimeMachineSeoul/"
+          for attempt in {1..50}; do
+            if curl -fsSL --max-time 10 "${url}version.txt?v=$GITHUB_SHA" | grep -Fxq "$GITHUB_SHA" &&
+               curl -fsSL --max-time 10 "${url}?v=$GITHUB_SHA" | cmp -s - build/index.html; then
+              echo "Published [$GITHUB_SHA]($url)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Could not verify the published revision"
+          exit 1
