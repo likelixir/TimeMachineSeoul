@@ -8,6 +8,18 @@
 
 ![3단지 조감도와 탐험 인터페이스](docs/screenshots/aerial.png)
 
+## 잠실섬과 물길의 변화
+
+**시간 여행 → 잠실섬과 물길의 변화**에서 1970년 봄~여름부터 1974년까지 여섯 시점을 고릅니다. **1971 물막이 전**에서 지형 기록 옆의 조준 버튼을 누른 다음 **물막이 직후**를 고르면 같은 위치에서 흐름이 끊기는 곳을 볼 수 있습니다. 연도 버튼에 초점을 두면 좌우 방향키로 시점을 바꿉니다.
+
+![1971년 남쪽 물막이 직후 개념도](docs/river/1971-after.jpg)
+
+- 지형이나 표지를 누르면 근거가 열립니다. 지형 목록에서 키보드로도 선택할 수 있습니다. **시기별 기록**은 사건을, 범례의 색 버튼은 해당 지형의 표시를 제어합니다. **추정·연출 숨기기**를 고르면 측량값 없는 지형을 감추고 사료 해설만 남깁니다.
+- **사선·조감**으로 기울기를 바꾸고, 드래그·방향키로 이동합니다. 휠·두 손가락·+/−로 확대하거나 축소하고 Home으로 위치를 초기화합니다. WebGL 2가 없으면 같은 자료의 2D 조감도와 사료를 이용할 수 있습니다.
+- **1973년 현황은 미확인**입니다. 1972년 참고도를 유지합니다. 1974년은 **현황 추정**과 **계획 가로**를 따로 켤 수 있습니다. **도식 비교**는 별도 좌표의 1975년 계획을 나란히 보여 줍니다. ‘1975년으로’는 첫 장면으로, Esc나 닫기 버튼은 시간 여행 패널로 돌아갑니다.
+- **사료실 → 물길**로 관련 자료 27건을 모아 볼 수 있습니다. 사료 ID `air72p22`나 계열 `songpa-air-1972`로도 검색됩니다.
+- [같은 카메라의 캡처 비교](docs/river/index.html) · [연도별 열람 결과와 한계](docs/RIVER.md) · [1971년 물막이 전](docs/river/1971-before.jpg) · [1973년 참고도](docs/river/1973.jpg) · [1974년 현황](docs/river/1974.jpg) · [계획 비교](docs/river/1974-plan.jpg) · [휴대전화](docs/river/mobile.jpg)
+
 ## 빠른 시작
 
 **바로 관람하기**. 실행본 `TimeMachineSeoul-web.zip`을 풀고 `dist`와 `scripts`가 있는 폴더에서 아래 명령을 실행합니다. npm 설치가 필요 없습니다. [로컬 전시 열기](http://127.0.0.1:4173/) · [Python 및 Windows 실행법](docs/LOCAL.txt)
@@ -113,11 +125,16 @@ npm run test:e2e
 
 저장된 최종 캡처와 검증 로그는 `python3 scripts/check-delivery.py`로 확인합니다. 사진첩은 `python3 scripts/package-gallery.py`로 다시 만듭니다. Python 3.10 이상을 권장합니다. Pillow가 있으면 이미지 해독과 색 분포도 확인합니다.
 
+### 물길 전시 검사와 캡처
+
+`node scripts/river-records.mjs`로 22건과 표시 도형의 연결을 검사합니다. `npm run test:e2e -- island`는 물길 전시의 브라우저 검사 3건을 실행합니다. `RIVER_CAPTURE=1 npm run test:e2e -- island`로 같은 카메라의 검토 화면을 `docs/river/`에 다시 저장할 수 있습니다. 이 폴더의 `index.html`은 표지 없는 비교용 캡처를 사용합니다. `node scripts/river-gallery.mjs 비교.html`로 한 파일에 묶습니다. 비교용 지형도 다시 캡처하려면 빌드 후 `npm run preview`로 4173번을 열고 다른 터미널에서 `node scripts/river-gallery.mjs 비교.html --capture`를 실행합니다.
+
 ## 프로젝트 안내
 
 | 경로 | 내용 |
 |---|---|
 | [data/](data) | 배치, 건축 유형, 사료, 사진, 해석, 코스와 시대별 자료 |
+| [src/river/](src/river) | 광역 지형의 사료 연결, 물길 생성, WebGL·2D 비교와 시간축 |
 | [src/scene/](src/scene) | Three.js 장면, 충돌, 이동, 거리별 형상, 조명과 재질 |
 | [src/ui/](src/ui) | 한국어 화면, 도식 겹치기, 기록·사진·생활사 패널 |
 | [scripts/](scripts) | 좌표 갱신, 자산 생성, CPU 렌더 및 브라우저 검증 |
@@ -125,6 +142,6 @@ npm run test:e2e
 | [public/](public) | 자체 제작 재질과 글꼴 부분집합, 허가된 사진 공개본, [이용 고지](public/THIRD_PARTY.txt) |
 | [docs/](docs) | 반복 기록과 측정치, 독립 검토, 비교 페이지, 캡처 |
 
-[사료와 모형 연결 대장](docs/EVIDENCE.md)에서 210개 항목의 근거와 판독 메모를 볼 수 있습니다. `node scripts/evidence-index.mjs --source photo96alley`는 사진에서 해당 사진을 참고한 항목으로, `node scripts/evidence-index.mjs --object unknown-A4`는 모형에서 원자료로 찾아갑니다.
+[사료와 모형 연결 대장](docs/EVIDENCE.md)에서 264개 항목의 근거와 판독 메모를 볼 수 있습니다. `node scripts/evidence-index.mjs --source photo96alley`는 사진에서 해당 사진을 참고한 항목으로, `node scripts/evidence-index.mjs --object unknown-A4`는 모형에서 원자료로 찾아갑니다.
 
 새 자료의 반영 절차는 [RECONSTRUCTION.md](RECONSTRUCTION.md), 출전과 조건은 [SOURCES.md](SOURCES.md)에 있습니다. 원도·광고·기사의 이미지 파일을 이 저장소에 추가하려면 개별 이용 조건을 먼저 확인하세요.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잠실섬의 물길 비교 · TimeMachineSeoul</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#24332f;font:16px/1.7 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.035em}
+main{max-width:1060px;margin:auto;padding:24px 22px 44px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+em{color:#9a3924;font:bold 17px Georgia,serif}
+h1{margin:4px 0 12px;font:700 32px/1.3 serif;letter-spacing:-.07em}
+h2{font-size:18px;line-height:1.4;margin:0}
+p{margin:8px 0}
+small{font-size:13px;color:#54645d}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 11px}
+button{font:inherit;font-size:14px;border-radius:7px;border:1px solid #c4cbc2;background:transparent;color:inherit;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{color:#fff;background:#22514a;border-color:transparent}
+#pair{display:flex;justify-content:space-between;gap:15px;font-size:15px;padding:6px 0}
+#pair b:last-child{text-align:right;color:#9a3924}
+.stage{position:relative;aspect-ratio:1034/732;overflow:hidden;border-radius:10px;isolation:isolate;--edge:50%;box-shadow:0 2px 10px #33250020}
+.stage img{display:block;position:absolute;top:0;left:0;width:100%;user-select:none;pointer-events:none}
+#cut{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+.bar{position:absolute;left:var(--edge);width:3px;top:0;bottom:0;background:white;transform:translateX(-50%);box-shadow:0 0 5px #1420188c}
+.bar:after{content:'↔';position:absolute;top:82%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:40px;text-align:center;line-height:40px;background:white;color:#173a35;font-size:22px;box-shadow:0 1px 7px #2225}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.stage:focus-within,button:focus-visible{outline:3px solid #c26131;outline-offset:3px}
+article{padding:18px 0;border-bottom:1px solid #c9cbc1}
+@media(min-width:980px) and (min-height:700px){main{max-width:min(1050px,105vh)}}
+@media(max-width:600px){main{padding:16px 12px}header{display:block}h1{font-size:25px}p{font-size:14px}button{font-size:13px;padding:7px}#pair{font-size:13px}nav{margin-top:10px}.bar:after{width:28px;line-height:28px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><em>TimeMachineSeoul</em><h1>잠실섬과 물길의 변화</h1></div><small>지형 변화 개념도 · 위치와 높이 추정</small></header>
+<p>가운데 선을 좌우로 끌거나 방향키로 옮겨 같은 시점에서 본 두 화면을 비교하세요.</p>
+<nav aria-label="비교할 시기"></nav>
+<div id="pair"><b id="a"></b><b id="b"></b></div>
+<div class="stage">
+  <img id="right" alt="">
+  <div id="cut"><img id="left" alt=""></div>
+  <div class="bar"></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="왼쪽 장면의 표시 비율">
+</div>
+<article aria-live="polite"><h2></h2><p id="memo"></p></article>
+<p><small>브라우저 전시의 고정 카메라 캡처를 비교한 화면입니다. 사료 사진과 실측 지형은 포함하지 않습니다. 지형을 직접 확대하거나 사료를 읽으려면 실행본의 ‘시간 여행’에서 물길 전시를 여세요.</small></p>
+</main>
+<script>
+const embedded={}
+const pairs=[
+ ['섬과 매립지','1970','1974','1970년 봄~여름','1974년 현황 추정','사라진 남쪽 물길','넓은 북쪽 강 아래에서 섬을 감싸던 송파강이 짧은 굽이로 남습니다. 1970년은 전년도 축소 항공사진, 1974년은 비교판의 어두운 띠를 참고했습니다.'],
+ ['물막이 전후','1971-before','1971-after','1971년 4월 물막이 전','물막이 직후','물이 사라지기 전에 길이 끊깁니다','오른쪽 아래 흙둑 사이의 틈을 보세요. 송파구는 15일 공사를, 서울기록원은 16일 차단을 설명합니다. 둑의 위치와 높이, 틈의 폭은 전시를 위한 추정입니다.'],
+ ['물막이 확대','opening','closure','1971년 4월 물막이 전','물막이 직후','닫히는 틈을 가까이에서','남동쪽 연결부가 닫힌 뒤에도 둑 서쪽의 물은 남습니다. 두 화면의 카메라 위치와 확대 비율은 같습니다.'],
+ ['다리와 성토','1971-after','1972','1971년 물막이 직후','1972년 7월 이후','북쪽에 다리가 놓이다','1972년 7월 1일 준공식 이후의 잠실대교와 매립 과정을 표현했습니다. 항공사진 원판을 확인하기 전까지 제방과 성토 경계는 가설입니다.'],
+ ['1973년의 공백','1972','1973','1972년 7월 이후','1973년 현황 미확인','같은 지형이 보이는 이유','1973년 계획 변경과 신청 기록으로 그해 현장 공정을 알 수 없습니다. 두 장면은 1972년 참고도를 공유합니다.'],
+ ['현황과 계획','1974','1974-plan','1974년 현황 추정','1974년 계획 가로 추가','땅의 모습과 도시계획을 나란히','7월 계획 조감도를 참고한 점선은 계획 방향을 나타냅니다. 12월 공고 역시 해당 도로가 완성됐다는 근거가 되지 않습니다.']
+]
+const el=id=>document.getElementById(id)
+el('slider').oninput=()=>document.querySelector('.stage').style.setProperty('--edge',el('slider').value+'%')
+pairs.forEach(([label,a,b,first,last,title,note],i)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=()=>{
+    document.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+    el('a').textContent=first;el('b').textContent=last
+    el('left').src=embedded[a]||'plates/'+a+'.jpg';el('right').src=embedded[b]||'plates/'+b+'.jpg'
+    el('left').alt=first;el('right').alt=last
+    document.querySelector('h2').textContent=title
+    el('memo').textContent=note
+    el('slider').value=i===1?73:i===2?43:50;el('slider').oninput()
+  }
+  document.querySelector('nav').append(button)
+})
+document.querySelector('button').click()
+</script>
+</body>
+</html>
