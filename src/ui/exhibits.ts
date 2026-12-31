@@ -5,6 +5,7 @@ import {viewpoints,details,bySource,interpretations,label,numbered,plan,routes,s
 import type {Evidence,Building,RecordMeta,Source} from '../types'
 import photos from '../../data/photos.json'
 import eras from '../../data/eras.json'
+import riverReview from '../../data/river-review.json'
 import {icon,iconButton,external,escape} from './icons'
 import {mapFigure} from './plan'
 import {lengthOf} from '../scene/movement'
@@ -189,6 +190,12 @@ export function timeContent(era:number,index:number) {
     <p class="photo-observation">${p.notes}</p>
     <p class="fineprint"> ${viewpoints.find(v=>v.id===p.target)?.notes} 실제 촬영 좌표와 렌즈는 미확인입니다.</p>`
   return `<div class="era-tabs">${tabs}</div>
+    <button class="river-entry" data-action="river"><svg viewBox="0 0 88 58" aria-hidden="true">
+      <path fill="#bac492" d="M0 0h88v58H0z"/><path fill="#dfcc94" d="m10 22 43-8 25 4-19 26-15 1-27-12z"/>
+      <path d="M-3 24C22 20 17 11 42 13S77 9 92 1M11 18Q20 33 40 35T78 7M16 25Q6 40 8 60" stroke="#3c7982" stroke-width="6" fill="none"/>
+      <path d="M-3 24C22 20 17 11 42 13S77 9 92 1" stroke-width="10" stroke="#3c7982" fill="none"/>
+      <path fill="#7a9151" d="m22 21 13-3 3 11-5 1zM42 20l22-6-9 17H44zM22 37l16 5-2 10-19-9z"/></svg>
+      <span><small>1970 – 1974</small>잠실섬과 물길의 변화</span>${icon('right',18)}</button>
     <article class="story time-story">
       <div class="row"><h2>${heading}</h2>${controls}</div>
       ${era===1?'':`<p>${item.notes}</p>`}${body}
@@ -198,11 +205,12 @@ export function timeContent(era:number,index:number) {
     </article>`
 }
 
+const riverSourceIds=new Set([...riverReview.flatMap(r=>[r.id,...r.link]),'riverNames','bridgeAxis'])
 const lifeSourceIds=['press77','garden','offer16','daily03','energy02','rice75','coal74','coalHoles','coalSpec','sackSpec','market04','shops18']
 export function archiveContent(){
   return `<div class="archive-head">
-    <div class="search">${icon('search',18)}<input id="query" type="search" autocomplete="off" placeholder="기록명, 연도, 기관 검색" aria-label="사료 검색"></div>
-    <div class="filters">${['전체','도면·문헌','사진','생활사'].map((v,i)=>`<button data-filter="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
+    <div class="search">${icon('search',18)}<input id="query" type="search" autocomplete="off" placeholder="기록명, 연도, 기관, ID 검색" aria-label="사료 검색"></div>
+    <div class="filters">${['전체','도면·문헌','사진','생활사','물길'].map((v,i)=>`<button data-filter="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
     <div class="group-links">${rowButton('basis','book','복원 근거') }${rowButton('life','basket','생활 물가')}${rowButton('offer','buildings','분양 공고')}</div>
     <p class="fineprint">한 기록을 여러 곳에 게시한 경우 같은 자료로 보았습니다. 연도는 제작 또는 기록 대상 연도입니다.</p>
   </div><div id="archive-results"></div>`
@@ -211,7 +219,7 @@ function sourceRow(s:Source) {
   const photo=photos.findIndex(p=>p.source_ids.includes(s.id))
   return `<details class="source-row"><summary><span class="year">${s.year}</span>
     <span class="ref-name"><b>${escape(s.title)}</b><small>${escape(s.publisher)}</small></span>${icon('down',17)}</summary>
-    <div class="source-body"><p>${escape(s.summary)}</p><p class="fineprint">${escape(s.access)}<br>${escape(s.rights)}</p><div class="row">
+    <div class="source-body"><p>${escape(s.summary)}</p><p class="fineprint">${escape(s.access)}<br>${escape(s.rights)}<br>사료 ID ${escape(s.id)} · 계열 ${escape(s.group)}</p><div class="row">
     ${photo>=0?`<button class="link-button" data-photo="${photo}">${icon('camera',17)}사진으로 이동</button>`:s.id==='garden'?`<button class="link-button" data-route="garden">꽃밭과 벤치 보기</button>`:s.id==='offer16'?`<button class="link-button" data-action="offer">층별 가격 보기</button>`:s.id==='plan75'?`<button class="link-button" data-action="map">도식과 비교</button>`:'<span></span>'}
     ${external(s.url,'출처 열기','link-button')}</div></div>
   </details>`
@@ -221,7 +229,7 @@ export function archiveResults(query='',filter=0){
   const match=clean(query)
   const records=sources.filter(s=>{
     const category=s.id.startsWith('photo')?2:lifeSourceIds.includes(s.id)?3:1
-    return (!filter||filter===category)&&(!match||clean([s.year,s.publisher,s.summary,s.title,s.access].join(' ')).includes(match))
+    return (!filter||filter===category||filter===4&&riverSourceIds.has(s.id))&&(!match||clean([s.year,s.publisher,s.summary,s.title,s.access,s.id,s.group].join(' ')).includes(match))
   })
   return `<p class="result-count" role="status">링크 ${records.length}건 · 자료 계열 ${new Set(records.map(r=>r.group)).size}개</p>${records.length?records.map(sourceRow).join(''):'<p class="empty">이 검색어와 일치하는 기록이 없습니다.</p>'}`
 }

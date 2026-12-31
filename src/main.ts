@@ -375,6 +375,12 @@ function action(key:string){
     case 'map':case 'time':case 'archive':case 'basis':case 'life':case 'profile':case 'offer':
       if(panel===key)closePanel();else openPanel(key)
       break
+    case 'river':
+      pauseInput()
+      void import('./river/exhibit').then(({openRiver})=>{
+        if(panel==='time')openRiver(()=>{if(ready)reset();else closePanel()})
+      }).catch(()=>notice('물길 전시를 불러오지 못했습니다. 다시 열어 주세요.'))
+      break
     case 'photo-96':timeline(1);break
     case 'photo-prev':timeline(1,(index+3)%4);break
     case 'photo-next':timeline(1,(index+1)%4);break
@@ -504,7 +510,7 @@ ui.modal.addEventListener('click',e=>{
 el<HTMLInputElement>('#markers').onchange=e=>{markers.enabled=(e.target as HTMLInputElement).checked;redraw()}
 el<HTMLInputElement>('#map-mini').onchange=e=>{mini=(e.target as HTMLInputElement).checked;state()}
 document.addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||ui.modal.open)return
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||ui.modal.open||document.querySelector('#river[open]'))return
   if(e.code==='Escape'){
     if(planViewer.marking){planViewer.action('survey-stop');return}
     if(clean)toggleClean()

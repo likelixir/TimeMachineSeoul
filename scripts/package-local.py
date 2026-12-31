@@ -23,8 +23,15 @@ with ZipFile(target, 'w', compression=ZIP_DEFLATED, compresslevel=6) as bundle:
             continue
         assert not src.is_symlink() and not src.name.startswith('.')
         bundle.write(src, prefix + src.relative_to(base).as_posix())
-    for filename in ['scripts/serve.mjs', 'data/sources.json', 'data/offer.json']:
+    # Include the complete local cross-reference and the JSON it links to.
+    for filename in ['scripts/serve.mjs', 'scripts/plan-transform.mjs', 'docs/PLAN.md', 'docs/EVIDENCE.md']:
         bundle.write(base / filename, prefix + filename)
+    for path in sorted((base / 'data').glob('*.json')):
+        assert not path.is_symlink()
+        bundle.write(path, prefix + 'data/' + path.name)
+    research = (base / 'docs/RIVER.md').read_text().replace('../README.md', '../START-KO.txt')
+    research = research.replace(' · [검증 기록](../QA.md)', '')
+    bundle.writestr(prefix + 'docs/RIVER.md', research.encode())
     bundle.write(base / 'docs/LOCAL.txt', prefix + 'START-KO.txt')
     notes = (base / 'SOURCES.md').read_text().replace('](public/records/', '](dist/records/')
     bundle.writestr(prefix + 'SOURCES.md', notes.encode())

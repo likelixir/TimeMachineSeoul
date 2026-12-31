@@ -1,5 +1,5 @@
 import {defineConfig} from '@playwright/test'
-import {browserPath} from './scripts/browser.mjs'
+import {browserPath,softwareArgs} from './scripts/browser.mjs'
 export default defineConfig({
   testDir:'tests',testMatch:/\.e2e\.mjs$/,
   fullyParallel:false,workers:1,retries:0,
@@ -7,7 +7,7 @@ export default defineConfig({
   use:{
     baseURL:'http://127.0.0.1:4173',locale:'ko-KR',
     viewport:{width:1440,height:900},deviceScaleFactor:1,headless:true,
-    launchOptions:{executablePath:browserPath,chromiumSandbox:true},
+    launchOptions:{executablePath:browserPath,chromiumSandbox:true,args:softwareArgs},
     serviceWorkers:'block',screenshot:'only-on-failure',
     actionTimeout:18000,navigationTimeout:50000
   },

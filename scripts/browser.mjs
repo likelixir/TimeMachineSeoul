@@ -1,9 +1,10 @@
 import {chromium} from '@playwright/test'
 import {existsSync} from 'node:fs'
 export const browserPath = process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
+export const softwareArgs=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
 export const base = 'http://127.0.0.1:5173'
 export async function launchBrowser() {
-  return chromium.launch({executablePath:browserPath,headless:true,chromiumSandbox:true})
+  return chromium.launch({executablePath:browserPath,headless:true,chromiumSandbox:true,args:softwareArgs})
 }
 export async function localOnly(page,origin=base) {
   const errors=[]
