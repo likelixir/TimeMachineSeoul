@@ -1,6 +1,6 @@
 # TimeMachineSeoul 작업 기록
 
-**마지막 상태** · [잠실섬과 물길의 변화](#잠실섬과-물길의-변화--2026-12-31)에서 재개한다. 아래 진행 중 표시는 해당 시점의 기록이다. 설치와 조작은 [README](README.md), 연구 보완점은 [다음 조사 순서](RECONSTRUCTION.md#다음-조사-순서)를 본다.
+**마지막 상태** · [3단지 지리좌표 비교](#3단지-지리좌표-비교)에서 재개한다. 아래 진행 중 표시는 해당 시점의 기록이다. 설치와 조작은 [README](README.md), 연구 보완점은 [다음 조사 순서](RECONSTRUCTION.md#다음-조사-순서)를 본다.
 
 모든 시각은 UTC. 2026-12-26 01:12 착수, 최대 05:12 종료. 이 저장소의 work 브랜치에서만 작업한다. 기존 /workspace/ts3d는 도구와 이전 기기 점검 기록으로 보존한다.
 
@@ -200,3 +200,25 @@
 - Chromium SwiftShader에서 표지를 끄고 같은 카메라로 찍은 1972년과 1973년 지형이 바이트 단위로 일치했다. 물막이 확대 전후, 1974년 계획 토글, 모바일, 2D, 배치도 비교를 포함한 캡처와 검토 HTML은 `docs/river/`에 있다. [입구](docs/river/entry.jpg)에서 시간 여행의 물길 카드를 선택한다.
 - `/workspace/TimeMachineSeoul-River-web.zip`을 새 폴더에 풀어 `node scripts/serve.mjs`로 두 번 진입한 뒤 1975년 복귀까지 확인했다. `/workspace/TimeMachineSeoul-River.html`은 비교 전용 파일이다. 마지막 커밋에서 `git archive --format=zip --prefix=TimeMachineSeoul/ -o /workspace/TimeMachineSeoul-River-source.zip HEAD`와 `python3 scripts/check-source.py /workspace/TimeMachineSeoul-River-source.zip`으로 소스 묶음을 재생성·확인한다. 기존 배포와 별도다.
 - 다음 작업은 1972년 항공사진 03~26의 색인도와 원판, FI83983 및 BB0281800의 현황도와 표고 기준, 1973년 독립 촬영 자료, 1974년 비교판의 원영상 순으로 조사한다. 이용 가능 범위와 검증점을 확보하기 전까지 중첩·거리·면적·수심과 동별 판정은 보류한다. 기관 신청이나 결제, 원격 푸시·PR·배포는 하지 않았다.
+
+## 3단지 지리좌표 비교
+
+2026-12-31 UTC, 로컬 `work`에서 `7390b1a`를 기준으로 시작했다. 배포된 전시와 작업본은 구별한다.
+
+1. 서울기록원, 1969년 항공사진 기사와 가로망도 판독 기록, FI83983, 1972년 CORONA 연구보고서, 옛 주민 취재 기사를 대조했다. 원판·신구 대조도·수애선 측량값이 없어 실측 경계 공개를 보류했다. 미국 육군 지도 뚝섬 도엽 6626 IV도 판본과 원도를 확보하지 못했다. 영상을 보관하거나 기관에 발급을 신청하지 않았다.
+2. [고정 OSM 발췌](data/site-osm.json)에서 현대 도로와 주거지, 석촌호수 등의 경위도를 확보했다. 기존 도식과 도로 4쌍을 가정해 아핀 변환을 풀었다. 적합에 쓰지 않은 2쌍의 차이가 182m와 137m였다. 외부 검산과 별도로 적합점 하나씩을 제외하는 민감도 검사를 추가했다. 도식의 개별 건물 좌표와 과거 물가의 오차는 아직 확정할 수 없다.
+3. 기존 광역 지형과 1975년 도식을 각각 유지했다. 지명 기록과 현대의 선택 지점을 연결한 두 가설을 별도로 관리한다. 1969–70의 빗금은 두 선의 차이이고, 매립기에는 공사 전 참고선만 표시한다. 경로 A가 서쪽 옛 마을 기록과 맞지 않는 점도 설명한다. [근거·한계와 다음 조사](docs/SITE.md)에 식과 출처를 기록했다.
+4. 지도에서 지점을 고르고, 시기를 전환하고, 조감도 위에 겹치거나 3D로 돌아갈 수 있다. 실제 전시는 Three.js 정사영을, 오프라인 HTML은 같은 모형의 고정 조감도를 사용한다. GeoJSON은 선택한 위치를 저장하지 않는다. [대장](docs/EVIDENCE.md)은 269항목·61자료·44계열이다. 기존 71동·3,280가구, 시설 9개, 확정 개별 번호 0개를 유지했다.
+5. 세로 화면의 선택 결과, 사선 글자와 지면 기준, 첫 화면의 검은 영역을 수정했다. 추가 진입 버튼으로 모바일 사진이 아래로 밀려 사진 시기에는 버튼을 본문 뒤로 옮겼다. [검증 기록](QA.md#3단지-지리좌표-비교)에 관찰과 재실행 결과를 남긴다.
+
+**재개 지점** · 구현과 검사는 로컬 커밋 `c35d78e`에 저장했다. `node scripts/river-records.mjs`, `node scripts/evidence-index.mjs`, `npm run validate`, 기본·하위 경로 빌드가 성공했다. 첫 전체 E2E는 20/21 통과, 사진 영역 수정 후 해당 검사와 인접한 지도·사진 검사 5/5가 통과했다. 마지막 실행본 검증에서 임시 폴더의 ZIP을 열어 정적 파일 56개를 대조했다. 독립 HTML과 GeoJSON은 다음과 같이 다시 만들 수 있다.
+
+```sh
+npm run build
+python3 scripts/package-local.py ../TimeMachineSeoul-GIS-web.zip
+node scripts/site-viewer.mjs ../TimeMachineSeoul-GIS.html
+node scripts/test-site-viewer.mjs ../TimeMachineSeoul-GIS.html ../TimeMachineSeoul-GIS.geojson
+/usr/bin/python3 scripts/check-site-gdal.py ../TimeMachineSeoul-GIS.geojson
+```
+
+마지막 명령은 GDAL Python 환경이 있을 때만 사용한다. 다음 우선순위는 [1971년 4월 이전 항공사진의 촬영기록과 표정 정보, FI83983·SR217](docs/SITE.md#다음-단계)을 통한 실제 양안 판독이다. 기준점 변화에 민감하므로 새 자료가 오면 별도 비교점 검사가 먼저다. 현재 자료만으로 동별 과거 수면 판정을 생성하지 않는다. GitHub 원격 변경·배포와 유료 작업은 하지 않았다.

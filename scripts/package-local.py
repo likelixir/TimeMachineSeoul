@@ -24,8 +24,12 @@ with ZipFile(target, 'w', compression=ZIP_DEFLATED, compresslevel=6) as bundle:
         assert not src.is_symlink() and not src.name.startswith('.')
         bundle.write(src, prefix + src.relative_to(base).as_posix())
     # Include the complete local cross-reference and the JSON it links to.
-    for filename in ['scripts/serve.mjs', 'scripts/plan-transform.mjs', 'docs/PLAN.md', 'docs/EVIDENCE.md']:
+    for filename in ['scripts/serve.mjs', 'scripts/plan-transform.mjs', 'docs/PLAN.md', 'docs/EVIDENCE.md',
+                     'docs/SITE.md', 'scripts/osm-site.py', 'scripts/check-site-gdal.py', 'src/site/geo.ts']:
         bundle.write(base / filename, prefix + filename)
+    for path in sorted((base / 'docs/site').glob('*.jpg')):
+        if path.name not in {'plate.jpg','mobile-photo.jpg'}:
+            bundle.write(path, prefix + 'docs/site/' + path.name)
     for path in sorted((base / 'data').glob('*.json')):
         assert not path.is_symlink()
         bundle.write(path, prefix + 'data/' + path.name)

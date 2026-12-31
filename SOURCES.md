@@ -155,3 +155,15 @@
 - 기사에 실린 1969년 항공사진, 시·구 기록 사진과 지도, 1974년 비교판, 면허와 인가 도면은 새 전시 파일에 포함하지 않았다. 공개 페이지의 설명과 서지를 요약하고 원문 링크를 제공한다. 도판 열람은 재배포·편집 허락을 뜻하지 않는다. 서울역사박물관 자료의 공공누리 표시는 박물관 창작분과 민간 제작 원도에 일괄 적용하지 않는다. 항공사진의 권리란 공란도 자유 이용으로 해석하지 않았다.
 - 신규 3D 지형과 색은 무단위 설명용 경로와 절차적 질감에서 만든다. 이 전시에 사료 이미지 파일이나 원판의 추출 좌표가 들어 있지 않다. 링크를 직접 열기 전에는 외부 자료를 요청하지 않는다. 기존 1996·2005년 허가 사진 5개는 그대로 둔다.
 - `node scripts/river-records.mjs`로 자료 계열, 링크, 표시 도형과 조사 객체를 검사한다. `node scripts/river-records.mjs "/경로/TimeMachineSeoul_Jamsil_Codex_Cloud.md"`는 추가로 첨부 파일의 부록 B를 다시 파싱하고 두 번 병합해도 등록 상태가 같은지 메모리에서 검사한다. 파일을 덮어쓰지 않는다.
+
+## 3단지 옛 송파강 위치 비교
+
+[좌표와 비교 방법](docs/SITE.md) · [대응 후보와 가설](data/site.json) · [현대 지도 발췌](data/site-osm.json)
+
+| 사료 | 확인·활용 범위 | 수록 조건과 한계 |
+|---|---|---|
+| [한겨레, 2005년 2월 13일 주민 취재 기사](https://news.nate.com/view/20050213n05273) · siteCourse | 석촌호수, 옛 신천역 남쪽, 종합운동장 일대 탄천 합류와 부렴마을 위치 단서 | 네이트 재게시와 원기사는 한 계열이다. 지명 관계만 요약했다. 수치와 물가 경계는 얻지 못했다. |
+| [서울시정개발연구원 2004-PR-04](https://www.si.re.kr/sites/default/files/2004-PR-04_0.pdf#page=32) · siteCorona | 1972년 4월 20일 촬영. 그림 3.8은 2000년 영상, 그림 3.11은 1996년 수역 경계와 비교한다. | 연구보고서와 영상의 권리는 별개다. 도판·영상은 수록하지 않았다. 1971년 이전 하안선의 좌표 기준으로 사용하지 않았다. |
+| [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · siteOsm | [서울 발췌를 보관한 저장소](https://github.com/maiego/osm-seoul/tree/325f3519cd521475353199ef00b152888e6a19ea) 2025년 6월 7일 커밋의 [트리지움](https://www.openstreetmap.org/relation/6114970), 도로, 주변 현대 지물 | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). 발췌와 공개한 OSM 파생 데이터베이스에 동일 조건을 적용한다. 커밋일은 현장 측량일과 다를 수 있다. |
+
+OSM 원시 파일의 해시와 재현 경로는 [추출 스크립트](scripts/osm-site.py)에 기록했다. 좌표 발췌와 GeoJSON 다운로드는 전시의 **사료와 지도 데이터**에 있다. 현행 지적도 또는 역사적 실측 성과로 보증하지 않는다. [서울기록원 FI83983](https://archives.seoul.go.kr/aggregation/83983), [SR217](https://archives.seoul.go.kr/aggregation/217), [1969년 2월 사진을 언급한 보도](https://www.mk.co.kr/news/society/10928096)는 후속 원자료 확인 경로다. 발급 신청이나 원본 파일의 보관·재배포를 하지 않았다.

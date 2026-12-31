@@ -8,6 +8,18 @@
 
 ![3단지 조감도와 탐험 인터페이스](docs/screenshots/aerial.png)
 
+## 3단지와 옛 송파강 위치 비교
+
+**배치도 비교 또는 시간 여행 → 3단지와 옛 송파강**에서 위치를 누르고 1975년에서 1969–70년으로 돌아가 보세요. 연도를 바꿔도 선택 지점과 구도는 유지됩니다. **3D 겹치기**로 1975년 모형 위에 송파강의 두 경로 가설과 잠실섬 방향을 표시합니다. **주변 보기**로 종합운동장과 석촌호수까지 확인할 수 있습니다.
+
+![1975년 계획 모형 위에서 비교한 송파강 두 경로 가설](docs/site/oblique.jpg)
+
+빗금은 현대 지물과 옛 지명 기록을 연결하는 방식에 따라 달라지는 구간입니다. **실제 물가는 두 선 바깥에 있었을 수도 있습니다.** 도식을 맞출 때 제외한 도로 두 곳에서 각각 182m와 137m 차이가 났습니다. 옛 물가의 절대 위치 오차와 동별 물·땅 여부는 아직 알 수 없습니다.
+
+- [좌표 계산·가설·단위와 검증 한계](docs/SITE.md) · [평면 지도](docs/site/site.jpg) · [같은 구도에서 1975년](docs/site/plan.jpg) · [모바일](docs/site/mobile-3d.jpg)
+- **사료와 지도 데이터**에서 OSM 발췌와 WGS84 GeoJSON을 받을 수 있습니다. 지도는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)을 따릅니다.
+- `npm run test:e2e -- site`로 위치 비교를 검사합니다. 설치 후 `node scripts/site-viewer.mjs`로 고정 조감도를 담은 단일 HTML을 생성하고 `node scripts/test-site-viewer.mjs`로 네트워크 없이 검사할 수 있습니다.
+
 ## 잠실섬과 물길의 변화
 
 **시간 여행 → 잠실섬과 물길의 변화**에서 1970년 봄~여름부터 1974년까지 여섯 시점을 고릅니다. **1971 물막이 전**에서 지형 기록 옆의 조준 버튼을 누른 다음 **물막이 직후**를 고르면 같은 위치에서 흐름이 끊기는 곳을 볼 수 있습니다. 연도 버튼에 초점을 두면 좌우 방향키로 시점을 바꿉니다.
@@ -17,7 +29,7 @@
 - 지형이나 표지를 누르면 근거가 열립니다. 지형 목록에서 키보드로도 선택할 수 있습니다. **시기별 기록**은 사건을, 범례의 색 버튼은 해당 지형의 표시를 제어합니다. **추정·연출 숨기기**를 고르면 측량값 없는 지형을 감추고 사료 해설만 남깁니다.
 - **사선·조감**으로 기울기를 바꾸고, 드래그·방향키로 이동합니다. 휠·두 손가락·+/−로 확대하거나 축소하고 Home으로 위치를 초기화합니다. WebGL 2가 없으면 같은 자료의 2D 조감도와 사료를 이용할 수 있습니다.
 - **1973년 현황은 미확인**입니다. 1972년 참고도를 유지합니다. 1974년은 **현황 추정**과 **계획 가로**를 따로 켤 수 있습니다. **도식 비교**는 별도 좌표의 1975년 계획을 나란히 보여 줍니다. ‘1975년으로’는 첫 장면으로, Esc나 닫기 버튼은 시간 여행 패널로 돌아갑니다.
-- **사료실 → 물길**로 관련 자료 27건을 모아 볼 수 있습니다. 사료 ID `air72p22`나 계열 `songpa-air-1972`로도 검색됩니다.
+- **사료실 → 물길**로 관련 자료 30건을 모아 볼 수 있습니다. 사료 ID `air72p22`나 계열 `songpa-air-1972`로도 검색됩니다.
 - [같은 카메라의 캡처 비교](docs/river/index.html) · [연도별 열람 결과와 한계](docs/RIVER.md) · [1971년 물막이 전](docs/river/1971-before.jpg) · [1973년 참고도](docs/river/1973.jpg) · [1974년 현황](docs/river/1974.jpg) · [계획 비교](docs/river/1974-plan.jpg) · [휴대전화](docs/river/mobile.jpg)
 
 ## 빠른 시작
@@ -142,6 +154,6 @@ npm run test:e2e
 | [public/](public) | 자체 제작 재질과 글꼴 부분집합, 허가된 사진 공개본, [이용 고지](public/THIRD_PARTY.txt) |
 | [docs/](docs) | 반복 기록과 측정치, 독립 검토, 비교 페이지, 캡처 |
 
-[사료와 모형 연결 대장](docs/EVIDENCE.md)에서 264개 항목의 근거와 판독 메모를 볼 수 있습니다. `node scripts/evidence-index.mjs --source photo96alley`는 사진에서 해당 사진을 참고한 항목으로, `node scripts/evidence-index.mjs --object unknown-A4`는 모형에서 원자료로 찾아갑니다.
+[사료와 모형 연결 대장](docs/EVIDENCE.md)에서 269개 항목의 근거와 판독 메모를 볼 수 있습니다. `node scripts/evidence-index.mjs --source photo96alley`는 사진에서 해당 사진을 참고한 항목으로, `node scripts/evidence-index.mjs --object unknown-A4`는 모형에서 원자료로 찾아갑니다.
 
 새 자료의 반영 절차는 [RECONSTRUCTION.md](RECONSTRUCTION.md), 출전과 조건은 [SOURCES.md](SOURCES.md)에 있습니다. 원도·광고·기사의 이미지 파일을 이 저장소에 추가하려면 개별 이용 조건을 먼저 확인하세요.

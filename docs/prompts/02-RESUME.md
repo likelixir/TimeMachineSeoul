@@ -9,9 +9,11 @@ TimeMachineSeoul의 다음 개발 작업을 시작해 줘. 이전 대화에 의�
 
 1. https://github.com/likelixir/TimeMachineSeoul 의 최신 main을 확인하고 작업공간에 없으면 가져와. git status -sb, git log -1 --oneline, git ls-remote --heads origin으로 확인해. 5a840c3은 물길과 자동 배포 검증 기준이야. 이후 커밋과 미커밋 변경을 보존하고 소스 작업 브랜치에서 진행해. 강제 초기화하지 마. npm ci, node scripts/river-records.mjs, node scripts/evidence-index.mjs, npm run validate, npm run build로 기준을 확인해.
 
-2. docs/RIVER.md와 docs/river/index.html, data/river-review.json, river-history.json, river-display.json, src/river/를 확인해. 후보 22건·16계열, 전체 58자료·41계열·264항목에서 시작해. 확인·추정·연출·미확인을 구분하고 사건의 근거와 표시용 무단위 도형을 분리해. 1972년 항공사진 색인·촬영대장과 FI83983·BB0281800 도면을 우선 대조해. 권리 불명 자료는 저장·재배포하지 마. 사료 확보가 막히면 미확인으로 남기고 구현 가능한 부분을 계속해.
+2. docs/RIVER.md와 docs/river/index.html, data/river-review.json, river-history.json, river-display.json, src/river/를 확인해. 후보 22건·16계열, 단지 좌표 비교가 포함된 버전은 전체 61자료·44계열·269항목에서 시작해. 확인·추정·연출·미확인을 구분하고 사건의 근거와 표시용 무단위 도형을 분리해. 1972년 항공사진 색인·촬영대장과 FI83983·BB0281800 도면을 우선 대조해. 권리 불명 자료는 저장·재배포하지 마. 사료 확보가 막히면 미확인으로 남기고 구현 가능한 부분을 계속해.
 
-3. 시간 여행 → 잠실섬과 물길의 변화에서 1970년 두 물길, 1971년 4월 중순 물막이 전후와 남은 물, 1972년 잠실대교 준공 이후, 1973년 기록과 1972년 참조 표시, 1974년 현황 추정과 계획 가로를 같은 카메라로 확인해. 여섯 시점·다섯 지형을 유지하고 새 근거 없이 1973년을 보간하지 마. 1975년 도식은 나란히 비교해. 실측 정합 전에는 경계를 겹치거나 동별 위치를 확정하지 마. 추정·연출 숨기기, WebGL2와 2D 대체 화면, 모바일 가로·세로 조작, 1975년 복귀를 확인해. npm run test:e2e -- island로 물길을 먼저 검사해.
+3. 시간 여행 → 잠실섬과 물길의 변화에서 1970년 두 물길, 1971년 4월 중순 물막이 전후와 남은 물, 1972년 잠실대교 준공 이후, 1973년 기록과 1972년 참조 표시, 1974년 현황 추정과 계획 가로를 같은 카메라로 확인해. 여섯 시점·다섯 지형을 유지하고 새 근거 없이 1973년을 보간하지 마. 광역 개념도와 1975년 도식은 나란히 비교해. 광역 지형을 실측 경계로 옮기거나 동별 위치를 확정하지 마. 추정·연출 숨기기, WebGL2와 2D 대체 화면, 모바일 가로·세로 조작, 1975년 복귀를 확인해. npm run test:e2e -- island로 물길을 먼저 검사해.
+
+3-1. docs/SITE.md, data/site.json, data/site-osm.json, src/site/와 tests/site.*를 확인해. 3단지와 옛 송파강 비교는 별도 WGS84 지도와 모형의 지면에 두 경로 가설을 띄워. 4개 적합점과 2개 별도 비교점의 차이, 가설 간 남북 간격, 실제 물가의 미확인 오차를 구분해. 물막이 전 항공사진과 현황측량도 판독을 우선하고 OSM 귀속과 ODbL을 지켜. npm run test:e2e -- site로 검사해. 원격 main에 이 기능이 없다면 로컬 브랜치 또는 첨부 패치와 먼저 대조해.
 
 4. .github/workflows/pages.yml을 확인해. 문서 포함 main 푸시는 GitHub Actions에서 근거 대조·validate와 Chrome E2E 네 작업을 거쳐 /TimeMachineSeoul/ 빌드를 gh-pages 루트에 자동 게시해. gh-pages에 직접 푸시하지 마. main 반영을 요청받으면 해당 SHA의 실행과 Pages 빌드를 확인하고 https://likelixir.github.io/TimeMachineSeoul/version.txt 의 소스 SHA와 공개 HTML 검증 결과를 보고해. 실패 시 테스트와 게시 중 어디에서 멈췄는지 구분해.
 
