@@ -2,13 +2,16 @@
  * A linked source is provenance, never an inferred proof of a whole object. */
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {reviewRiver} from './river-records.mjs'
+const review=reviewRiver()
 const root=new URL('../',import.meta.url)
 const read=name=>JSON.parse(readFileSync(new URL('data/'+name+'.json',root),'utf8'))
 const refs=read('sources'), sources=new Map(refs.map(s=>[s.id,s]))
 const labels={verified:'확인',inferred:'추정',illustrative:'체험용 연출',unknown:'미확인'}
 const names={plan:'단지 배치',architecture:'주거동 유형',interpretations:'해석과 제외 범위',
  region:'인접지',routes:'탐방로',tour:'안내 해설',gardens:'정원', 'street-items':'소품 유형',
- photos:'후대 사진',viewpoints:'사진 비교 시점',details:'사진 속 단서',offer:'공고와 층 비교',eras:'시간 여행'}
+ photos:'후대 사진',viewpoints:'사진 비교 시점',details:'사진 속 단서',offer:'공고와 층 비교',eras:'시간 여행',
+ 'river-history':'잠실섬의 지형과 사건','river-display':'물길 표시 도형'}
 const records=[]
 const collect=(file,node,path)=>{
  if(!node||typeof node!=='object')return
@@ -61,6 +64,10 @@ for(const [group,sourcesInGroup] of groups){
    line('| '+code(group)+' | '+key(s)+' ['+escape(s.title)+']('+s.url+') | '+escape(s.year)+' | '+code(s.id)+' | '+incl(records,r=>r.source_ids.includes(s.id))+' |')
  }
 }
+line('','## 물길 전시 후보 대조','',
+ '부록 B에서 새로 등록한 서지 22건이다. 확인 범위와 판독을 보류한 부분은 [검토 기록](../data/river-review.json)에 남겼다. 기존 자료와 연결해도 도면의 좌표를 공유하지 않는다.','',
+ '| 신규 ID | 대조 범위 | 같은 URL 또는 계열의 후보 | 기존 자료 연결 | 이번 판독과 유보 |','|---|---|---|---|---|')
+for(const r of review)line('| '+code(r.id)+' | '+r.level+' | '+(r.related.join(', ')||'—')+' | '+(r.link.join(', ')||'—')+' | '+escape(r.review)+' |')
 line('','## 자료를 교정할 때','',
  '예를 들어 '+code('node scripts/evidence-index.mjs --source photo96alley')+'는 해당 사진을 직접 참조한 모형과 함께 검토할 같은 계열 자료를 보여 준다. '+code('node scripts/evidence-index.mjs --object unknown-A4')+'는 해당 행의 원자료 경로, 위치, 상태와 모든 연결을 표시한다. 관리할 값은 JSON에서 고친다. '+code('node scripts/evidence-index.mjs --write')+'로 대장을 재생성한 뒤 인수 없이 실행하면 저장 결과가 최신인지 검사한다.','',
  '## 항목별 판독 메모','',

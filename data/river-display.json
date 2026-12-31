@@ -1,0 +1,617 @@
+{
+  "space": "unitless",
+  "registered": false,
+  "features": {
+    "setting": {
+      "id": "draw-setting",
+      "recordId": "setting",
+      "title": "강 주변의 지형",
+      "era": "1970~1974",
+      "geometry": {
+        "domain": [-155, -180, 1155, 830],
+        "center": [500, 307],
+        "places": [
+          [
+            "자양동",
+            482,
+            79
+          ],
+          [
+            "삼전동",
+            308,
+            498
+          ],
+          [
+            "석촌동",
+            520,
+            553
+          ],
+          [
+            "송파동",
+            765,
+            510
+          ]
+        ],
+        "relief": {
+          "plain": 7,
+          "hill": 44,
+          "island": 6,
+          "fill": 8,
+          "bank": 13,
+          "deck": 18
+        }
+      },
+      "source_ids": [
+        "grid69",
+        "air69",
+        "block71",
+        "bridgeAxis"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "fork": {
+      "id": "draw-fork",
+      "recordId": "fork",
+      "title": "신천강",
+      "era": "1969~1974",
+      "geometry": {
+        "label": [398, 201],
+        "paths": [
+          [
+            [-190, 165, 61],
+            [-55, 194, 61],
+            [55, 242, 54],
+            [127, 245, 40],
+            [255, 198, 45],
+            [341, 194, 39],
+            [458, 209, 40],
+            [530, 202, 39],
+            [632, 181, 45],
+            [759, 139, 48],
+            [842, 92, 46],
+            [954, -11, 53],
+            [1030, -92, 61],
+            [1130, -193, 61]
+          ]
+        ],
+        "expansion": {
+          "spring": 0,
+          "before": 0,
+          "after": 0,
+          "works": 10,
+          "later": 16
+        }
+      },
+      "source_ids": [
+        "riverNames",
+        "grid69",
+        "air69",
+        "national"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "branch": {
+      "id": "draw-branch",
+      "recordId": "branch",
+      "title": "송파강",
+      "era": "1970~1971.4",
+      "geometry": {
+        "label": [435, 442],
+        "path": [
+          [118, 245, 16],
+          [154, 309, 19],
+          [236, 364, 22],
+          [330, 387, 16],
+          [418, 432, 23],
+          [503, 464, 28],
+          [591, 462, 26],
+          [659, 437, 21],
+          [707, 405, 15],
+          [766, 340, 17],
+          [801, 278, 22],
+          [815, 220, 15],
+          [841, 160, 21],
+          [867, 79, 18]
+        ]
+      },
+      "source_ids": [
+        "air69",
+        "grid69",
+        "riverNames"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "remnant": {
+      "id": "draw-remnant",
+      "recordId": "remnant",
+      "title": "남은 물길",
+      "era": "1971.4~1972",
+      "geometry": {
+        "label": [470, 454],
+        "path": [
+          [209, 353, 13],
+          [287, 371, 14],
+          [353, 396, 18],
+          [423, 434, 17],
+          [499, 465, 21],
+          [571, 465, 19],
+          [647, 442, 24],
+          [707, 400, 11],
+          [755, 351, 8]
+        ],
+        "after": "branch"
+      },
+      "source_ids": [
+        "closure71",
+        "national",
+        "riverNames"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "bend": {
+      "id": "draw-bend",
+      "recordId": "bend",
+      "title": "잔류 수면 후보",
+      "era": "1974",
+      "geometry": {
+        "label": [545, 474],
+        "path": [
+          [389, 421, 7],
+          [439, 444, 16],
+          [488, 468, 13],
+          [538, 476, 12],
+          [575, 467, 15],
+          [628, 442, 14],
+          [664, 423, 12],
+          [687, 400, 7]
+        ]
+      },
+      "source_ids": [
+        "view74",
+        "national"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "islet": {
+      "id": "draw-islet",
+      "recordId": "islet",
+      "title": "잠실섬",
+      "era": "1970~1971.4",
+      "geometry": {
+        "label": [476, 324],
+        "boundary": [
+          [118, 247],
+          [300, 180],
+          [451, 210],
+          [620, 180],
+          [890, 57],
+          [786, 319],
+          [677, 443],
+          [550, 492],
+          [328, 402],
+          [165, 348]
+        ],
+        "footprintOnly": true
+      },
+      "source_ids": [
+        "grid69",
+        "air69",
+        "block71"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "sand": {
+      "id": "draw-sand",
+      "recordId": "sand",
+      "title": "모래톱",
+      "era": "1970~1974",
+      "geometry": {
+        "label": [290, 252],
+        "shoals": [
+          [297, 237, 97, 20, -0.1],
+          [215, 302, 48, 40, 0.4],
+          [611, 226, 64, 10, -0.3],
+          [784, 185, 45, 20, -0.73],
+          [366, 374, 39, 12, 0.42],
+          [540, 429, 90, 16, -0.16],
+          [388, 158, 72, 8, 0.08],
+          [350, 133, 89, 20, 0.11]
+        ],
+        "outside": [329, 126]
+      },
+      "source_ids": [
+        "air69",
+        "view74"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "fields": {
+      "id": "draw-fields",
+      "recordId": "fields",
+      "title": "경작지",
+      "era": "1970~1974",
+      "geometry": {
+        "label": [606, 373],
+        "rotation": -0.23,
+        "outside": [296, 96]
+      },
+      "source_ids": [
+        "block71",
+        "air69"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "bank": {
+      "id": "draw-bank",
+      "recordId": "bank",
+      "title": "물막이 둑",
+      "era": "1971.4~1972",
+      "geometry": {
+        "label": [766, 340],
+        "open": [
+          [
+            [712, 298, 6],
+            [738, 319, 11],
+            [751, 327, 11]
+          ],
+          [
+            [781, 354, 11],
+            [790, 363, 12],
+            [818, 384, 5]
+          ]
+        ],
+        "sealed": [
+          [
+            [712, 298, 6],
+            [739, 320, 11],
+            [760, 336, 12],
+            [791, 364, 12],
+            [818, 384, 5]
+          ]
+        ]
+      },
+      "source_ids": [
+        "block71",
+        "closure71"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "fill": {
+      "id": "draw-fill",
+      "recordId": "fill",
+      "title": "성토지",
+      "era": "1972~1974",
+      "geometry": {
+        "label": [355, 378],
+        "works": [
+          [179, 314],
+          [263, 274],
+          [313, 336],
+          [447, 361],
+          [484, 455],
+          [656, 400],
+          [752, 270],
+          [773, 166],
+          [862, 111],
+          [867, 250],
+          [827, 370],
+          [697, 449],
+          [552, 496],
+          [307, 416],
+          [181, 385]
+        ],
+        "later": [
+          [148, 291],
+          [267, 245],
+          [471, 220],
+          [682, 184],
+          [851, 86],
+          [918, 251],
+          [851, 387],
+          [712, 449],
+          [595, 492],
+          [493, 511],
+          [302, 431],
+          [171, 396]
+        ]
+      },
+      "source_ids": [
+        "national",
+        "grid69",
+        "closure71"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "haul": {
+      "id": "draw-haul",
+      "recordId": "haul",
+      "title": "공사로",
+      "era": "1972~1974",
+      "geometry": {
+        "label": [576, 392],
+        "paths": [
+          [
+            [208, 316, 2],
+            [326, 354, 3],
+            [485, 384, 3],
+            [576, 392, 2],
+            [725, 319, 2],
+            [808, 310, 2]
+          ],
+          [
+            [354, 362, 2],
+            [327, 394, 2],
+            [304, 443, 2]
+          ],
+          [
+            [692, 335, 2],
+            [723, 287, 2],
+            [731, 203, 2]
+          ],
+          [
+            [635, 272, 2],
+            [652, 317, 3],
+            [663, 348, 2]
+          ]
+        ]
+      },
+      "source_ids": [
+        "closure71"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "span": {
+      "id": "draw-span",
+      "recordId": "span",
+      "title": "잠실대교",
+      "era": "1972.7~1974",
+      "geometry": {
+        "label": [616, 176],
+        "start": [593, 83],
+        "end": [639, 283]
+      },
+      "source_ids": [
+        "bridge72",
+        "bridgeAxis",
+        "city74"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "streets": {
+      "id": "draw-streets",
+      "recordId": "streets",
+      "title": "계획 가로망",
+      "era": "1974",
+      "geometry": {
+        "label": [510, 312],
+        "lines": [
+          [
+            [591, 80],
+            [640, 286],
+            [735, 538]
+          ],
+          [
+            [188, 358],
+            [386, 357],
+            [604, 302],
+            [786, 242],
+            [882, 180]
+          ],
+          [
+            [227, 418],
+            [393, 424],
+            [519, 392],
+            [643, 367],
+            [844, 303]
+          ],
+          [
+            [213, 319],
+            [366, 311],
+            [455, 300],
+            [574, 277],
+            [706, 249]
+          ],
+          [
+            [268, 286],
+            [301, 477]
+          ],
+          [
+            [349, 293],
+            [389, 423]
+          ],
+          [
+            [438, 291],
+            [477, 437]
+          ],
+          [
+            [535, 292],
+            [573, 383]
+          ],
+          [
+            [707, 243],
+            [799, 453]
+          ],
+          [
+            [196, 361],
+            [297, 295],
+            [375, 287],
+            [466, 290],
+            [599, 271],
+            [765, 219],
+            [785, 204]
+          ],
+          [
+            [450, 468],
+            [483, 512],
+            [596, 514],
+            [848, 423]
+          ]
+        ]
+      },
+      "source_ids": [
+        "national",
+        "bird74",
+        "city74"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "levee": {
+      "id": "draw-levee",
+      "recordId": "levee",
+      "title": "북쪽 제방",
+      "era": "1972~1974",
+      "geometry": {
+        "label": [475, 279],
+        "paths": [
+          [
+            [195, 321, 3],
+            [272, 270, 6],
+            [360, 266, 6],
+            [475, 283, 6],
+            [568, 273, 6],
+            [736, 224, 7],
+            [781, 203, 3]
+          ]
+        ]
+      },
+      "source_ids": [
+        "grid69",
+        "national"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "tan": {
+      "id": "draw-tan",
+      "recordId": "tan",
+      "title": "탄천",
+      "era": "1970~1974",
+      "geometry": {
+        "label": [87, 441],
+        "path": [
+          [49, 864, 28],
+          [10, 635, 18],
+          [74, 507, 15],
+          [99, 400, 16],
+          [160, 330, 23],
+          [148, 267, 20]
+        ]
+      },
+      "source_ids": [
+        "air69",
+        "grid69"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    },
+    "seong": {
+      "id": "draw-seong",
+      "recordId": "seong",
+      "title": "성내천",
+      "era": "1970~1974",
+      "geometry": {
+        "label": [882, 279],
+        "path": [
+          [1183, 404, 9],
+          [994, 361, 8],
+          [903, 289, 9],
+          [807, 239, 11],
+          [839, 154, 14],
+          [854, 102, 11]
+        ]
+      },
+      "source_ids": [
+        "block71",
+        "grid69"
+      ],
+      "evidence_status": "illustrative",
+      "confidence": 0,
+      "notes": "무단위 표시 좌표와 기복은 전시용이다. 위치를 정합하지 않았다."
+    }
+  },
+  "stages": {
+    "spring": [
+      "fork",
+      "branch",
+      "islet",
+      "sand",
+      "fields",
+      "tan",
+      "seong"
+    ],
+    "before": [
+      "fork",
+      "branch",
+      "islet",
+      "sand",
+      "fields",
+      "bank",
+      "tan",
+      "seong"
+    ],
+    "after": [
+      "fork",
+      "remnant",
+      "islet",
+      "sand",
+      "fields",
+      "bank",
+      "tan",
+      "seong"
+    ],
+    "works": [
+      "fork",
+      "remnant",
+      "sand",
+      "fields",
+      "bank",
+      "fill",
+      "haul",
+      "span",
+      "levee",
+      "tan",
+      "seong"
+    ],
+    "later": [
+      "fork",
+      "bend",
+      "sand",
+      "fields",
+      "levee",
+      "fill",
+      "haul",
+      "span",
+      "streets",
+      "tan",
+      "seong"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "air69",
+    "group": "ngii-jamsil-1969",
+    "level": "도판",
+    "review": "항공 축소본의 원 안에서 북쪽 흐름과 남쪽으로 돌아 나오는 흐름, 밝은 노출부를 확인했다. 수위와 촬영월은 미상이다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "grid69",
+    "group": "sma-grid-1969",
+    "level": "도판",
+    "review": "1969년 광역 가로망도와 해설을 대조했다. 잠실 확대도는 열리지 않았다. 계획 도로는 지표에서 뺐다.",
+    "related": [
+      "grid75"
+    ],
+    "link": []
+  },
+  {
+    "id": "model70",
+    "group": "sma-model-1970",
+    "level": "캡션",
+    "review": "1970년 5월 8일 모형의 캡션을 확인했다. 발표안과 동일한 판본인지는 알 수 없다.",
+    "related": [
+      "closure71"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "permit70",
+    "group": "sma-fi83983",
+    "level": "목록",
+    "review": "FI83983은 비전자 기록철이다. 하위 21건 중 도면 주제 3건을 찾았다. IT1188909 개별 도면은 미열람이다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "block71",
+    "group": "jamsil-block-197104",
+    "level": "도판",
+    "review": "남동쪽에서 이뤄진 4월 15일 공사 설명과 흙길 위 인파가 보이는 사진을 확인했다. 개발 전 채소와 꽃 재배 설명도 있다.",
+    "related": [
+      "closure71"
+    ],
+    "link": []
+  },
+  {
+    "id": "closure71",
+    "group": "jamsil-block-197104",
+    "level": "도판",
+    "review": "4월 16일 차단 설명과 노출된 사면, 토사 운반 흔적을 보았다. 제방 높이는 알 수 없다.",
+    "related": [
+      "model70",
+      "block71"
+    ],
+    "link": []
+  },
+  {
+    "id": "draw71",
+    "group": "nak-bb0281800",
+    "level": "목록",
+    "review": "BB0281800의 도면류 분류까지 확인했다. 면허선과 현황선, 단면의 존재는 알 수 없다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "consult71",
+    "group": "sma-fi337",
+    "level": "서지",
+    "review": "IT58695의 부분공개·부분제한 표시와 제목만 사용했다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "air72p22",
+    "group": "songpa-air-1972",
+    "level": "서지",
+    "review": "1972년 03~26 목록 중 22번이다. 생산자란 송파구청, 수량 0 표기. 원판과 촬영 범위는 미확인이다.",
+    "related": [
+      "air72p25"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "air72p25",
+    "group": "songpa-air-1972",
+    "level": "서지",
+    "review": "같은 목록의 25번 상세 서지다. 수량 0 표기만으로 원판의 유무를 판단하지 않았다.",
+    "related": [
+      "air72p22"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "bridge72",
+    "group": "sma-it7661",
+    "level": "서지",
+    "review": "준공식 서지와 1972년 7월 1일이라는 설명을 확인했다. 교각의 개수·위치 판독은 보류했다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "buri73",
+    "group": "songpa-buri-1973",
+    "level": "목록",
+    "review": "163쪽 목록에서 부리도 전경과 생산종료연도만 확인했다. 항공사진인지는 알 수 없다.",
+    "related": [],
+    "link": []
+  },
+  {
+    "id": "apply73",
+    "group": "nak-ba0859669",
+    "level": "서지",
+    "review": "BA0859669 신청 건 1~149쪽의 서지를 확인했다. 현장 경계는 알 수 없다.",
+    "related": [
+      "amend73",
+      "request73"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "amend73",
+    "group": "nak-ba0859669",
+    "level": "서지",
+    "review": "같은 철의 보완 건 158~173쪽이다. 실제로 토공이 변경되었는지는 알 수 없다.",
+    "related": [
+      "apply73",
+      "request73"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "request73",
+    "group": "nak-ba0859669",
+    "level": "서지",
+    "review": "같은 철의 시행인가 신청 건 312~326쪽이다. 신청은 공정 보고가 아니다.",
+    "related": [
+      "apply73",
+      "amend73"
+    ],
+    "link": [
+      "national"
+    ]
+  },
+  {
+    "id": "view74",
+    "group": "ngii-jamsil-1974",
+    "level": "도판",
+    "review": "인쇄 80쪽 왼쪽 위 1974년 칸에 보이는 어두운 만곡부를 남은 물의 후보로 해석했다. 촬영 원판은 미확인이다.",
+    "related": [],
+    "link": [
+      "national",
+      "bird74"
+    ]
+  },
+  {
+    "id": "city74",
+    "group": "yeongjin-seoul-1974",
+    "level": "해설",
+    "review": "서14466의 발행월과 해설에서 잠실대교 및 도시계획 범례를 확인했다. 도로별 개통 여부는 보류했다.",
+    "related": [],
+    "link": [
+      "national",
+      "bird74"
+    ]
+  },
+  {
+    "id": "approve74",
+    "group": "jamsil-approval-1974",
+    "level": "철목록",
+    "review": "직접 건 링크는 열리지 않았다. BA0859715의 상위 철 목록에서 인가 건 제목을 대조했다. 쪽수는 부록에 따른다.",
+    "related": [
+      "gazette74",
+      "notice74"
+    ],
+    "link": [
+      "national",
+      "bird74"
+    ]
+  },
+  {
+    "id": "gazette74",
+    "group": "jamsil-approval-1974",
+    "level": "서지",
+    "review": "관보 제6922호에 실린 건설부공고 제125호의 게재일을 확인했다. 결재일이나 착공일을 뜻하지 않는다.",
+    "related": [
+      "approve74",
+      "notice74"
+    ],
+    "link": [
+      "national",
+      "bird74"
+    ]
+  },
+  {
+    "id": "notice74",
+    "group": "jamsil-approval-1974",
+    "level": "서지",
+    "review": "서울기록원 IT62876의 공고 제목과 공개 상태를 대조했다. 관보와 원문이 같은지는 보류했다.",
+    "related": [
+      "approve74",
+      "gazette74"
+    ],
+    "link": [
+      "national",
+      "bird74"
+    ]
+  },
+  {
+    "id": "grid75",
+    "group": "sma-rail-1975",
+    "level": "도판",
+    "review": "1975년 발췌도에서 간선축과 필지 형태를 살폈다. 노란 영역은 3단지 경계로 쓰지 않았다.",
+    "related": [
+      "grid69"
+    ],
+    "link": [
+      "plan75"
+    ]
+  },
+  {
+    "id": "finish78",
+    "group": "nak-ba0105800",
+    "level": "철목록",
+    "review": "건 링크는 열리지 않았다. BA0105800의 철 목록에서 1978년 준공인가 건 제목을 확인했다. 3단지 준공과 구별한다.",
+    "related": [],
+    "link": []
+  }
+]

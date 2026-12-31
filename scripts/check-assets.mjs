@@ -5,6 +5,12 @@ import {createHash} from 'node:crypto'
 const read=p=>readFileSync(new URL('../'+p,import.meta.url))
 const data=p=>JSON.parse(read('data/'+p+'.json').toString())
 const photos=data('photos'), sources=data('sources'), list=new Map(sources.map(s=>[s.id,s]))
+import {reviewRiver} from './river-records.mjs'
+reviewRiver()
+// This exhibition intentionally keeps the 1975 transcription byte for byte.
+assert.equal(createHash('sha256').update(read('data/plan.json')).digest('hex'),
+  'dc9799e840df967bffcca9a4071f8e4bf0701b764e76d819f306d77ff310c473','1975년 도식 원본 변경 · 재판독 시 기준값을 함께 검토하세요.')
+const river=data('river-history')
 const drawings=data('plan')
 const eraPhotos=data('viewpoints')
 const published=[]
@@ -25,7 +31,8 @@ for(const s of sources){
   assert(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password,s.id)
   assert(s.rights.trim().length&&s.publisher.trim().length&&s.group.trim().length,s.id)
 }
-const entries=[drawings.site,...drawings.areas,...drawings.buildings,...drawings.facilities,...drawings.roads,
+const entries=[...river.epochs,...river.events,...river.features,...Object.values(data('river-display').features),
+ drawings.site,...drawings.areas,...drawings.buildings,...drawings.facilities,...drawings.roads,
  data('architecture'),...data('interpretations'),...data('routes'),...data('tour'),...data('gardens'),...data('street-items'),...data('eras'),...photos,...eraPhotos,...data('details'),data('offer'),data('offer').model,data('region')]
 assert.equal(new Set(entries.map(r=>r.id)).size,entries.length,'IDs must be unique across object types')
 for(const e of entries){
