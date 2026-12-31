@@ -94,7 +94,14 @@ export function openRiver(onReturn:()=>void){
     }else plan.replaceChildren()
     plan.style.display=plan.childElementCount?'':'none'
     const w=map.clientWidth,h=map.clientHeight
+    // Reserve the actual control bounds, including the raised label toggle in landscape.
+    const origin=map.getBoundingClientRect()
     const rects:number[][]=[]
+    for(const control of modal.querySelectorAll<HTMLElement>('.r-scene > :not(.r-map)')){
+      const r=control.getBoundingClientRect()
+      if(r.width&&r.height)rects.push([r.left-origin.left+r.width/2,r.top-origin.top+r.height/2,r.width/2,r.height/2])
+    }
+    const controlCount=rects.length
     for(const item of pins.querySelectorAll<HTMLElement>('[data-spot]')){
       const id=item.dataset.spot as Feature
       let [x,target]=view.project([Number(item.dataset.x),Number(item.dataset.z)],id)
@@ -114,7 +121,7 @@ export function openRiver(onReturn:()=>void){
       const blocked=x<dx||x>w-dx||y<dy+40||y>h-dy-47||
         (x+dx>edge+.01&&Math.abs(y-h/2)<(h<410?61:88))||(epoch.id==='later'&&y>h-109&&Math.abs(x-w/2)<130)||
         (epoch.id==='gap'&&y<dy+82&&x<284)||(x-dx<85&&y>h-54)
-      if(blocked||(!major&&rects.some(([a,b,c,d])=>Math.abs(x-a)<dx+c&&Math.abs(y-b)<dy+d))){
+      if(blocked||rects.some(([a,b,c,d],i)=>(i<controlCount||!major)&&Math.abs(x-a)<dx+c&&Math.abs(y-b)<dy+d)){
         item.hidden=true
       }else rects.push([x,y,dx,dy])
     }
